@@ -1,0 +1,7 @@
+{
+    // Le dépôt exige PHP >= 8.4 (composer.json). Sans ce réglage, Intelephense
+    // analyse le code avec un niveau de langage trop ancien et signale à tort :
+    //  - les constantes typées (const int / const array), PHP 8.3+
+    //  - l'appel fluent direct sur un new (new X(...)->m()), PHP 8.4+
+    "intelephense.environment.phpVersion": "8.4.0"
+}
