@@ -57,8 +57,8 @@ require('bootstrap-switch/dist/css/bootstrap3/bootstrap-switch.css');
 // bootstrap-slider
 require('bootstrap-slider/dist/css/bootstrap-slider.min.css');
 
-// bootstrap-tagsinput
-require('bootstrap-tagsinput/dist/bootstrap-tagsinput.css');
+// tags input (remplacement local de bootstrap-tagsinput)
+require('./src/vendor/jquery.xibo-tagsinput.css');
 
 // font-awesome
 require('font-awesome/css/font-awesome.min.css');

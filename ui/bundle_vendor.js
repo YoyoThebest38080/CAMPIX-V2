@@ -116,8 +116,9 @@ require('bootstrap-switch');
 // bootstrap-slider
 require('bootstrap-slider');
 
-// bootstrap-tagsinput
-require('bootstrap-tagsinput');
+// tags input (remplacement local de bootstrap-tagsinput, abandonné et
+// vulnérable à la XSS — cf. ui/src/vendor/jquery.xibo-tagsinput.js)
+require('./src/vendor/jquery.xibo-tagsinput');
 
 // handlebars
 window.Handlebars = require('handlebars/dist/handlebars.min.js');
