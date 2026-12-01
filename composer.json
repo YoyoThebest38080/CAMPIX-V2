@@ -31,7 +31,7 @@
         "ext-gd": "1",
         "ext-dom": "1",
         "ext-json": "1",
-        "ext-mongodb": "2.0.0",
+        "ext-mongodb": "2.5.8",
         "ext-pdo": "1",
         "ext-soap": "1",
         "ext-sockets": "1",
@@ -73,7 +73,7 @@
     "lcobucci/clock": "3.6.*",
     "lcobucci/jwt": "5.6.*",
     "mjaschen/phpgeo": "^5.0",
-    "mongodb/mongodb": "2.0.*",
+    "mongodb/mongodb": "2.4.*",
     "monolog/monolog": "^3.9",
     "mpdf/mpdf": "v8.3.*",
     "nesbot/carbon": "^3.8",
@@ -102,7 +102,7 @@
     "symfony/html-sanitizer": "v6.4.*",
     "symfony/yaml": "^6.4",
     "tedivm/stash": "v1.2.*",
-    "twig/twig": "3.27.*",
+    "twig/twig": "3.31.*",
     "xibosignage/support": "^0.5"
   },
   "require-dev": {
