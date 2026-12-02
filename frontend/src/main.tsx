@@ -29,6 +29,7 @@ import App from './app/App';
 import { Notification } from './components/ui/Notification';
 
 import { UploadProvider } from '@/context/UploadContext';
+import { initTheme } from '@/hooks/useTheme';
 
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -39,6 +40,9 @@ import '@/styles/global.css';
 import '@/styles/print.css';
 import '@/styles/date-picker.css';
 import '@/lib/i18n';
+
+// Apply the persisted theme (light / dark / rgaa) before the first paint.
+initTheme();
 
 const queryClient = new QueryClient({
   defaultOptions: {

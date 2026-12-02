@@ -27,6 +27,7 @@ import { matchPath } from 'react-router-dom';
 
 import CloudDropdown from './CloudDropdown';
 import NotificationDropdown from './NotificationDropdown';
+import ThemeSwitcher from './ThemeSwitcher';
 import UserMenu from './UserMenu/UserMenu';
 
 import HelpIconMenu from '@/components/help/HelpIconMenu';
@@ -77,6 +78,9 @@ export default function TopNav({ pathName, onToggleMobileDrawer: onToggleSidebar
           <div className="flex align-middle font-semibold text-[16px]">{t(pageTitle)}</div>
         </div>
         <div className="center gap-x-2">
+          <ThemeSwitcher
+            labels={[t('Light theme'), t('Dark theme'), t('High contrast theme (RGAA)')]}
+          />
           {/* Self-hides unless super admin on an Xibo-themed Cloud instance */}
           <CloudDropdown />
           <div className="h-9.5 w-9.5 center flex md:hidden">

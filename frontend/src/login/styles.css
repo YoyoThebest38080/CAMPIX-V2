@@ -23,6 +23,9 @@
 
 /* Styles for the login SPA — kept independent of the main app's Tailwind. */
 
+/* Design tokens des 3 thèmes (clair / sombre / RGAA), partagés avec l'app. */
+@import '../styles/themes.css';
+
 *,
 *::before,
 *::after {

@@ -33,6 +33,8 @@ import { t } from './i18n';
 import type { LoginView } from './types';
 import { getSafeRedirectUrl, publicPath } from './utils';
 
+import ThemeSwitcher from '@/components/layout/ThemeSwitcher';
+
 const config = window.__LOGIN_CONFIG__;
 
 // Module-level so publicPath is evaluated once after DOM is ready.
@@ -132,6 +134,9 @@ export function LoginApp() {
 
   return (
     <div className="login-root">
+      <div className="login-theme-switch">
+        <ThemeSwitcher labels={[t('themeLight'), t('themeDark'), t('themeHighContrast')]} />
+      </div>
       <LoginCard logoUrl={config.logoDarkUrl} supportUrl={config.supportUrl}>
         <div className="login-view-enter">{renderView()}</div>
       </LoginCard>

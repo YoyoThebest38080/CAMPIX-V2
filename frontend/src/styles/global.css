@@ -23,6 +23,9 @@
 
 @import 'tailwindcss';
 
+/* Design tokens des 3 thèmes (clair / sombre / RGAA) — voir themes.css. */
+@import './themes.css';
+
 /* Preline UI (v4 way) */
 @import 'preline/variants.css';
 @source "./node_modules/preline/dist/*.js";

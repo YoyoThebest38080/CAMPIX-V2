@@ -10886,3 +10886,12 @@ msgid "{{used}} of {{max}} licences in use, {{available}} available."
 msgstr "{{used}} licences sur {{max}} utilisées, {{available}} disponibles."
 msgid "—"
 msgstr "—"
+
+msgid "Light theme"
+msgstr "Thème clair"
+
+msgid "Dark theme"
+msgstr "Thème sombre"
+
+msgid "High contrast theme (RGAA)"
+msgstr "Thème contraste élevé (RGAA)"

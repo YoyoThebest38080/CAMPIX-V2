@@ -29,6 +29,8 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/maven-pro/700.css';
 import './styles.css';
+import { initTheme } from '../hooks/useTheme';
+
 import { LoginApp } from './LoginApp';
 import { NotFoundView } from './components/NotFoundView';
 import { SuspendedView } from './components/SuspendedView';
@@ -49,6 +51,8 @@ function resolveComponent(config: LoginConfig) {
 if (!window.__LOGIN_CONFIG__) {
   window.location.assign(`${publicPath}login`);
 } else {
+  // Apply the persisted theme (light / dark / rgaa) before the first paint.
+  initTheme();
   const root = document.getElementById('login-root');
   if (root) {
     const Component = resolveComponent(window.__LOGIN_CONFIG__);

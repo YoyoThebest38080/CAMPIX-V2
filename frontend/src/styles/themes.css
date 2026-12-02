@@ -1,0 +1,229 @@
+/*
+ * Xibo Digital Signage
+ * Copyright (C) 2006-2026 Xibo Signage Ltd
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * This program is also available under a commercial licence from
+ * Xibo Signage Ltd. See https://xibosignage.com/terms
+ */
+
+/*
+ * Design tokens — thème via `data-theme` sur <html> : "light" | "dark" | "rgaa".
+ * Le thème sombre est aussi porté par la classe `.dark` (variante Tailwind
+ * existante). Le thème RGAA reste sur des surfaces claires : il renforce le
+ * contraste, il n'inverse pas les couleurs.
+ *
+ * Ces variables alimentent les éléments transverses (focus clavier, badges de
+ * statut, sélecteur de thème, page de connexion) sans dépendre de Tailwind,
+ * qui n'est pas chargé par la SPA de connexion.
+ */
+
+html[data-theme='light'] {
+  --x-focus-color: #0f172a;
+  --x-focus-width: 2px;
+  --x-focus-offset: 2px;
+
+  --x-badge-border-width: 1.5px;
+}
+
+html[data-theme='dark'] {
+  --x-focus-color: #f8fafc;
+  --x-focus-width: 2px;
+  --x-focus-offset: 2px;
+
+  --x-badge-border-width: 1.5px;
+}
+
+/* RGAA : contraste maximal, aucune information portée par la seule couleur. */
+html[data-theme='rgaa'] {
+  --x-focus-color: #000000;
+  --x-focus-width: 3px;
+  --x-focus-offset: 3px;
+
+  --x-badge-border-width: 2px;
+}
+
+/* Focus clavier renforcé sur toute l'application. */
+html[data-theme='rgaa'] :focus-visible {
+  outline: var(--x-focus-width) solid var(--x-focus-color);
+  outline-offset: var(--x-focus-offset);
+}
+
+/* ------------------------------------------------------------------ *
+ * Badges de statut haute visibilité (classe posée par <Badge/>).
+ * Les couleurs par statut viennent des utilitaires Tailwind ; le RGAA
+ * les écrase ici pour garantir noir/blanc + bordures marquées.
+ * ------------------------------------------------------------------ */
+html[data-theme='rgaa'] .xibo-badge,
+html[data-theme='rgaa'] .xibo-badge.success,
+html[data-theme='rgaa'] .xibo-badge.warning,
+html[data-theme='rgaa'] .xibo-badge.danger,
+html[data-theme='rgaa'] .xibo-badge.info,
+html[data-theme='rgaa'] .xibo-badge.neutral {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+html[data-theme='rgaa'] .xibo-badge svg {
+  stroke: #000000;
+}
+
+html[data-theme='rgaa'] .xibo-badge.light,
+html[data-theme='rgaa'] .xibo-badge.dark {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+/* ------------------------------------------------------------------ *
+ * Sélecteur de thème segmenté (Clair / Sombre / RGAA).
+ * CSS brut : partagé par l'application (Tailwind) et la SPA de connexion.
+ * ------------------------------------------------------------------ */
+.theme-switch {
+  display: inline-flex;
+  overflow: hidden;
+  background-color: var(--switch-surface, #ffffff);
+  border: 1px solid var(--switch-border, #94a3b8);
+  border-radius: 6px;
+}
+
+html[data-theme='dark'] .theme-switch {
+  --switch-surface: #1e293b;
+  --switch-border: #475569;
+}
+
+html[data-theme='rgaa'] .theme-switch {
+  --switch-surface: #ffffff;
+  --switch-border: #000000;
+  border-width: 2px;
+}
+
+.theme-switch button {
+  padding: 5px 11px;
+  border: 0;
+  border-right: 1px solid var(--switch-border, #cbd5e1);
+  background: transparent;
+  color: var(--switch-muted, #475569);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-switch button:last-child {
+  border-right: 0;
+}
+
+.theme-switch button:hover {
+  background-color: var(--switch-hover, #f1f5f9);
+}
+
+html[data-theme='dark'] .theme-switch button {
+  --switch-muted: #94a3b8;
+  --switch-hover: #26334b;
+}
+
+html[data-theme='dark'] .theme-switch button[aria-pressed='true'] {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+html[data-theme='rgaa'] .theme-switch button {
+  --switch-muted: #000000;
+  --switch-hover: #f0f0f0;
+  --switch-border: #000000;
+}
+
+.theme-switch button[aria-pressed='true'] {
+  background-color: var(--switch-active-bg, #0f172a);
+  color: var(--switch-active-text, #ffffff);
+}
+
+html[data-theme='rgaa'] .theme-switch button[aria-pressed='true'] {
+  background-color: #000000;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Page de connexion : surfaces pilotées par le thème.
+ * (La SPA de login pose ses couleurs en dur ; ces surcharges les
+ * réécrivent par thème sans réécrire styles.css.)
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .login-root {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .login-card {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .login-label,
+html[data-theme='dark'] .login-prompt,
+html[data-theme='dark'] .login-password-toggle {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .login-input {
+  background-color: #172033;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .login-input::placeholder {
+  color: #64748b;
+}
+
+html[data-theme='rgaa'] .login-root {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-card {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: none;
+}
+
+html[data-theme='rgaa'] .login-label,
+html[data-theme='rgaa'] .login-prompt,
+html[data-theme='rgaa'] .login-password-toggle {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-input {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-input::placeholder {
+  color: #000000;
+}
+
+/* Position du sélecteur de thème sur la page de connexion. */
+.login-theme-switch {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
