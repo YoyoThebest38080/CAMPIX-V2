@@ -111,6 +111,32 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Fondations du design system IHM (3 thèmes, badges haute visibilité) — commit `7cec4fe79`
+
+Application de la direction artistique validée sur prototype (`prototypes/refonte-ihm.html`)
+aux fondations du frontend React réel, en gardant intact l'existant :
+
+- **Tokens 3 thèmes** (`frontend/src/styles/themes.css`) : clair, sombre, RGAA pilotés par
+  `data-theme` sur `<html>` ; la classe `.dark` est conservée pour la variante Tailwind ;
+  le RGAA reste sur surfaces claires (contraste renforcé, focus clavier 3px + offset 3px,
+  badges noir/blanc à bordure 2px, aucune information portée par la seule couleur).
+- **`useTheme`** étendu à 3 thèmes avec persistance `localStorage` et initialisation avant
+  premier rendu des deux SPAs (app et login).
+- **`ThemeSwitcher`** refondu en contrôle segmenté accessible (`aria-pressed`), monté dans
+  la barre supérieure de l'application et en haut à droite de la page de connexion ;
+  clés i18n ajoutées (`Login.php` + `locale/fr.po`).
+- **`Badge`** haute visibilité (bordure colorée 1.5px, fond teinté, icône SVG + libellé
+  pour `success`/`warning`/`danger`) : adopté automatiquement par tous les tableaux via
+  `StatusCell` (Displays, Playlists, Media, Schedule, Reporting, Templates…).
+
+Vérifications : typecheck OK, eslint 0 erreur, 549 tests vitest verts (ui, layout, login,
+table), build production OK, instance locale vérifiée (sélecteur présent dans le bundle
+servi, page de login 200).
+
+**Périmètre restant** (écrans à basculer progressivement sur les tokens, hors fondations) :
+rayons de coins normalisés 6–8px, densification des tableaux, drawer de détail écran,
+mire de connexion FID. Le prototype reste la référence visuelle.
+
 ### 02/12/2026 — Internationalisation française complète de l'IHM — commit `b4ec151a3`
 
 Passe globale sur les anglicismes de l'interface en français, validée en amont avec la

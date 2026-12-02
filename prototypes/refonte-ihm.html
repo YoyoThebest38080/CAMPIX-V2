@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMPIX — Prototype de refonte IHM</title>
+<style>
+/* ==========================================================================
+   CAMPIX — Prototype de refonte (hors production)
+   Style industriel : bordures 1px, rayons 6-8px, aucun dégradé, aucun blur.
+   ========================================================================== */
+
+:root {
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --border-w: 1px;
+}
+
+/* ----- Thème clair (défaut) ----- */
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --primary-bg: #0f172a;
+  --primary-text: #ffffff;
+  --focus: #0f172a;
+  --focus-w: 2px;
+  --control-border-w: 1px;
+  --badge-border-w: 1.5px;
+  --ok-border: #15803d;  --ok-bg: #f0fdf4;  --ok-text: #14532d;
+  --warn-border: #b45309; --warn-bg: #fffbeb; --warn-text: #7c2d12;
+  --bad-border: #b91c1c; --bad-bg: #fef2f2; --bad-text: #7f1d1d;
+  --row-hover: #f1f5f9;
+  --overlay: rgba(15, 23, 42, .45);
+}
+
+/* ----- Thème sombre ----- */
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #172033;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --border-strong: #475569;
+  --primary-bg: #e2e8f0;
+  --primary-text: #0f172a;
+  --focus: #f8fafc;
+  --focus-w: 2px;
+  --control-border-w: 1px;
+  --badge-border-w: 1.5px;
+  --ok-border: #4ade80;  --ok-bg: rgba(34, 197, 94, .14);  --ok-text: #86efac;
+  --warn-border: #fbbf24; --warn-bg: rgba(245, 158, 11, .14); --warn-text: #fcd34d;
+  --bad-border: #f87171; --bad-bg: rgba(239, 68, 68, .14);  --bad-text: #fca5a5;
+  --row-hover: #26334b;
+  --overlay: rgba(2, 6, 23, .6);
+}
+
+/* ----- Thème RGAA : contraste maximal, aucune info par la seule couleur ----- */
+:root[data-theme="rgaa"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --text: #000000;
+  --text-muted: #000000;
+  --border: #000000;
+  --border-strong: #000000;
+  --primary-bg: #000000;
+  --primary-text: #ffffff;
+  --focus: #000000;
+  --focus-w: 3px;
+  --control-border-w: 2px;
+  --badge-border-w: 2px;
+  --ok-border: #000000;  --ok-bg: #ffffff;  --ok-text: #000000;
+  --warn-border: #000000; --warn-bg: #ffffff; --warn-text: #000000;
+  --bad-border: #000000; --bad-bg: #ffffff; --bad-text: #000000;
+  --row-hover: #f0f0f0;
+  --overlay: rgba(0, 0, 0, .5);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Focus clavier visible partout ; renforcé en RGAA (3px + offset 3px) */
+:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: 2px;
+}
+:root[data-theme="rgaa"] :focus-visible { outline-offset: 3px; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+input  { font: inherit; color: inherit; }
+
+.nums { font-variant-numeric: tabular-nums; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: var(--control-border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); }
+.btn-primary {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border-strong);
+}
+.btn-primary:hover { opacity: .92; background: var(--primary-bg); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+:root[data-theme="rgaa"] .btn { border-width: 2px; }
+
+/* ---------- Badges de statut ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  border: var(--badge-border-w) solid var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge svg { flex: none; }
+.badge.warning { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+.badge.danger  { border-color: var(--bad-border);  background: var(--bad-bg);  color: var(--bad-text); }
+:root[data-theme="rgaa"] .badge svg { stroke: #000; }
+
+/* ---------- Sélecteur de thème (segmenté) ---------- */
+.theme-switch {
+  display: inline-flex;
+  border: var(--control-border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.theme-switch button {
+  border: 0;
+  border-right: var(--control-border-w) solid var(--border);
+  background: transparent;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.theme-switch button:last-child { border-right: 0; }
+.theme-switch button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+:root[data-theme="rgaa"] .theme-switch button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   VUE CONNEXION
+   ========================================================================== */
+#view-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+}
+.login-theme {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: left;
+}
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.login-brand .mark {
+  width: 30px; height: 30px;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 13px;
+  letter-spacing: .5px;
+}
+.login-card h1 { font-size: 19px; margin: 0 0 4px; }
+.login-sub { color: var(--text-muted); margin: 0 0 24px; font-size: 13px; }
+
+.login-card .btn-fid { width: 100%; justify-content: center; padding: 10px; }
+
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-muted); font-size: 12.5px;
+  margin: 20px 0;
+}
+.divider::before, .divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--border);
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.field .input-wrap { position: relative; display: flex; }
+.field input {
+  width: 100%;
+  padding: 8px 40px 8px 10px;
+  border: var(--control-border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+:root[data-theme="rgaa"] .field input { border-width: 2px; }
+.field input[aria-invalid="true"] { border-color: var(--bad-border); border-width: 2px; }
+.toggle-pwd {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; padding: 4px 6px; color: var(--text-muted);
+  display: grid; place-items: center;
+}
+.login-error {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  border: 2px solid var(--bad-border);
+  background: var(--bad-bg);
+  color: var(--bad-text);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.login-error.show { display: flex; }
+.login-submit { width: 100%; justify-content: center; padding: 10px; margin-top: 4px; }
+
+/* Overlay de redirection FID */
+#fid-overlay {
+  position: fixed; inset: 0;
+  background: var(--overlay);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 50;
+}
+#fid-overlay.show { display: flex; }
+#fid-overlay .panel {
+  background: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  max-width: 380px;
+  text-align: left;
+}
+#fid-overlay .spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 10px;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   VUE APPLICATION
+   ========================================================================== */
+#view-app { display: none; min-height: 100vh; }
+#view-app.show { display: flex; }
+
+/* ----- Barre latérale ----- */
+.sidebar {
+  width: 240px;
+  flex: none;
+  background: var(--surface);
+  border-right: var(--border-w) solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar .brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 10px 14px;
+  border-bottom: var(--border-w) solid var(--border);
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.sidebar .brand .mark {
+  width: 26px; height: 26px;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 800;
+}
+.nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.nav button {
+  display: flex; align-items: center; gap: 10px;
+  border: 0; background: transparent;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-muted);
+  width: 100%;
+}
+.nav button:hover { background: var(--surface-2); color: var(--text); }
+.nav button[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--text);
+}
+:root[data-theme="rgaa"] .nav button[aria-current="page"] {
+  box-shadow: none;
+  border: 2px solid #000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nav .spacer { flex: 1; }
+.sidebar-foot { border-top: var(--border-w) solid var(--border); padding-top: 10px; }
+.user-chip {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 10px; margin-bottom: 4px;
+  font-size: 13px;
+}
+.user-chip .avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: var(--control-border-w) solid var(--border-strong);
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 700;
+}
+
+/* ----- Zone principale ----- */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--surface);
+  border-bottom: var(--border-w) solid var(--border);
+  padding: 10px 20px;
+  display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar h2 { font-size: 16px; margin: 0; margin-right: 6px; }
+.topbar .grow { flex: 1; }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  border: var(--control-border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 10px;
+  min-width: 220px;
+}
+.search input {
+  border: 0; background: transparent; padding: 7px 0; width: 100%;
+  outline: none;
+}
+.search input:focus-visible { outline: none; }
+.search:focus-within { outline: var(--focus-w) solid var(--focus); outline-offset: 2px; }
+
+.chipbar { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  border: var(--control-border-w) solid var(--border-strong);
+  background: var(--surface);
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.chip[aria-pressed="true"] { background: var(--primary-bg); color: var(--primary-text); }
+.chip:hover { background: var(--surface-2); }
+.chip[aria-pressed="true"]:hover { background: var(--primary-bg); }
+:root[data-theme="rgaa"] .chip { border-width: 2px; color: #000; }
+:root[data-theme="rgaa"] .chip[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+
+.content { padding: 18px 20px 40px; }
+
+/* ----- Bandeau de synthèse ----- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kpi {
+  background: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.kpi .label {
+  font-size: 12px; font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.kpi .value { font-size: 24px; font-weight: 700; margin-top: 2px; }
+.kpi .hint { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ----- Tableau dense ----- */
+.panel {
+  background: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+thead th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 9px 14px;
+  border-bottom: var(--border-w) solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 14px;
+  border-bottom: var(--border-w) solid var(--border);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr.rowlink { cursor: pointer; }
+tbody tr.rowlink:hover td { background: var(--row-hover); }
+tbody tr:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: -2px; }
+.cell-title { font-weight: 600; }
+.cell-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+td.nums, th.nums { font-variant-numeric: tabular-nums; }
+.row-actions { display: flex; gap: 4px; justify-content: flex-end; }
+.icon-btn {
+  border: var(--control-border-w) solid transparent;
+  background: transparent;
+  border-radius: var(--radius);
+  padding: 5px;
+  display: grid; place-items: center;
+  color: var(--text-muted);
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.empty {
+  padding: 40px; text-align: center; color: var(--text-muted);
+}
+
+/* ----- Drawer de détail ----- */
+#drawer-backdrop {
+  position: fixed; inset: 0;
+  background: var(--overlay);
+  display: none;
+  z-index: 30;
+}
+#drawer-backdrop.show { display: block; }
+#drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 420px; max-width: 92vw;
+  background: var(--surface);
+  border-left: var(--border-w) solid var(--border);
+  z-index: 31;
+  transform: translateX(105%);
+  transition: transform .18s ease-out;
+  display: flex; flex-direction: column;
+}
+#drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 16px 18px;
+  border-bottom: var(--border-w) solid var(--border);
+}
+.drawer-head h3 { margin: 0; font-size: 15px; }
+.drawer-head .sub { color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+.drawer-head .close { margin-left: auto; }
+.drawer-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+.drawer-section { margin-bottom: 18px; }
+.drawer-section h4 {
+  margin: 0 0 8px;
+  font-size: 11.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .4px;
+  color: var(--text-muted);
+}
+.kv {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 5px 12px;
+  font-size: 13px;
+}
+.kv dt { color: var(--text-muted); }
+.kv dd { margin: 0; font-weight: 500; }
+.drawer-actions {
+  border-top: var(--border-w) solid var(--border);
+  padding: 14px 18px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.toast {
+  position: fixed;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 9px 16px;
+  font-size: 13px; font-weight: 600;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+}
+.toast.show { opacity: 1; }
+
+/* ----- Vues secondaires ----- */
+.placeholder-list { display: grid; gap: 10px; }
+.placeholder-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.placeholder-item .name { font-weight: 600; }
+.placeholder-item .meta { color: var(--text-muted); font-size: 12.5px; }
+.placeholder-item .badge { margin-left: auto; }
+
+/* ----- Responsive ----- */
+.burger { display: none; }
+@media (max-width: 960px) {
+  .sidebar {
+    position: fixed; left: 0; top: 0; z-index: 40;
+    transform: translateX(-105%);
+    transition: transform .18s ease-out;
+    box-shadow: none;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .burger { display: inline-flex; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .kv { grid-template-columns: 120px 1fr; }
+  .search { min-width: 140px; flex: 1; }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .topbar { padding: 10px 12px; }
+  .content { padding: 14px 12px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================================================================
+     VUE 1 : CONNEXION
+     ====================================================================== -->
+<div id="view-login">
+  <div class="login-theme" role="group" aria-label="Choix du thème">
+    <div class="theme-switch" data-theme-switch>
+      <button type="button" data-set-theme="light" aria-pressed="true">Clair</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">Sombre</button>
+      <button type="button" data-set-theme="rgaa" aria-pressed="false">RGAA</button>
+    </div>
+  </div>
+
+  <main class="login-card" aria-labelledby="login-title">
+    <div class="login-brand">
+      <span class="mark" aria-hidden="true">CX</span>
+      <strong>CAMPIX</strong>
+    </div>
+    <h1 id="login-title">Connexion à la plateforme</h1>
+    <p class="login-sub">Gestion des écrans et diffusions — instance de démonstration.</p>
+
+    <button type="button" class="btn btn-primary btn-fid" id="btn-fid">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <circle cx="9" cy="10" r="2"/>
+        <path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3"/>
+        <path d="M15 9h4M15 13h4"/>
+      </svg>
+      Se connecter avec FID
+    </button>
+
+    <div class="divider" role="separator">ou avec un compte local</div>
+
+    <div class="login-error" id="login-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-top:1px;flex:none">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v5M12 16.5v.5"/>
+      </svg>
+      <span id="login-error-text">Identifiant ou mot de passe incorrect.</span>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="login-user">Identifiant</label>
+        <input id="login-user" name="user" type="text" autocomplete="username"
+               aria-describedby="login-error">
+      </div>
+      <div class="field">
+        <label for="login-pwd">Mot de passe</label>
+        <div class="input-wrap">
+          <input id="login-pwd" name="password" type="password" autocomplete="current-password">
+          <button type="button" class="toggle-pwd" id="toggle-pwd"
+                  aria-label="Afficher le mot de passe" aria-pressed="false">
+            <svg id="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+              <circle cx="12" cy="12" r="2.5"/>
+            </svg>
+            <svg id="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none">
+              <path d="M2 12s3.5-6 10-6c2 0 3.8.6 5.3 1.5M22 12s-3.5 6-10 6c-2 0-3.8-.6-5.3-1.5"/>
+              <path d="M4 20 20 4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary login-submit">Se connecter</button>
+    </form>
+  </main>
+</div>
+
+<!-- Overlay : simulation de redirection vers l'IHM FID -->
+<div id="fid-overlay" role="alertdialog" aria-labelledby="fid-title" aria-describedby="fid-desc">
+  <div class="panel">
+    <h3 id="fid-title" style="margin:0 0 8px">
+      <span class="spinner" aria-hidden="true"></span>Redirection vers le FID
+    </h3>
+    <p id="fid-desc" style="margin:0 0 14px;color:var(--text-muted);font-size:13px">
+      Authentification SNCF en cours (fournisseur d'identité simulé).
+      Vous serez ramené vers CAMPIX après validation.
+    </p>
+    <button type="button" class="btn btn-sm" id="fid-cancel">Annuler</button>
+    <button type="button" class="btn btn-sm btn-primary" id="fid-continue" style="margin-left:8px">
+      Simuler la validation FID
+    </button>
+  </div>
+</div>
+
+<!-- ======================================================================
+     VUE 2 : APPLICATION
+     ====================================================================== -->
+<div id="view-app">
+  <nav class="sidebar" id="sidebar" aria-label="Navigation principale">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">CX</span>
+      CAMPIX
+    </div>
+    <div class="nav" id="nav" role="list">
+      <button type="button" data-nav="dashboard" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/>
+          <rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>
+        </svg>
+        Tableau de bord
+      </button>
+      <button type="button" data-nav="screens" aria-current="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+        Écrans
+      </button>
+      <button type="button" data-nav="layouts" aria-current="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>
+        </svg>
+        Layouts
+      </button>
+      <button type="button" data-nav="campaigns" aria-current="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/>
+          <path d="M16 8a5 5 0 0 1 0 8"/>
+        </svg>
+        Campagnes
+      </button>
+      <button type="button" data-nav="media" aria-current="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/>
+          <path d="m5 19 5-5 3 3 3-3 3 3"/>
+        </svg>
+        Médias
+      </button>
+      <button type="button" data-nav="schedule" aria-current="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>
+        </svg>
+        Planification
+      </button>
+      <div class="spacer"></div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <span class="avatar" aria-hidden="true">AM</span>
+        <span>a.moreau<br><span style="color:var(--text-muted);font-size:11.5px">Exploitation</span></span>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-logout" style="width:100%;justify-content:center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+        Déconnexion
+      </button>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-ghost icon-btn burger" id="btn-burger"
+              aria-label="Ouvrir la navigation" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <h2 id="view-title">Écrans &amp; Diffusions</h2>
+      <div class="grow"></div>
+      <div class="search" id="search-wrap" role="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/>
+        </svg>
+        <input id="search" type="search" placeholder="Rechercher un écran, un lieu…"
+               aria-label="Recherche rapide">
+      </div>
+      <div class="chipbar" id="status-filters" role="group" aria-label="Filtrer par statut">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-filter="success" aria-pressed="false">Diffusé</button>
+        <button type="button" class="chip" data-filter="warning" aria-pressed="false">Brouillon</button>
+        <button type="button" class="chip" data-filter="danger" aria-pressed="false">Bloquant</button>
+      </div>
+      <div class="theme-switch" data-theme-switch role="group" aria-label="Choix du thème">
+        <button type="button" data-set-theme="light" aria-pressed="true">Clair</button>
+        <button type="button" data-set-theme="dark" aria-pressed="false">Sombre</button>
+        <button type="button" data-set-theme="rgaa" aria-pressed="false">RGAA</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-action">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Nouvel écran
+      </button>
+    </header>
+
+    <div class="content">
+      <!-- ======= Vue : Écrans & Diffusions ======= -->
+      <section id="section-screens" aria-label="Liste des écrans">
+        <div class="kpis" id="kpis"></div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table aria-describedby="table-help">
+              <caption id="table-help" class="sr-only" style="position:absolute;left:-9999px">
+                Liste des écrans. Cliquer sur une ligne pour ouvrir le détail du lecteur.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nom &amp; emplacement</th>
+                  <th scope="col" class="nums">Résolution</th>
+                  <th scope="col">Layout actif</th>
+                  <th scope="col" class="nums">Dernière sync.</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col" style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="screens-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="screens-empty" style="display:none">
+            Aucun écran ne correspond aux critères de recherche et de filtre.
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= Vue : Tableau de bord ======= -->
+      <section id="section-dashboard" style="display:none" aria-label="Tableau de bord">
+        <div class="kpis" id="kpis-dash"></div>
+        <div class="panel" style="padding:16px 18px">
+          <h3 style="margin:0 0 12px;font-size:14px">Répartition des écrans par statut</h3>
+          <div id="dash-repart" style="display:grid;gap:10px"></div>
+        </div>
+      </section>
+
+      <!-- ======= Vues secondaires (contenu réel hors périmètre du prototype) ======= -->
+      <section id="section-layouts" style="display:none" aria-label="Layouts"></section>
+      <section id="section-campaigns" style="display:none" aria-label="Campagnes"></section>
+      <section id="section-media" style="display:none" aria-label="Médias"></section>
+      <section id="section-schedule" style="display:none" aria-label="Planification"></section>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer de détail écran -->
+<div id="drawer-backdrop"></div>
+<aside id="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <div>
+      <h3 id="drawer-title">Écran</h3>
+      <div class="sub" id="drawer-sub"></div>
+    </div>
+    <button type="button" class="btn btn-ghost icon-btn close" id="drawer-close" aria-label="Fermer le panneau">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-section">
+      <h4>Statut</h4>
+      <div id="drawer-status"></div>
+    </div>
+    <div class="drawer-section">
+      <h4>Lecteur</h4>
+      <dl class="kv" id="drawer-player"></dl>
+    </div>
+    <div class="drawer-section">
+      <h4>Layout en diffusion</h4>
+      <dl class="kv" id="drawer-layout"></dl>
+    </div>
+  </div>
+  <div class="drawer-actions">
+    <button type="button" class="btn btn-primary btn-sm" id="btn-validate"></button>
+    <button type="button" class="btn btn-sm" id="btn-restart">Redémarrer le lecteur</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ======================================================================
+   Données de démonstration (fictives)
+   ====================================================================== */
+var screens = [
+  { id: 1, name: "Hall Accueil — Écran Principal", place: "Gare de Lyon — Paris",
+    res: "1920×1080", layout: "Accueil Voyageurs v3", layoutStatus: "success",
+    sync: "il y a 2 min", status: "success", statusLabel: "En ligne",
+    player: { version: "Player v4.2.1", ip: "10.42.18.7", disk: "62 % utilisé", uptime: "34 j 6 h", storage: "18 Go / 47 Go" } },
+  { id: 2, name: "Cafétéria Nord", place: "Part-Dieu — Lyon",
+    res: "1920×1080", layout: "Menus du jour", layoutStatus: "success",
+    sync: "il y a 5 min", status: "success", statusLabel: "En ligne",
+    player: { version: "Player v4.2.1", ip: "10.42.19.3", disk: "41 % utilisé", uptime: "12 j 2 h", storage: "9 Go / 22 Go" } },
+  { id: 3, name: "Couloir Bâtiment B", place: "Flandres — Lille",
+    res: "1366×768", layout: "Info travaux — Semaine 49", layoutStatus: "warning",
+    sync: "il y a 47 min", status: "warning", statusLabel: "Sync partielle",
+    player: { version: "Player v4.1.9", ip: "10.44.3.21", disk: "78 % utilisé", uptime: "3 j 22 h", storage: "30 Go / 38 Go" } },
+  { id: 4, name: "Quai 12 — Départs", place: "Montparnasse — Paris",
+    res: "1920×1080", layout: "Départs temps réel", layoutStatus: "success",
+    sync: "il y a 1 min", status: "success", statusLabel: "En ligne",
+    player: { version: "Player v4.2.1", ip: "10.42.22.9", disk: "35 % utilisé", uptime: "51 j 1 h", storage: "6 Go / 18 Go" } },
+  { id: 5, name: "Salle d'attente Clients", place: "Gare de Rennes",
+    res: "1280×720", layout: "Consignes de sécurité", layoutStatus: "warning",
+    sync: "hier, 18:42", status: "danger", statusLabel: "Hors ligne",
+    player: { version: "Player v4.1.6", ip: "10.45.8.14", disk: "91 % utilisé", uptime: "—", storage: "34 Go / 37 Go" } },
+  { id: 6, name: "Vestibule Bâtiment C", place: "Chantenay — Nantes",
+    res: "1920×1080", layout: "Accueil sociétés", layoutStatus: "success",
+    sync: "il y a 12 min", status: "success", statusLabel: "En ligne",
+    player: { version: "Player v4.2.1", ip: "10.43.11.2", disk: "48 % utilisé", uptime: "20 j 9 h", storage: "11 Go / 24 Go" } },
+  { id: 7, name: "Hall Bagages", place: "St-Charles — Marseille",
+    res: "1920×1200", layout: "Correspondances TGV", layoutStatus: "success",
+    sync: "il y a 3 h 21", status: "warning", statusLabel: "En attente",
+    player: { version: "Player v4.1.9", ip: "10.46.5.30", disk: "57 % utilisé", uptime: "8 j 14 h", storage: "14 Go / 25 Go" } },
+  { id: 8, name: "Parking P2 — Sortie", place: "St-Jean — Bordeaux",
+    res: "1080×1920", layout: "Stationnement & accès", layoutStatus: "danger",
+    sync: "il y a 6 h 04", status: "danger", statusLabel: "Erreur",
+    player: { version: "Player v4.0.4", ip: "10.47.2.6", disk: "97 % utilisé", uptime: "—", storage: "29 Go / 30 Go" } }
+];
+
+var secondaryViews = {
+  layouts: {
+    title: "Layouts",
+    items: [
+      { name: "Accueil Voyageurs v3", meta: "2 régions · 5 widgets · modifié il y a 2 j", status: "success", label: "Diffusé" },
+      { name: "Départs temps réel", meta: "1 région · 3 widgets · modifié il y a 5 j", status: "success", label: "Diffusé" },
+      { name: "Info travaux — Semaine 49", meta: "3 régions · 8 widgets · modifié hier", status: "warning", label: "Brouillon" },
+      { name: "Consignes de sécurité", meta: "1 région · 2 widgets · modifié il y a 12 j", status: "warning", label: "En attente" },
+      { name: "Stationnement & accès", meta: "2 régions · 4 widgets · modifié il y a 30 j", status: "danger", label: "Bloquant" }
+    ]
+  },
+  campaigns: {
+    title: "Campagnes",
+    items: [
+      { name: "Information voyageurs — Décembre", meta: "4 layouts · du 01/12 au 31/12", status: "success", label: "Planifiée" },
+      { name: "Sécurité — Campagne trimestrielle", meta: "2 layouts · du 15/01 au 31/03", status: "warning", label: "À valider" },
+      { name: "Travaux ligne RER B", meta: "1 layout · en cours", status: "danger", label: "Interrompue" }
+    ]
+  },
+  media: {
+    title: "Médias",
+    items: [
+      { name: "plan-gare-lyon.svg", meta: "Image · 240 Ko · utilisé dans 3 layouts", status: "success", label: "Publié" },
+      { name: "video-consignes.mp4", meta: "Vidéo · 48 Mo · utilisé dans 1 layout", status: "success", label: "Publié" },
+      { name: "banniere-hiver.png", meta: "Image · 1,2 Mo · non utilisé", status: "warning", label: "À relire" },
+      { name: "horaires-fete.pdf", meta: "PDF · 640 Ko · référencé", status: "success", label: "Publié" }
+    ]
+  },
+  schedule: {
+    title: "Planification",
+    items: [
+      { name: "Groupes d'écrans — Île-de-France", meta: "12 événements cette semaine", status: "success", label: "Actif" },
+      { name: "Maintenance — Nuit du 05/12", meta: "Interruption programmée 01:00 → 03:00", status: "warning", label: "À confirmer" },
+      { name: "Campagne sécurité T1", meta: "Du 15/01 au 31/03 · 3 groupes", status: "success", label: "Actif" }
+    ]
+  }
+};
+
+/* ======================================================================
+   Icônes SVG des badges (réutilisables)
+   ====================================================================== */
+var ICONS = {
+  success: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  warning: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>',
+  danger:  '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>'
+};
+
+function badge(status, label) {
+  return '<span class="badge ' + status + '">' + ICONS[status] + label + "</span>";
+}
+
+/* ======================================================================
+   Thème
+   ====================================================================== */
+var THEME_KEY = "campix-theme";
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* stockage indisponible */ }
+  document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-set-theme") === theme ? "true" : "false");
+  });
+}
+
+document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+  btn.addEventListener("click", function () { applyTheme(btn.getAttribute("data-set-theme")); });
+});
+
+(function initTheme() {
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+  applyTheme(saved || "light");
+})();
+
+/* ======================================================================
+   Navigation entre vues
+   ====================================================================== */
+var viewTitle = document.getElementById("view-title");
+
+function showLogin() {
+  document.getElementById("view-app").classList.remove("show");
+  document.getElementById("view-login").style.display = "flex";
+  document.getElementById("login-user").focus();
+}
+
+function showApp() {
+  document.getElementById("view-login").style.display = "none";
+  document.getElementById("view-app").classList.add("show");
+}
+
+document.getElementById("btn-logout").addEventListener("click", function () {
+  closeDrawer();
+  showLogin();
+  toast("Déconnecté.");
+});
+
+var NAV_TITLES = {
+  dashboard: "Tableau de bord",
+  screens: "Écrans & Diffusions",
+  layouts: "Layouts",
+  campaigns: "Campagnes",
+  media: "Médias",
+  schedule: "Planification"
+};
+
+function switchNav(key) {
+  document.querySelectorAll("#nav button[data-nav]").forEach(function (b) {
+    b.setAttribute("aria-current", b.getAttribute("data-nav") === key ? "page" : "false");
+  });
+  viewTitle.textContent = NAV_TITLES[key] || key;
+
+  document.querySelectorAll(".content > section").forEach(function (s) { s.style.display = "none"; });
+  document.getElementById("section-" + key).style.display = "";
+
+  // Les filtres et la recherche ne concernent que la vue Écrans
+  var screensOnly = key === "screens";
+  document.getElementById("search-wrap").style.display = screensOnly ? "" : "none";
+  document.getElementById("status-filters").style.display = screensOnly ? "" : "none";
+
+  closeSidebar();
+  if (key === "screens") renderScreens();
+}
+
+document.querySelectorAll("#nav button[data-nav]").forEach(function (b) {
+  b.addEventListener("click", function () { switchNav(b.getAttribute("data-nav")); });
+});
+
+/* ======================================================================
+   Vue Écrans : KPIs + tableau + filtres
+   ====================================================================== */
+var state = { search: "", filter: "all" };
+
+function kpiHtml(label, value, hint) {
+  return '<div class="kpi"><div class="label">' + label + '</div>' +
+    '<div class="value nums">' + value + '</div>' +
+    '<div class="hint">' + hint + "</div></div>";
+}
+
+function renderKpis() {
+  var online = screens.filter(function (s) { return s.status === "success"; }).length;
+  var warn = screens.filter(function (s) { return s.status === "warning"; }).length;
+  var bad = screens.filter(function (s) { return s.status === "danger"; }).length;
+  var html =
+    kpiHtml("Écrans", screens.length, "sur 12 autorisés") +
+    kpiHtml("En ligne", online, "synchronisés sous 15 min") +
+    kpiHtml("Alertes", warn, "sync partielle ou en attente") +
+    kpiHtml("Hors ligne", bad, "action requise");
+  document.getElementById("kpis").innerHTML = html;
+  document.getElementById("kpis-dash").innerHTML = html;
+}
+
+function matches(s) {
+  if (state.filter !== "all" && s.status !== state.filter) return false;
+  if (!state.search) return true;
+  var q = state.search.toLowerCase();
+  return (s.name + " " + s.place + " " + s.layout).toLowerCase().indexOf(q) !== -1;
+}
+
+function renderScreens() {
+  var body = document.getElementById("screens-body");
+  var rows = screens.filter(matches);
+  body.innerHTML = rows.map(function (s) {
+    return '<tr class="rowlink" tabindex="0" data-id="' + s.id + '" ' +
+      'aria-label="Ouvrir le détail de ' + s.name.replace(/"/g, "&quot;") + '">' +
+      '<td><div class="cell-title">' + s.name + "</div>" +
+      '<div class="cell-sub">' + s.place + "</div></td>" +
+      '<td class="nums">' + s.res + "</td>" +
+      "<td>" + s.layout + "</td>" +
+      '<td class="nums">' + s.sync + "</td>" +
+      "<td>" + badge(s.status, s.statusLabel) + "</td>" +
+      '<td><div class="row-actions">' +
+      '<button type="button" class="icon-btn" data-act="open" data-id="' + s.id + '" aria-label="Ouvrir le détail">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/></svg></button>' +
+      '<button type="button" class="icon-btn" data-act="refresh" data-id="' + s.id + '" aria-label="Demander une synchronisation">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg></button>' +
+      "</div></td></tr>";
+  }).join("");
+  document.getElementById("screens-empty").style.display = rows.length ? "none" : "";
+}
+
+document.getElementById("search").addEventListener("input", function (e) {
+  state.search = e.target.value.trim();
+  renderScreens();
+});
+
+document.querySelectorAll("#status-filters .chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    state.filter = chip.getAttribute("data-filter");
+    document.querySelectorAll("#status-filters .chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderScreens();
+  });
+});
+
+document.getElementById("screens-body").addEventListener("click", function (e) {
+  var act = e.target.closest("[data-act]");
+  var row = e.target.closest("tr[data-id]");
+  if (act) {
+    var id = parseInt(act.getAttribute("data-id"), 10);
+    if (act.getAttribute("data-act") === "refresh") {
+      toast("Demande de synchronisation envoyée.");
+    } else {
+      openDrawer(id);
+    }
+    e.stopPropagation();
+    return;
+  }
+  if (row) openDrawer(parseInt(row.getAttribute("data-id"), 10));
+});
+
+document.getElementById("screens-body").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.matches("tr[data-id]")) {
+    openDrawer(parseInt(e.target.getAttribute("data-id"), 10));
+  }
+});
+
+document.getElementById("btn-action").addEventListener("click", function () {
+  toast("Création d'écran : hors périmètre du prototype.");
+});
+
+/* ======================================================================
+   Drawer de détail
+   ====================================================================== */
+var drawer = document.getElementById("drawer");
+var backdrop = document.getElementById("drawer-backdrop");
+var currentId = null;
+var lastFocused = null;
+
+function kv(dt, dd) { return "<dt>" + dt + "</dt><dd>" + dd + "</dd>"; }
+
+function openDrawer(id) {
+  var s = screens.find(function (x) { return x.id === id; });
+  if (!s) return;
+  currentId = id;
+  lastFocused = document.activeElement;
+
+  document.getElementById("drawer-title").textContent = s.name;
+  document.getElementById("drawer-sub").textContent = s.place;
+  document.getElementById("drawer-status").innerHTML =
+    badge(s.status, s.statusLabel) + " — " + s.sync;
+
+  document.getElementById("drawer-player").innerHTML =
+    kv("Version", s.player.version) +
+    kv("Adresse IP", '<span class="nums">' + s.player.ip + "</span>") +
+    kv("Stockage", '<span class="nums">' + s.player.storage + " (" + s.player.disk + ')</span>') +
+    kv("Disponibilité", '<span class="nums">' + s.player.uptime + "</span>");
+
+  document.getElementById("drawer-layout").innerHTML =
+    kv("Layout", s.layout) +
+    kv("État du layout", badge(s.layoutStatus, s.layoutStatus === "success" ? "Diffusé" : s.layoutStatus === "warning" ? "Brouillon" : "Bloquant")) +
+    kv("Dernière sync.", '<span class="nums">' + s.sync + "</span>");
+
+  var btn = document.getElementById("btn-validate");
+  if (s.layoutStatus === "success") {
+    btn.textContent = "Passer en brouillon";
+  } else {
+    btn.textContent = "Valider le layout";
+  }
+
+  drawer.classList.add("open");
+  backdrop.classList.add("show");
+  document.getElementById("drawer-close").focus();
+}
+
+function closeDrawer() {
+  drawer.classList.remove("open");
+  backdrop.classList.remove("show");
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+  currentId = null;
+}
+
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+backdrop.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+});
+
+document.getElementById("btn-validate").addEventListener("click", function () {
+  var s = screens.find(function (x) { return x.id === currentId; });
+  if (!s) return;
+  if (s.layoutStatus === "success") {
+    s.layoutStatus = "warning";
+    s.statusLabel = "Brouillon";
+    if (s.status === "success") { s.status = "warning"; s.statusLabel = "Sync partielle"; s.sync = "à l'instant"; }
+    toast("Layout « " + s.layout + " » passé en brouillon.");
+  } else {
+    s.layoutStatus = "success";
+    s.status = "success";
+    s.statusLabel = "En ligne";
+    s.sync = "à l'instant";
+    toast("Layout « " + s.layout + " » validé et diffusé.");
+  }
+  openDrawer(currentId);
+  renderKpis();
+  renderScreens();
+  renderDashboard();
+});
+
+document.getElementById("btn-restart").addEventListener("click", function () {
+  toast("Redémarrage du lecteur demandé.");
+});
+
+/* ======================================================================
+   Tableau de bord + vues secondaires
+   ====================================================================== */
+function renderDashboard() {
+  var counts = { success: 0, warning: 0, danger: 0 };
+  var labels = { success: "En ligne", warning: "Alerte", danger: "Hors ligne" };
+  screens.forEach(function (s) { counts[s.status]++; });
+  var total = screens.length;
+  document.getElementById("dash-repart").innerHTML =
+    ["success", "warning", "danger"].map(function (k) {
+      var n = counts[k];
+      var pct = Math.round((n / total) * 100);
+      return '<div style="display:grid;grid-template-columns:130px 1fr 90px;align-items:center;gap:12px">' +
+        "<span>" + labels[k] + "</span>" +
+        '<div style="border:1px solid var(--border);border-radius:4px;height:14px;background:var(--surface-2)">' +
+        '<div style="height:100%;width:' + pct + "%;background:var(--text);border-radius:3px\"></div></div>" +
+        '<span class="nums" style="text-align:right">' + n + " / " + total + "</span></div>";
+    }).join("");
+}
+
+function renderSecondary(key) {
+  var view = secondaryViews[key];
+  if (!view) return "";
+  return '<div class="panel" style="padding:16px 18px">' +
+    '<p style="margin:0 0 14px;color:var(--text-muted);font-size:13px">' +
+    "Vue de démonstration — le contenu détaillé de « " + view.title +
+    " » sera repris de l'existant lors de la refonte.</p>" +
+    '<div class="placeholder-list">' +
+    view.items.map(function (it) {
+      return '<div class="placeholder-item"><div><div class="name">' + it.name + "</div>" +
+        '<div class="meta">' + it.meta + "</div></div>" +
+        badge(it.status, it.label) + "</div>";
+    }).join("") + "</div></div>";
+}
+
+["layouts", "campaigns", "media", "schedule"].forEach(function (key) {
+  document.getElementById("section-" + key).innerHTML = renderSecondary(key);
+});
+
+/* ======================================================================
+   Toast + burger mobile
+   ====================================================================== */
+var toastTimer = null;
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+var sidebar = document.getElementById("sidebar");
+var burger = document.getElementById("btn-burger");
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  burger.setAttribute("aria-expanded", "false");
+}
+burger.addEventListener("click", function () {
+  var open = sidebar.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.addEventListener("click", function (e) {
+  if (sidebar.classList.contains("open") &&
+      !sidebar.contains(e.target) && !burger.contains(e.target)) closeSidebar();
+});
+
+/* ======================================================================
+   Connexion
+   ====================================================================== */
+document.getElementById("btn-fid").addEventListener("click", function () {
+  document.getElementById("fid-overlay").classList.add("show");
+  document.getElementById("fid-cancel").focus();
+});
+document.getElementById("fid-cancel").addEventListener("click", function () {
+  document.getElementById("fid-overlay").classList.remove("show");
+  document.getElementById("btn-fid").focus();
+});
+document.getElementById("fid-continue").addEventListener("click", function () {
+  document.getElementById("fid-overlay").classList.remove("show");
+  showApp();
+  toast("Connecté via FID (session simulée).");
+});
+
+var pwdInput = document.getElementById("login-pwd");
+document.getElementById("toggle-pwd").addEventListener("click", function () {
+  var show = pwdInput.type === "password";
+  pwdInput.type = show ? "text" : "password";
+  document.getElementById("eye-open").style.display = show ? "none" : "";
+  document.getElementById("eye-closed").style.display = show ? "" : "none";
+  this.setAttribute("aria-pressed", show ? "true" : "false");
+  this.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+});
+
+document.getElementById("login-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var user = document.getElementById("login-user");
+  var err = document.getElementById("login-error");
+  var errText = document.getElementById("login-error-text");
+  if (!user.value.trim() || !pwdInput.value) {
+    errText.textContent = !user.value.trim()
+      ? "Veuillez saisir votre identifiant."
+      : "Veuillez saisir votre mot de passe.";
+    err.classList.add("show");
+    (!user.value.trim() ? user : pwdInput).setAttribute("aria-invalid", "true");
+    (!user.value.trim() ? user : pwdInput).focus();
+    return;
+  }
+  // Prototype : toute combinaison non vide est acceptée.
+  err.classList.remove("show");
+  user.removeAttribute("aria-invalid");
+  pwdInput.removeAttribute("aria-invalid");
+  showApp();
+  toast("Connecté en tant que " + user.value.trim() + " (session simulée).");
+});
+
+["login-user", "login-pwd"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", function () {
+    this.removeAttribute("aria-invalid");
+    document.getElementById("login-error").classList.remove("show");
+  });
+});
+
+/* ----- Initialisation ----- */
+renderKpis();
+renderScreens();
+renderDashboard();
+</script>
+</body>
+</html>
