@@ -137,6 +137,32 @@ servi, page de login 200).
 rayons de coins normalisés 6–8px, densification des tableaux, drawer de détail écran,
 mire de connexion FID. Le prototype reste la référence visuelle.
 
+#### Référentiel visuel — `prototypes/refonte-ihm.html`
+
+Prototype interactif auto-suffisant (un seul fichier HTML, aucune dépendance réseau),
+versionné dans le dépôt. S'ouvre directement dans un navigateur (`prototypes/refonte-ihm.html`)
+ou est servi par n'importe quel serveur statique. Il documente la cible visuelle de la
+refonte : page de connexion (FID + compte local, sélecteur de thème), vue Écrans &amp;
+Diffusions (KPIs, tableau dense, filtres de statut, drawer de détail), tableau de bord et
+vues secondaires, le tout commutable en direct entre les trois thèmes.
+
+Conventions à respecter lors de la bascule de chaque écran (décisions de design validées) :
+
+- Style industriel sobre : aucune ombre floue marquée, aucun dégradé, aucun effet de
+  verre ; bordures nettes de 1px, rayons de coins limités à 6–8px.
+- Typographie sans-serif (Inter / système) ; `font-variant-numeric: tabular-nums`
+  (utilitaire Tailwind `tabular-nums`) sur horaires, résolutions, durées et compteurs.
+- Statuts jamais portés par la seule couleur : toujours icône SVG distincte + libellé
+  texte explicite (composant `Badge` — voir plus haut).
+- Thème RGAA : contraste maximal (noir/blanc), bordures 2px sur contrôles et badges,
+  focus clavier `outline: 3px solid` avec `offset: 3px`, soulignement des états actifs.
+- Tableaux denses : en-têtes en petites capitales espacées, lignes cliquables avec
+  panneau de détail latéral, actions rapides en bout de ligne.
+
+Séquence de bascule proposée : vue Écrans (la plus utilisée en exploitation), puis
+tableau de bord, puis Layouts/Campagnes/Médias/Planification, puis mire de connexion
+(bouton FID + sélecteur de thème déjà en place).
+
 ### 02/12/2026 — Internationalisation française complète de l'IHM — commit `b4ec151a3`
 
 Passe globale sur les anglicismes de l'interface en français, validée en amont avec la
