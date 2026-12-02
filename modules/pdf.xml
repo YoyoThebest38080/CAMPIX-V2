@@ -65,6 +65,7 @@
 var widgetData = xiboIC.get(id, 'widgetData');
 var url = widgetData.libraryId;
 pdfjsLib.GlobalWorkerOptions.workerSrc = "[[assetId=pdfWorkerSrc]]";
+pdfjsLib.GlobalWorkerOptions.rendererSrc = "[[assetId=pdfRendererSrc]]";
 
 var pdfDoc = null,
   pageNum = 1,
@@ -170,7 +171,11 @@ function onFirstPage() {
 /**
 * Asynchronously downloads PDF.
 */
-pdfjsLib.getDocument({url: url, isEvalSupported: false}).promise.then(function(pdfDoc_) {
+pdfjsLib.getDocument({
+    url: url,
+    isEvalSupported: false,
+    wasmUrl: "[[assetId=pdfWasmDir]]"
+  }).promise.then(function(pdfDoc_) {
   pdfDoc = pdfDoc_;
   pdfLoaded = true;
 
@@ -213,6 +218,8 @@ window.addEventListener('resize', function(event) {
 }, true);
     ]]></onInitialize>
     <assets>
-        <asset id="pdfWorkerSrc" type="path" mimeType="text/javascript" isAutoInclude="false" path="/modules/assets/pdfjs/pdf.worker.js"></asset>
+        <asset id="pdfWorkerSrc" type="path" mimeType="text/javascript" isAutoInclude="false" path="/modules/assets/pdfjs/pdf.worker.min.mjs"></asset>
+        <asset id="pdfRendererSrc" type="path" mimeType="text/javascript" isAutoInclude="false" path="/modules/assets/pdfjs/pdf.renderer.min.mjs"></asset>
+        <asset id="pdfWasmDir" type="path" mimeType="text/plain" isAutoInclude="false" path="/modules/assets/pdfjs/wasm/"></asset>
     </assets>
 </module>

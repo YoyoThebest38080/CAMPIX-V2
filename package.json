@@ -117,7 +117,7 @@
     "moment-jalaali": "~0.10.1",
     "moment-timezone": "^0.5.45",
     "moveable": "^0.53.0",
-    "pdfjs-dist": "2.4.456",
+    "pdfjs-dist": "^6.5.438",
     "persian-date": "^1.1.0",
     "persian-datepicker": "^1.2.0",
     "select2": "4.1.0-rc.0",

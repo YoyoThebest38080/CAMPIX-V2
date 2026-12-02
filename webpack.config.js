@@ -244,8 +244,16 @@ const moduleConfig = function(env) {
         patterns: [
           // Copy directory contents to {output}/
           {
-            from: 'node_modules/pdfjs-dist/es5/build/pdf.worker.js',
-            to: 'assets/pdfjs/pdf.worker.js',
+            from: 'node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs',
+            to: 'assets/pdfjs/pdf.worker.min.mjs',
+          },
+          {
+            from: 'node_modules/pdfjs-dist/legacy/build/pdf.renderer.min.mjs',
+            to: 'assets/pdfjs/pdf.renderer.min.mjs',
+          },
+          {
+            from: 'node_modules/pdfjs-dist/wasm',
+            to: 'assets/pdfjs/wasm',
           },
         ],
       }),

@@ -57,8 +57,9 @@ require('./handlebars-helpers.js');
 // Include HLS.js
 window.Hls = require('hls.js');
 
-// Include PDFjs
-window.pdfjsLib = require('pdfjs-dist/es5/build/pdf.js');
+// Include PDFjs (ESM build; PDF rendering requires a modern browser and is
+// not supported on Tizen and webOS displays)
+window.pdfjsLib = require('pdfjs-dist/legacy/build/pdf.min.mjs');
 
 // Include common helpers/transformer
 window.transformer = require('../../ui/src/helpers/transformer.js');
