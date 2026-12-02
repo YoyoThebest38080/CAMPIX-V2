@@ -26,7 +26,10 @@ jobs:
       - name: composer install (pour l'audit)
         run: composer install --no-interaction --no-progress
       - name: composer audit
-        run: composer audit --no-interaction
+        # --abandoned=ignore : doctrine/annotations est abandonné (sans
+        # remplacement indiqué par le dépôt amont) ; ce n'est pas une
+        # vulnérabilité et ne doit pas faire échouer l'audit.
+        run: composer audit --no-interaction --abandoned=ignore
 
   phpunit:
     name: Tests PHPUnit

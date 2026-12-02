@@ -62,6 +62,13 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 02/12/2026 — Correction de l'audit Composer en CI
+
+`composer audit` échouait (exit 1) à cause de `doctrine/annotations`, paquet abandonné
+sans remplacement indiqué — ce n'est pas une vulnérabilité. Ajout de
+`--abandoned=ignore` à l'étape d'audit du workflow CI (`.github/workflows/ci.yml`),
+vérifié avec Composer 2.11 (0 avis de sécurité).
+
 ### 01/12/2026 — Niveau de langage PHP d'Intelephense à 8.4 — commit `03ee888a6`
 
 `.vscode/settings.json` : `intelephense.environment.phpVersion: 8.4.0`. Le dépôt exige PHP >= 8.4
