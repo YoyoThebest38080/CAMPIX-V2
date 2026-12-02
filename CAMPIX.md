@@ -129,9 +129,77 @@ physique requis). Suppression complète possible via le script de nettoyage asso
 
 ---
 
+## 5. Sécurité — synthèse des actions (02/12/2026)
+
+### 02/12/2026 — Migration zod 3.x → 4.6.7 (frontend) — commit `07e3ec553`
+
+Corrige GHSA-mrhx-c7xc-m3w5 (épuisement mémoire lors de la validation de collections surdimensionnées).
+Adaptations v4 : `ZodError.errors` → `issues` (EditMediaModal), paramètres
+`invalid_type_error`/`required_error`/`errorMap` remplacés par le paramètre unifié `error`
+(dataset, userGroup, scheduleEvent, displayProfile). Suite vitest complète verte.
+Reste : alertes dev-tooling uniquement (zod épinglé en transitive par eslint-plugin-react-compiler).
+
+### 02/12/2026 — Migration pdfjs-dist 2.4 → 6.5.438 — commit `b486d1e7b`
+
+Corrige GHSA-wgrm-67xf-hhpq (exécution de JS arbitraire à l'ouverture d'un PDF malveillant,
+affecte <= 4.1.392). L'amont Xibo est encore en 2.4.456 : divergence de fork assumée.
+Le build es5 n'existe plus : le bundle player importe le build ESM legacy (`pdf.min.mjs`),
+webpack copie `pdf.worker.min.mjs`, `pdf.renderer.min.mjs` (module workers) et les codecs wasm,
+et `modules/pdf.xml` enregistre le worker de rendu et le répertoire wasm. Vérifié par build,
+validation XML et parsing d'un PDF réel. Audit npm racine : 0 vulnérabilité.
+
+### 02/12/2026 — CI GitHub Actions — commit `54732153c`
+
+`.github/workflows/ci.yml` : quatre jobs (audit composer, PHPUnit, audits npm production,
+lint + tests frontend) sur push/PR vers `main` et `Amelioration_sncf`.
+
+### 02/12/2026 — Scan gitleaks
+
+Aucun secret détecté : scan des commits propres au fork et de l'arbre de travail.
+
+---
+
+## 6. Base de référence et rebasage amont (02/12/2026)
+
+### M1 — Rebasage amont : aucun nécessaire
+
+Le tag amont le plus récent, `2026.11.88`, correspond exactement à `631c04d0c`, la base de
+notre branche, et `upstream/develop` y est entièrement inclus. Les seuls écarts sont nos
+commits CAMPIX. Point à re-vérifier avant chaque évolution majeure
+(`git fetch upstream --tags` puis comparaison).
+
+### M2 — Baseline PHPUnit
+
+Exécution dans `xibo-dev-web-1` (le PHP hôte est inutilisable : conflit libstdc++ de
+l'extension VS Code). Résultat :
+
+| Suite | Tests | État |
+|---|---|---|
+| Helper | 218 | Verte |
+| Entity + Factory + Middleware | 188 | Verte |
+| Storage, Service, Widget, XTR, CapabilityMatrix, Migration | 268 | Verte |
+| Controller | 54 | Verte |
+| **Xmds** | 73 (39 passent) | **Dépendante de fixtures non fournies** |
+
+Limite documentée `tests/Xmds` : suite d'intégration HTTP qui suppose une base semée
+avec la clé serveur `6v4RduQhaw5Q` (codée en dur dans `XmdsHelperTrait`), des polices et
+médias de démo et des écrans pré-autorisés. Le provisionnement du conteneur génère une clé
+aléatoire (`docker/lib.sh:197`) et ne sème pas ces données : ces tests ne peuvent passer que
+dans l'environnement de CI amont. Ce ne sont pas des régressions (aucun chemin de code
+touché par nos mises à jour). Sur l'instance de test, la clé serveur a été alignée sur la
+valeur attendue par les tests (via `PUT /json/admin`, puis en dernier recours le même
+UPDATE de configuration que l'entrypoint lui-même). La CI exclut `tests/Xmds`.
+
+### M5 — Style PHP
+
+Aucune configuration phpcs/php-cs-fixer dans le dépôt, l'amont n'en a pas non plus :
+décision de suivre le style amont à l'œil. À ne rajouter que si plusieurs développeurs
+touchent au PHP.
+
+---
+
 ## Travaux ouverts (décisions en attente)
 
-- Migration `pdfjs-dist` 2.x → 6.x (dernière vulnérabilité npm racine, saut majeur + ESM).
-- Migration `zod` 3.x → 4.x et `i18next` (frontend).
-- Rebasculement vers Xibo amont 2026.11.88.
-- Déplacer éventuellement les tests jsdom du shim tagsinput dans le dépôt (ex. `ui/tests/`).
+- Migration `i18next` (frontend, moderate, saut majeur 26/27).
+- Rebasculement amont à surveiller (dernier tag vérifié : 2026.11.88, voir M1).
+- Déplacer éventuellement d'autres tests du shim/du build dans le dépôt.
