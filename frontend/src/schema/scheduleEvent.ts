@@ -35,7 +35,7 @@ export const getScheduleEventSchema = (
   z
     .object({
       eventTypeId: z.nativeEnum(EventTypeId, {
-        required_error: t('Event Type is required'),
+        error: t('Event Type is required'),
       }),
 
       mediaId: z.number().nullable(),

@@ -34,7 +34,7 @@ export const getUserGroupSchema = (t: TFunction) =>
     description: z.string().max(500, t('Description must be less than 500 characters')).optional(),
 
     libraryQuota: z
-      .number({ invalid_type_error: t('Library quota must be a number') })
+      .number({ error: t('Library quota must be a number') })
       .min(0, t('Library quota must be a positive number'))
       .optional(),
   });

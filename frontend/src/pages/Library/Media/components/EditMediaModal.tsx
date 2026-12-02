@@ -133,7 +133,7 @@ export default function EditMediaModal({
     if (!result.success) {
       const fieldErrors: Partial<MediaFormErrors> = {};
 
-      result.error.errors.forEach((err) => {
+      result.error.issues.forEach((err) => {
         const field = err.path[0] as keyof MediaFormErrors;
 
         if (field) {

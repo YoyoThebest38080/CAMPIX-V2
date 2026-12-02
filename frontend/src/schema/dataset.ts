@@ -164,7 +164,7 @@ export const getDatasetDataSchema = (t: TFunction, columns: DatasetColumn[]) => 
 
       switch (col.dataTypeId) {
         case 2: // Number
-          fieldSchema = z.number({ invalid_type_error: t('Must be a number') });
+          fieldSchema = z.number({ error: t('Must be a number') });
           break;
         case 3: // Date
           fieldSchema = z.string().or(z.date());
