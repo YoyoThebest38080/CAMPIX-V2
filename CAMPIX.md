@@ -104,6 +104,25 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Internationalisation française complète de l'IHM — commit `b4ec151a3`
+
+Passe globale sur les anglicismes de l'interface en français, validée en amont avec la
+terminologie « écran » (Display = écran, Display Group = groupe d'écrans), en remplacement
+des « afficheur(s) » historiques.
+
+- `locale/fr.po` ajouté au dépôt comme source éditable du fork (généré depuis `fr.mo`,
+  puis enrichi) ; mécanisme inchangé : `fr.po` → `msgfmt` → `fr.mo` → `npm run i18n:convert`
+  → `frontend/public/locale/langs/fr.json` → build frontend.
+- 2 071 chaînes React utilisées via `t()` mais absentes du catalogue ont été traduites
+  (audit initial : 3 429 clés utilisées, 2 071 manquantes, 64 identiques EN=FR).
+- 95 msgstr PHP contenant « afficheur » harmonisés en « écran » ; 2 chaînes identiques
+  EN=FR traduites ; 63 laissées volontairement identiques (termes techniques : API, JSON,
+  RSS, URL, CSV, PDF, OAuth, Xibo, HTTP, ID).
+- État final : 5 415 messages traduits, 0 msgstr vide, 0 « afficheur » restant
+  (`msgfmt --check` sans erreur) ; fr.json servi sur `/app/locale/langs/fr.json` vérifié.
+- Limite connue : les clés `t()` construites dynamiquement (template literals) ne sont pas
+  détectées par l'extraction et restent en anglais.
+
 ### 01/12/2026 — Instance de test locale
 
 Environnement Docker de développement (`docker-compose.dev.yml`) : conteneurs `xibo-dev-web-1`,
