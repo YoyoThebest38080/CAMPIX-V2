@@ -1,0 +1,107 @@
+name: CI
+
+# Garde-fou pour la branche de travail CAMPIX :
+# - audits de dépendances (composer + npm, racine et frontend)
+# - suite PHPUnit
+# - lint et tests du frontend (eslint + vitest)
+# Les audits échouent sur les vulnérabilités de niveau high/critical uniquement,
+# pour rester tolérants aux alertes de tooling de développement.
+
+on:
+  push:
+    branches: [Amelioration_sncf, main]
+  pull_request:
+    branches: [Amelioration_sncf, main]
+
+jobs:
+  composer-audit:
+    name: Audit des dépendances PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: composer install (pour l'audit)
+        run: composer install --no-interaction --no-progress
+      - name: composer audit
+        run: composer audit --no-interaction
+
+  phpunit:
+    name: Tests PHPUnit
+    runs-on: ubuntu-latest
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: '3306'
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ''
+      MYSQL_DATABASE: cms
+      MYSQL_ATTR_SSL_CA: ''
+      MYSQL_ATTR_SSL_VERIFY_SERVER_CERT: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, zip, mongodb
+          coverage: none
+      - name: composer install
+        run: composer install --no-interaction --no-progress
+      # Le bootstrap des tests exige un web/settings.php (gitignore) ; les
+      # accès base de données des tests sont mockés, un fichier factice
+      # pointant vers les variables d'environnement suffit.
+      - name: Générer web/settings.php
+        run: |
+          cat > web/settings.php <<'PHP'
+          <?php
+          global $dbhost, $dbuser, $dbpass, $dbname, $dbssl, $dbsslverify;
+          $dbhost = $_SERVER['MYSQL_HOST'] . ':' . $_SERVER['MYSQL_PORT'];
+          $dbuser = $_SERVER['MYSQL_USER'];
+          $dbpass = $_SERVER['MYSQL_PASSWORD'];
+          $dbname = $_SERVER['MYSQL_DATABASE'];
+          $dbssl = $_SERVER['MYSQL_ATTR_SSL_CA'];
+          $dbsslverify = $_SERVER['MYSQL_ATTR_SSL_VERIFY_SERVER_CERT'];
+          if (!defined('SECRET_KEY')) {
+              define('SECRET_KEY', 'ci-only-not-a-secret');
+          }
+          PHP
+      - name: Lancer la suite de tests
+        run: vendor/bin/phpunit
+
+  npm-audit:
+    name: Audit des dépendances JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit racine
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit frontend
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+      # Note : les alertes restantes concernent le tooling de développement
+      # (eslint et plugins) ; l'audit production ne garde que i18next
+      # (moderate, migration majeure 26/27 en attente).
+
+  frontend:
+    name: Lint et tests frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+        # le cache npm dépend d'un lockfile frontend absent à la racine :
+        # pas de cache pour rester simple
+      - name: npm ci (frontend)
+        working-directory: frontend
+        run: npm ci
+      - name: eslint
+        working-directory: frontend
+        run: npm run lint
+      - name: vitest
+        working-directory: frontend
+        run: npx vitest run
