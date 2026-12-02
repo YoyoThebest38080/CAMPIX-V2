@@ -6,7 +6,8 @@
   "scripts": {
     "build": "webpack --mode=development",
     "publish": "webpack --mode=production",
-    "local": "webpack --env local --mode=development"
+    "local": "webpack --env local --mode=development",
+    "test:ui": "node ui/tests/jquery.xibo-tagsinput.test.js"
   },
   "directories": {
     "lib": "lib",
