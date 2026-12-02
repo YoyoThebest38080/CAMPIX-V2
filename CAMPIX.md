@@ -28,8 +28,8 @@ Vérification : `composer audit` = 0 avis ; tests PHPUnit (`tests/Entity`, `test
   et `cross-spawn` (critique). Nombre de vulnérabilités : 65 → 1.
 - Frontend (`frontend/`) : vulnérabilités critiques corrigées ; restent des alertes liées au
   tooling de développement (eslint) et à `zod` 3.x / `i18next` (migrations majeures documentées, non réalisées).
-- **Restant connu** : `pdfjs-dist` 2.4 (high). Migration majeure 2.x → 6.x non faite (saut de
-  versions, passage ESM) ; usage limité à `modules/src/player_bundle.js` et `modules/pdf.xml`.
+- **pdfjs-dist 2.4 (high) : migré vers 6.5.438 le 02/12/2026** (voir section 5) ;
+  à cette date il restait la seule vulnérabilité npm racine.
 
 ### 01/12/2026 — Remplacement de bootstrap-tagsinput — commit `1b2a5b931`
 
@@ -45,7 +45,13 @@ Vérification : `composer audit` = 0 avis ; tests PHPUnit (`tests/Entity`, `test
 
 Améliorations par rapport à l'originale : insertion des libellés via nœuds texte (protection XSS
 par construction), placeholder copié via `attr()`, méthode `clear` réellement implémentée
-(no-op silencieux dans l'originale). Validé par 26/26 tests jsdom et build complet.
+(no-op silencieux dans l'originale).
+
+02/12/2026 — commit `7a4494bef` : tests fonctionnels jsdom intégrés au dépôt
+(`ui/tests/jquery.xibo-tagsinput.test.js`, 26 vérifications couvrant le contrat utilisé par
+`forms.js`, `xibo-cms.js`, `xibo-datatables.js`, `toolbar.js` : init, add/remove/clear/items,
+dédoublonnage, `beforeItemAdd` annulable, saisie libre, XSS-safe, destroy/ré-init, typeahead).
+Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `frontend/node_modules`).
 
 ### Suivi amont
 
@@ -189,6 +195,12 @@ dans l'environnement de CI amont. Ce ne sont pas des régressions (aucun chemin 
 touché par nos mises à jour). Sur l'instance de test, la clé serveur a été alignée sur la
 valeur attendue par les tests (via `PUT /json/admin`, puis en dernier recours le même
 UPDATE de configuration que l'entrypoint lui-même). La CI exclut `tests/Xmds`.
+
+### M3 — Tests du shim tagsinput dans le dépôt
+
+Commit `7a4494bef` : les 26 vérifications jsdom du shim `jquery.xibo-tagsinput` vivent
+désormais dans `ui/tests/` (elles étaient auparavant hors dépôt, dans l'espace de travail de
+session). Script npm `test:ui` ajouté à la racine.
 
 ### M5 — Style PHP
 
