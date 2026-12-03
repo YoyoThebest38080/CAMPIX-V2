@@ -36,7 +36,7 @@ export function CheckboxCell({ checked, onChange, ariaLabel = 'Select row' }: Ch
       checked={checked}
       onChange={onChange}
       aria-label={ariaLabel}
-      className="rounded border-gray-200 no-print cursor-pointer text-xibo-blue-600 focus:border-xibo-blue-500 focus:border-2 focus:ring-0 focus:outline-0"
+      className="rounded border-gray-200 dark:border-neutral-600 no-print cursor-pointer text-xibo-blue-600 dark:text-xibo-blue-300 focus:border-xibo-blue-500 focus:border-2 focus:ring-0 focus:outline-0"
     />
   );
 }

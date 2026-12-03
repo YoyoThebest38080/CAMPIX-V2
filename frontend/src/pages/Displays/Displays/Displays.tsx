@@ -503,7 +503,7 @@ export default function Displays() {
   const activeFilterCount = countActiveFilters(filterInputs, INITIAL_FILTER_STATE, filterOptions);
 
   return (
-    <section className="flex h-full w-full min-h-0 relative outline-none overflow-hidden">
+    <section className="page-displays flex h-full w-full min-h-0 relative outline-none overflow-hidden">
       {canViewFolders && (
         <FolderSidebar
           isOpen={showFolderSidebar}
@@ -550,7 +550,7 @@ export default function Displays() {
           <div className="flex items-center gap-2 w-full xl:w-115 lg:w-75 shrink-0">
             <div className="relative flex-1 flex">
               <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                <Search className="w-4 h-4 text-gray-400" />
+                <Search className="w-4 h-4 text-gray-400 dark:text-neutral-500" />
               </div>
               <input
                 name="search"
@@ -562,7 +562,7 @@ export default function Displays() {
                   setPagination((prev) => ({ ...prev, pageIndex: 0 }));
                 }}
                 placeholder={t('Search displays...')}
-                className="py-2 px-3 pl-10 block h-11.25 bg-gray-100 rounded-lg w-full border-gray-200 disabled:opacity-50 disabled:pointer-events-none disabled:bg-gray-200"
+                className="py-2 px-3 pl-10 block h-11.25 bg-gray-100 dark:bg-neutral-800 rounded-lg w-full border-gray-200 dark:border-neutral-700 dark:text-neutral-100 dark:placeholder-neutral-500 disabled:opacity-50 disabled:pointer-events-none disabled:bg-gray-200 dark:disabled:bg-neutral-800/60"
               />
             </div>
             <FilterButton
@@ -596,8 +596,10 @@ export default function Displays() {
 
         <div className={`min-h-0 flex flex-col ${viewMode === 'map' && 'flex-1'}`}>
           {!isHydrated ? (
-            <div className="flex-1 min-h-64 flex items-center justify-center bg-gray-50 animate-pulse rounded-lg border border-gray-200">
-              <span className="text-gray-400 font-medium">{t('Loading your displays...')}</span>
+            <div className="flex-1 min-h-64 flex items-center justify-center bg-gray-50 dark:bg-neutral-800/50 animate-pulse rounded-lg border border-gray-200 dark:border-neutral-700">
+              <span className="text-gray-400 dark:text-neutral-500 font-medium">
+                {t('Loading your displays...')}
+              </span>
             </div>
           ) : viewMode === 'map' ? (
             <DataMap

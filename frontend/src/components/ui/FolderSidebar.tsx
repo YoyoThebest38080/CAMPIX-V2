@@ -95,14 +95,14 @@ export default function FolderSidebar({
   return (
     <>
       <div
-        className={`bg-white border-r border-gray-200 flex flex-col h-full gap-5 transition-[max-width,opacity] duration-300 ease-in-out overflow-hidden whitespace-nowrap w-fit ${
+        className={`bg-white dark:bg-neutral-900 border-r border-gray-200 dark:border-neutral-700 flex flex-col h-full gap-5 transition-[max-width,opacity] duration-300 ease-in-out overflow-hidden whitespace-nowrap w-fit ${
           isOpen ? 'max-w-62 sm:max-w-85 xl:max-w-150 opacity-100' : 'max-w-0 opacity-0 border-none'
         } ${className}`}
       >
         <div className="flex flex-col h-full min-w-62 sm:min-w-75">
           {/* Header */}
-          <div className="flex items-center justify-between px-3 py-2 relative bg-gray-100 shrink-0">
-            <div className="text-sm uppercase font-semibold text-gray-500 truncate">
+          <div className="flex items-center justify-between px-3 py-2 relative bg-gray-100 dark:bg-neutral-800 shrink-0">
+            <div className="text-sm uppercase font-semibold text-gray-500 dark:text-neutral-400 truncate">
               {t('Select Folder')}
             </div>
             <Button
@@ -150,7 +150,7 @@ export default function FolderSidebar({
                     checked={selectedFolderId === null}
                     onChange={handleAllItemsToggle}
                     className="px-3 py-2.5 gap-1"
-                    classNameLabel="text-sm font-semibold text-gray-800"
+                    classNameLabel="text-sm font-semibold text-gray-800 dark:text-neutral-200"
                   />
                 </>
               }

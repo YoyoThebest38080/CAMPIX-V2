@@ -54,7 +54,9 @@ interface DataTableOptionsProps<TData> {
 }
 
 export const getToggleButtonStyle = (active: boolean) => {
-  return active ? 'text-xibo-blue-800 bg-gray-100' : 'text-xibo-blue-600 bg-transparent';
+  return active
+    ? 'text-xibo-blue-800 dark:text-xibo-blue-200 bg-gray-100 dark:bg-neutral-700'
+    : 'text-xibo-blue-600 dark:text-xibo-blue-300 bg-transparent';
 };
 
 export function DataTableOptions<TData>({
@@ -108,9 +110,9 @@ export function DataTableOptions<TData>({
           </Button>
 
           {isOpen && (
-            <div className="absolute right-0 top-11 w-52 z-50 max-h-88.5 flex flex-col rounded-lg overflow-hidden bg-white shadow-lg border border-gray-200">
-              <div className="relative flex bg-gray-100 px-3 py-2 justify-between items-center">
-                <span className="text-gray-500 text-sm font-semibold uppercase leading-normal">
+            <div className="absolute right-0 top-11 w-52 z-50 max-h-88.5 flex flex-col rounded-lg overflow-hidden bg-white dark:bg-neutral-800 shadow-lg border border-gray-200 dark:border-neutral-700">
+              <div className="relative flex bg-gray-100 dark:bg-neutral-700 px-3 py-2 justify-between items-center">
+                <span className="text-gray-500 dark:text-neutral-400 text-sm font-semibold uppercase leading-normal">
                   {t('Visible Columns')}
                 </span>
                 <div
@@ -135,7 +137,7 @@ export function DataTableOptions<TData>({
                         checked={allChecked}
                         indeterminate={someChecked}
                         className="px-3 py-2.5 gap-4"
-                        classNameLabel="m-0 font-semibold text-gray-800"
+                        classNameLabel="m-0 font-semibold text-gray-800 dark:text-neutral-200"
                         onChange={(e) => {
                           table?.toggleAllColumnsVisible(!!e.target.checked);
                         }}
@@ -153,7 +155,7 @@ export function DataTableOptions<TData>({
                             label={label}
                             checked={isVisible}
                             className="px-3 py-2.5 gap-4"
-                            classNameLabel="m-0 font-semibold text-gray-800"
+                            classNameLabel="m-0 font-semibold text-gray-800 dark:text-neutral-200"
                             onChange={(e) => {
                               column.toggleVisibility(!!e.target.checked);
                             }}
@@ -185,7 +187,7 @@ export function DataTableOptions<TData>({
       </Button>
 
       {onViewModeChange && (
-        <div className="flex items-center rounded-lg bg-gray-50">
+        <div className="flex items-center rounded-lg bg-gray-50 dark:bg-neutral-800">
           {(!availableViewModes || availableViewModes.includes('table')) && (
             <Button
               variant="tertiary"

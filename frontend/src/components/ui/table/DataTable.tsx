@@ -284,7 +284,7 @@ export function DataTable<TData, TValue>({
         <div className="flex justify-between data-table-header flex-none mt-5">
           <div className="flex items-center gap-3">
             {(viewMode || tableLabel) && (
-              <div className="text-gray-500 font-sans text-sm font-semibold leading-normal tracking-tight uppercase">
+              <div className="text-gray-500 dark:text-neutral-400 font-sans text-sm font-semibold leading-normal tracking-tight uppercase">
                 {tableLabel ? tableLabel : t('Table View')}
               </div>
             )}
@@ -313,16 +313,16 @@ export function DataTable<TData, TValue>({
         </div>
       )}
 
-      <div className="flex flex-col data-table-content bg-white overflow-hidden relative flex-1 min-h-0">
+      <div className="flex flex-col data-table-content bg-white dark:bg-neutral-900 overflow-hidden relative flex-1 min-h-0">
         <span id={`${tableId}-sort-by`} hidden>
           {t('Sort by')}
         </span>
         {/* Loading Overlay */}
         {showLoading && (
-          <div className="absolute inset-0 bg-white/60 z-50 flex items-center justify-center backdrop-blur-sm animate-in fade-in duration-300">
+          <div className="absolute inset-0 bg-white/60 dark:bg-neutral-900/60 z-50 flex items-center justify-center backdrop-blur-sm animate-in fade-in duration-300">
             <div className="flex flex-col items-center">
-              <Loader2 className="w-8 h-8 animate-spin text-gray-600" />
-              <span className="mt-2 text-gray-500">{t('Loading...')}</span>
+              <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-neutral-300" />
+              <span className="mt-2 text-gray-500 dark:text-neutral-400">{t('Loading...')}</span>
             </div>
           </div>
         )}
@@ -330,7 +330,7 @@ export function DataTable<TData, TValue>({
         <div className="overflow-auto w-full printable-table-container flex-1 min-h-0 mb-2">
           <table
             className={twMerge(
-              'border-separate border-spacing-0 bg-white w-full min-w-full',
+              'border-separate border-spacing-0 bg-white dark:bg-neutral-900 w-full min-w-full',
               // Fix for header width with no results
               table.getRowModel().rows.length === 0
                 ? 'table-auto h-full'
@@ -342,7 +342,7 @@ export function DataTable<TData, TValue>({
           >
             <thead className="z-10 shadow-sm">
               {table.getHeaderGroups().map((headerGroup) => (
-                <tr className="bg-gray-50 " key={headerGroup.id}>
+                <tr className="bg-gray-50 dark:bg-neutral-800" key={headerGroup.id}>
                   {headerGroup.headers.map((header) => {
                     const isSorted = header.column.getIsSorted();
                     const canSort = header.column.getCanSort();
@@ -375,7 +375,7 @@ export function DataTable<TData, TValue>({
                           maxWidth: header.column.columnDef.maxSize,
                         }}
                       >
-                        <div className="px-3 py-2 h-8 flex uppercase bg-gray-50 border-b border-gray-200 text-sm items-center justify-between text-gray-500">
+                        <div className="px-3 py-2 h-8 flex uppercase bg-gray-50 dark:bg-neutral-800 border-b border-gray-200 dark:border-neutral-700 text-sm items-center justify-between text-gray-500 dark:text-neutral-400">
                           <div
                             className="text-sm font-semibold text-nowrap overflow-hidden w-full text-left"
                             id={labelId}
@@ -418,11 +418,13 @@ export function DataTable<TData, TValue>({
                 </tr>
               ))}
             </thead>
-            <tbody className="divide-y divide-gray-300">
+            <tbody className="divide-y divide-gray-300 dark:divide-neutral-700">
               {table.getRowModel().rows.length > 0 ? (
                 table.getRowModel().rows.map((row) => {
                   const isSelected = row.getIsSelected();
-                  const rowBackgroundColor = isSelected ? 'bg-xibo-blue-50' : 'bg-white';
+                  const rowBackgroundColor = isSelected
+                    ? 'bg-xibo-blue-50 dark:bg-xibo-blue-950/40'
+                    : 'bg-white dark:bg-neutral-900';
 
                   return (
                     <tr key={row.id} className={rowBackgroundColor}>
@@ -430,7 +432,7 @@ export function DataTable<TData, TValue>({
                         <td
                           key={cell.id}
                           className={twMerge(
-                            'px-3 py-2 border-b border-gray-200',
+                            'px-3 py-2 border-b border-gray-200 dark:border-neutral-700',
                             rowBackgroundColor,
                             NON_PRINTABLE_COLUMNS.includes(cell.column.id) ? 'no-print' : '',
                           )}
@@ -449,21 +451,24 @@ export function DataTable<TData, TValue>({
                 })
               ) : (
                 <tr>
-                  <td colSpan={columns.length} className="text-center text-gray-500 no-results">
+                  <td
+                    colSpan={columns.length}
+                    className="text-center text-gray-500 dark:text-neutral-400 no-results"
+                  >
                     {!loading && (
                       <>
                         {noResultsCustom ? (
                           <>{noResultsCustom}</>
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-3 h-full min-h-64">
-                            <div className="inline-flex justify-center items-center size-15.5 rounded-full bg-gray-100 text-gray-500 border-7 border-gray-50">
+                            <div className="inline-flex justify-center items-center size-15.5 rounded-full bg-gray-100 dark:bg-neutral-800 text-gray-500 dark:text-neutral-400 border-7 border-gray-50 dark:border-neutral-800/50">
                               <FileSearch2 className="shrink-0 size-5" />
                             </div>
-                            <h3 className="text-lg font-semibold text-gray-800">
+                            <h3 className="text-lg font-semibold text-gray-800 dark:text-neutral-200">
                               {t('No results found.')}
                             </h3>
 
-                            <p className="text-gray-500">
+                            <p className="text-gray-500 dark:text-neutral-400">
                               {t(
                                 "Reset your filters or adjust your search to find what you're looking for.",
                               )}

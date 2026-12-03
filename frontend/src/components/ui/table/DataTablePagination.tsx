@@ -103,7 +103,7 @@ export function DataTablePagination<TData>({
           </button>
 
           <div
-            className="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 w-32 hidden z-60 bg-white shadow-md rounded-lg p-1 space-y-0.5 border border-gray-200 mb-2"
+            className="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 w-32 hidden z-60 bg-white dark:bg-neutral-800 shadow-md rounded-lg p-1 space-y-0.5 border border-gray-200 dark:border-neutral-700 mb-2"
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="hs-pagination-dropup"
@@ -116,8 +116,8 @@ export function DataTablePagination<TData>({
                 className={twMerge(
                   BUTTON_BASE_STYLE,
                   pagination.pageSize === pageSize
-                    ? 'bg-gray-100 text-gray-800 font-medium'
-                    : 'text-gray-800 hover:bg-gray-100',
+                    ? 'bg-gray-100 dark:bg-neutral-700 text-gray-800 dark:text-neutral-100 font-medium'
+                    : 'text-gray-800 dark:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-700',
                 )}
               >
                 {pageSize}
@@ -130,7 +130,7 @@ export function DataTablePagination<TData>({
 
       <div className="h-5 border-s border-gray-200 dark:border-neutral-700"></div>
 
-      <div className="data-table-pagination-info text-gray-500 text-xs font-normal">
+      <div className="data-table-pagination-info text-gray-500 dark:text-neutral-400 text-xs font-normal">
         <Trans
           i18nKey="{{start}} to {{end}} of {{entries}} entries"
           values={{
@@ -162,7 +162,7 @@ export function DataTablePagination<TData>({
               return (
                 <span
                   key={`dots-${index}`}
-                  className="p-2 min-h-8 min-w-8 flex justify-center items-end text-gray-800"
+                  className="p-2 min-h-8 min-w-8 flex justify-center items-end text-gray-800 dark:text-neutral-100"
                 >
                   ...
                 </span>
@@ -178,8 +178,8 @@ export function DataTablePagination<TData>({
                   className={twMerge(
                     BUTTON_BASE_STYLE,
                     isCurrent
-                      ? 'bg-gray-200 text-gray-800 focus:bg-gray-300'
-                      : 'text-gray-800 hover:bg-gray-100',
+                      ? 'bg-gray-200 dark:bg-neutral-700 text-gray-800 dark:text-neutral-100 focus:bg-gray-300 dark:focus:bg-neutral-600'
+                      : 'text-gray-800 dark:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-700',
                   )}
                 >
                   {page}

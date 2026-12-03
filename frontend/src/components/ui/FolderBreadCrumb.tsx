@@ -149,11 +149,11 @@ export default function FolderBreadcrumb({
             title={folder.text}
             aria-label={folder.text}
             onClick={() => onNavigate({ id: folder.id, text: folder.text })}
-            className="flex items-center px-2 py-2 text-sm font-semibold text-gray-500 hover:text-gray-800 cursor-pointer truncate max-w-[100px] sm:max-w-[150px]"
+            className="flex items-center px-2 py-2 text-sm font-semibold text-gray-500 dark:text-neutral-400 hover:text-gray-800 dark:hover:text-neutral-200 cursor-pointer truncate max-w-[100px] sm:max-w-[150px]"
           >
             {folder.text}
           </button>
-          <div className="text-gray-400 shrink-0">
+          <div className="text-gray-400 dark:text-neutral-500 shrink-0">
             <ChevronRight className="size-4" />
           </div>
         </>
@@ -180,7 +180,7 @@ export default function FolderBreadcrumb({
 
       {/* Dots */}
       {hasHiddenItems && (
-        <div className="flex items-center px-1 text-gray-400">
+        <div className="flex items-center px-1 text-gray-400 dark:text-neutral-500">
           <MoreHorizontal className="size-4" />
           <ChevronRight className="size-4 ml-1" />
         </div>

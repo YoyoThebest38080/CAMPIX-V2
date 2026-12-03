@@ -70,8 +70,8 @@ export default function TabNav({ navigation, activeTab, onTabClick }: TabNavProp
               type="button"
               className={`text-sm font-semibold px-3 py-2 inline-flex items-center gap-x-2 border-b-2 whitespace-nowrap focus:outline-none transition-colors cursor-pointer ${
                 isActive
-                  ? 'text-xibo-blue-600 border-xibo-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-600 hover:border-gray-300'
+                  ? 'text-xibo-blue-600 dark:text-xibo-blue-300 border-xibo-blue-600 dark:border-xibo-blue-300'
+                  : 'border-transparent text-gray-500 dark:text-neutral-400 hover:text-gray-600 dark:hover:text-neutral-300 hover:border-gray-300 dark:hover:border-neutral-600'
               }`}
               aria-current={isActive ? 'page' : undefined}
               onClick={() => handleInternalClick(tab)}

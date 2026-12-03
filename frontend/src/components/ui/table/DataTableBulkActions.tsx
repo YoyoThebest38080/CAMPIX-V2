@@ -54,11 +54,11 @@ export function DataTableBulkActions<TData>({
   }
 
   return (
-    <div className="flex p-1 bg-slate-50 rounded-full gap-3 items-center">
+    <div className="flex p-1 bg-slate-50 dark:bg-neutral-800 rounded-full gap-3 items-center">
       <div className="flex items-center gap-2 mr-1">
         <button
           onClick={onClearSelection}
-          className="cursor-pointer rounded-full px-2 py-1 flex gap-2 items-center text-gray-600 hover:bg-gray-200 focus:bg-gray-300"
+          className="cursor-pointer rounded-full px-2 py-1 flex gap-2 items-center text-gray-600 dark:text-neutral-300 hover:bg-gray-200 dark:hover:bg-neutral-700 focus:bg-gray-300 dark:focus:bg-neutral-600"
           aria-label={t('Clear selection')}
           title={t('Clear selection')}
         >
@@ -79,8 +79,8 @@ export function DataTableBulkActions<TData>({
               className={twMerge(
                 'cursor-pointer flex justify-center size-6 items-center text-sm font-medium rounded-lg border border-transparent focus:outline-hidden disabled:opacity-50 disabled:pointer-events-none',
                 action.variant === 'danger'
-                  ? 'text-red-600 hover:bg-red-50 focus:bg-red-100'
-                  : 'text-gray-600 hover:bg-gray-200 focus:bg-gray-300',
+                  ? 'text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 focus:bg-red-100'
+                  : 'text-gray-600 dark:text-neutral-300 hover:bg-gray-200 dark:hover:bg-neutral-700 focus:bg-gray-300 dark:focus:bg-neutral-600',
               )}
               aria-label={action.label}
               title={action.label}

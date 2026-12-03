@@ -227,3 +227,64 @@ html[data-theme='rgaa'] .login-input::placeholder {
   right: 16px;
   z-index: 10;
 }
+
+/* ------------------------------------------------------------------ *
+ * Vue Écrans (page-displays) — thème RGAA.
+ * Surfaces claires conservées : contraste maximal, bordures marquées,
+ * texte intégralement noir. Le thème sombre est porté par les
+ * variantes `dark:` des composants (Tailwind), pas par ce bloc.
+ * ------------------------------------------------------------------ */
+html[data-theme='rgaa'] .page-displays {
+  color: #000000;
+}
+
+/* Textes gris -> noir sur la page. */
+html[data-theme='rgaa'] .page-displays .text-gray-800,
+html[data-theme='rgaa'] .page-displays .text-gray-700,
+html[data-theme='rgaa'] .page-displays .text-gray-600,
+html[data-theme='rgaa'] .page-displays .text-gray-500,
+html[data-theme='rgaa'] .page-displays .text-gray-400 {
+  color: #000000;
+}
+
+/* Bordures grises -> noires sur la page. */
+html[data-theme='rgaa'] .page-displays .border-gray-200,
+html[data-theme='rgaa'] .page-displays .border-gray-300,
+html[data-theme='rgaa'] .page-displays .divide-gray-300 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #000000;
+}
+
+/* Fond gris clair -> blanc (surfaces de la page). */
+html[data-theme='rgaa'] .page-displays .bg-gray-50,
+html[data-theme='rgaa'] .page-displays .bg-gray-100,
+html[data-theme='rgaa'] .page-displays .bg-slate-50 {
+  background-color: #ffffff;
+}
+
+/* Conteneur du tableau : cadre marqué. */
+html[data-theme='rgaa'] .page-displays .data-table-content {
+  border: 2px solid #000000;
+}
+
+/* En-têtes du tableau : séparateur épais, texte noir. */
+html[data-theme='rgaa'] .page-displays .data-table-content thead th > div {
+  border-bottom: 2px solid #000000;
+  color: #000000;
+}
+
+/* Cellules : séparateur noir net. */
+html[data-theme='rgaa'] .page-displays .data-table-content td {
+  border-bottom: 1px solid #000000;
+}
+
+/* Barre latérale des dossiers : séparateur marqué. */
+html[data-theme='rgaa'] .page-displays .bg-white.border-r {
+  border-right: 2px solid #000000;
+}
+
+/* Champ de recherche : bordure épaisse noire. */
+html[data-theme='rgaa'] .page-displays input[name='search'] {
+  border: 2px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+}
