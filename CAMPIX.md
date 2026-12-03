@@ -101,6 +101,49 @@ Dans le conteneur composer, exécuter au préalable
 
 ## 3. Performance
 
+### 03/12/2026 — Optimisations de l'upload (KeepAlive, parallélisme, chunked, durée client, ffmpeg)
+
+Analyse lead tech centrée sur le pipeline d'upload, puis application des cinq pistes
+validées (la sixième — MD5 calculé côté client — est écartée, le md5 reste calculé
+serveur pour ne pas fragiliser la synchro XMDS) :
+
+1. **KeepAlive On** — `000-default.conf` : `KeepAlive On`, `KeepAliveTimeout 5`,
+   `MaxKeepAliveRequests 200`. La SPA envoie des dizaines de requêtes par page et
+   les lecteurs interrogent XMDS en boucle ; chaque requête ne rouvre plus une
+   connexion TCP.
+2. **Uploads parallèles** — `useUploadQueue.ts` : jusqu'à 3 fichiers envoyés
+   simultanément (plafond posé pour ne pas saturer les workers Apache), chaque
+   item porte son propre `AbortController` (suppression/annulation par item).
+3. **Upload chunked côté SPA** — `mediaApi.ts` : au-delà de 16 Mo, le fichier est
+   envoyé en tranches de 8 Mo avec l'en-tête `Content-Range: bytes s-e/total`,
+   protocole déjà supporté par le serveur (`BlueImpUploadHandler` + `accept_chunks`,
+   jusqu'ici utilisé seulement par l'ancienne UI jQuery). Le serveur concatène les
+   tranches et ne traite (getID3, save, vignette) que le dernier chunk. Progression
+   agrégée sur l'ensemble des tranches, plafonnée à 99 % tant que le CMS n'a pas
+   répondu. Le remplacement de média (`replaceMedia`) reste en POST simple.
+4. **Durée calculée par le client** — pour vidéo/audio, la SPA lit la durée dans
+   les métadonnées (`detectMediaDuration`, timeout 8 s) et l'envoie au POST ;
+   `XiboUploadHandler::resolveDuration()` l'utilise et saute l'analyse getID3 du
+   fichier complet (plusieurs secondes économisées sur une vidéo de 1,5 Go).
+   Repli serveur sur getID3 si la durée n'est pas fournie ou invalide.
+5. **ffmpeg dans les images** (Dockerfile + Dockerfile.dev) — génération de vraies
+   vignettes vidéo désormais possible côté CMS.
+
+Vérifications : tsc OK, eslint OK, build OK, `web/app` resynchronisé, image dev
+rebuildée (ffmpeg présent, `apachectl -t` OK, deflate et KeepAlive actifs),
+`/login` 200 avec gzip. Nouveau test unitaire `mediaApi.upload.test.ts` (POST
+simple sans Content-Range, découpage en 3 tranches d'un fichier de 17 Mo avec
+en-têtes exacts, `detectMediaDuration` hors média) + 247 tests Library/Media passent.
+
+Limites connues : deux fichiers de même nom envoyés en parallèle restent soumis à
+la résolution de nom côté serveur (cas rare, hérité de l'ancienne UI) ; sans
+authentification testable par curl (rate limit de connexion), le chemin chunked
+n'a pas été validé en conditions réelles — à contrôler au premier gros upload.
+
+Pistes toujours de côté : lazy-loading des pages frontend lourdes, chunk preline
+(investigation), retrait de la double pile webpack / ancienne UI, tuning MySQL et
+indexes en production avec volume réaliste.
+
 ### 03/12/2026 — Optimisations 1, 4 et 6 : gzip, autoloader classmap, realpath cache
 
 Application des trois pistes à faible risque restantes de l'analyse lead tech :

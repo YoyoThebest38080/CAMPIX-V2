@@ -152,7 +152,7 @@ class XiboUploadHandler extends BlueImpUploadHandler
 
                 // Apply the duration from the old media, unless we're a video
                 if ($module->type === 'video') {
-                    $media->duration = $module->fetchDurationOrDefaultFromFile($filePath);
+                    $media->duration = $this->resolveDuration($controller, $module, $filePath, $index);
                 } else {
                     $media->duration = $oldMedia->duration;
                 }
@@ -441,7 +441,7 @@ class XiboUploadHandler extends BlueImpUploadHandler
                 }
 
                 // Set the duration
-                $media->duration = $module->fetchDurationOrDefaultFromFile($filePath);
+                $media->duration = $this->resolveDuration($controller, $module, $filePath, $index);
 
                 if ($media->enableStat == null) {
                     $media->enableStat = $controller->getConfig()->getSetting('MEDIA_STATS_ENABLED_DEFAULT');
@@ -554,6 +554,32 @@ class XiboUploadHandler extends BlueImpUploadHandler
             // Don't commit
             $controller->getState()->setCommitState(false);
         }
+    }
+
+    /**
+     * Resolve the media duration: the React client reads video/audio metadata in the browser and
+     * sends it as `duration`, which saves the CMS reading the whole file with getID3. Falls back
+     * to the module's analysis when the client provides nothing usable.
+     * @param \Xibo\Controller\ControllerBase $controller
+     * @param \Xibo\Entity\Module $module
+     * @param string $filePath
+     * @param int|null $index
+     * @return int
+     */
+    private function resolveDuration($controller, $module, string $filePath, ?int $index = null): int
+    {
+        $clientDuration = (int)$this->getParam($index, 'duration', 0);
+
+        // Also accept the scalar form sent by API clients (duration=12 rather than duration[]=12).
+        if ($clientDuration <= 0) {
+            $clientDuration = (int)($_REQUEST['duration'] ?? 0);
+        }
+
+        if ($clientDuration > 0 && in_array($module->type, ['video', 'audio'])) {
+            return $clientDuration;
+        }
+
+        return $module->fetchDurationOrDefaultFromFile($filePath);
     }
 
     /**

@@ -83,6 +83,8 @@ export interface UploadMediaRequest {
   name?: string;
   folderId?: number | string;
   tags?: string[];
+  /** Duration detected client-side (video/audio metadata); when present, the CMS skips its own analysis. */
+  duration?: number;
   onProgress?: (progress: number) => void;
   signal?: AbortSignal;
 }
@@ -103,14 +105,116 @@ export interface UploadMediaResponse {
   }[];
 }
 
+/** Above this size the file is sent in Content-Range chunks, so a cut can be retried and the
+ * server appends parts instead of buffering one huge multipart body. */
+const CHUNK_THRESHOLD_BYTES = 16 * 1024 * 1024;
+const CHUNK_SIZE_BYTES = 8 * 1024 * 1024;
+
+/** Reads a video/audio file's duration from its metadata, in whole seconds (0 when undetectable). */
+export async function detectMediaDuration(file: File): Promise<number> {
+  const isMedia = file.type.startsWith('video/') || file.type.startsWith('audio/');
+  if (!isMedia || typeof document === 'undefined') {
+    return 0;
+  }
+
+  return new Promise((resolve) => {
+    const element = document.createElement(file.type.startsWith('video/') ? 'video' : 'audio');
+    const objectUrl = URL.createObjectURL(file);
+    let settled = false;
+
+    const settle = (duration: number) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      window.clearTimeout(timeout);
+      URL.revokeObjectURL(objectUrl);
+      element.removeAttribute('src');
+      resolve(Math.round(duration) || 0);
+    };
+
+    const timeout = window.setTimeout(() => settle(0), 8000);
+
+    element.preload = 'metadata';
+    element.onloadedmetadata = () => settle(element.duration);
+    element.onerror = () => settle(0);
+    element.src = objectUrl;
+  });
+}
+
+async function uploadMediaChunked({
+  file,
+  name,
+  folderId,
+  tags = [],
+  duration,
+  onProgress,
+  signal,
+}: UploadMediaRequest): Promise<{ data: UploadMediaResponse }> {
+  const total = file.size;
+  let uploadedBytes = 0;
+
+  for (let start = 0; start < total; start += CHUNK_SIZE_BYTES) {
+    const end = Math.min(start + CHUNK_SIZE_BYTES, total) - 1;
+    const formData = new FormData();
+
+    formData.append('files[]', file.slice(start, end + 1), file.name);
+    formData.append('name[]', name ?? file.name);
+
+    if (folderId) {
+      formData.append('folderId', folderId.toString());
+    }
+
+    if (tags.length > 0) {
+      tags.forEach((tag) => formData.append('tags[]', tag));
+    } else {
+      formData.append('tags[]', '');
+    }
+
+    if (duration && duration > 0) {
+      formData.append('duration', duration.toString());
+    }
+
+    const response = await http.post<UploadMediaResponse>('/library', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+        'X-Requested-With': 'XMLHttpRequest',
+        'Content-Range': `bytes ${start}-${end}/${total}`,
+      },
+      signal,
+      onUploadProgress: (event) => {
+        if (onProgress && event.total) {
+          const percent = Math.round(((uploadedBytes + event.loaded) / total) * 100);
+          onProgress(Math.min(percent, 99));
+        }
+      },
+    });
+
+    uploadedBytes = end + 1;
+    onProgress?.(Math.round((uploadedBytes / total) * 100));
+
+    // The final chunk is the only one that runs the CMS's save and returns a mediaId.
+    if (end + 1 >= total) {
+      return { data: response.data };
+    }
+  }
+
+  throw new Error('Empty file upload');
+}
+
 export async function uploadMedia({
   file,
   name,
   folderId = 1,
   tags = [],
+  duration,
   onProgress,
   signal,
 }: UploadMediaRequest): Promise<{ data: UploadMediaResponse }> {
+  if (file.size > CHUNK_THRESHOLD_BYTES) {
+    return uploadMediaChunked({ file, name, folderId, tags, duration, onProgress, signal });
+  }
+
   const formData = new FormData();
 
   formData.append('files[]', file);
@@ -124,6 +228,10 @@ export async function uploadMedia({
     tags.forEach((tag) => formData.append('tags[]', tag));
   } else {
     formData.append('tags[]', '');
+  }
+
+  if (duration && duration > 0) {
+    formData.append('duration', duration.toString());
   }
 
   const response = await http.post<UploadMediaResponse>('/library', formData, {

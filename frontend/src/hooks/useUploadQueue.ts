@@ -24,7 +24,13 @@
 import axios, { AxiosError } from 'axios';
 import { useCallback, useState, useEffect, useRef } from 'react';
 
-import { uploadMedia, updateMedia, uploadMediaFromUrl, uploadThumbnail } from '@/services/mediaApi';
+import {
+  detectMediaDuration,
+  uploadMedia,
+  updateMedia,
+  uploadMediaFromUrl,
+  uploadThumbnail,
+} from '@/services/mediaApi';
 
 interface XiboApiErrorData {
   message?: string;
@@ -92,12 +98,15 @@ interface UseUploadQueueReturn {
 
 export const useUploadQueue = (defaultFolderId: number = 1): UseUploadQueueReturn => {
   const [queue, setQueue] = useState<UploadItem[]>([]);
-  const [isUploading, setIsUploading] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [uploadSession, setUploadSession] = useState(0);
 
-  const activeUploadId = useRef<string | null>(null);
+  /** Number of file uploads in flight; new items are started while slots remain. */
+  const activeUploads = useRef(0);
   const sendingThumbnails = useRef(new Set<string>());
+
+  /** Parallel uploads: bounded so several big files don't saturate the server's Apache workers. */
+  const MAX_CONCURRENT_UPLOADS = 3;
 
   const hasPendingUploads = queue.some(
     (item) => item.status === 'pending' || item.status === 'uploading',
@@ -153,11 +162,6 @@ export const useUploadQueue = (defaultFolderId: number = 1): UseUploadQueueRetur
       }
       return prev.filter((item) => item.id !== id);
     });
-
-    if (activeUploadId.current === id) {
-      activeUploadId.current = null;
-      setIsUploading(false);
-    }
   };
 
   const addUrlToQueue = (url: string, folderId?: number) => {
@@ -187,8 +191,6 @@ export const useUploadQueue = (defaultFolderId: number = 1): UseUploadQueueRetur
       });
       return [];
     });
-    setIsUploading(false);
-    activeUploadId.current = null;
   };
 
   // Keeps failed items, and finished items whose details or thumbnail are unsent or failed, so they can be retried.
@@ -212,143 +214,149 @@ export const useUploadQueue = (defaultFolderId: number = 1): UseUploadQueueRetur
     return Promise.resolve();
   };
 
-  // Watches the queue for pending items, and then process them one by one
+  // Watches the queue and keeps up to MAX_CONCURRENT_UPLOADS uploads in flight, starting a new
+  // one each time a slot frees up (the effect re-runs on every queue change).
   useEffect(() => {
-    // Prevents entering if already uploading
-    if (isUploading || activeUploadId.current) {
+    const slots = MAX_CONCURRENT_UPLOADS - activeUploads.current;
+    if (slots <= 0) {
       return;
     }
 
-    const nextItem = queue.find((item) => item.status === 'pending');
-    if (!nextItem) {
+    const nextItems = queue.filter((item) => item.status === 'pending').slice(0, slots);
+    if (nextItems.length === 0) {
       return;
     }
 
-    const uploadNext = async () => {
-      setIsUploading(true);
-      activeUploadId.current = nextItem.id;
-      const controller = new AbortController();
+    nextItems.forEach((nextItem) => {
+      void uploadNext(nextItem);
+    });
+  }, [queue, defaultFolderId]);
+
+  const uploadNext = async (nextItem: UploadItem) => {
+    activeUploads.current += 1;
+    const controller = new AbortController();
+
+    setQueue((prev) =>
+      prev.map((item) =>
+        item.id === nextItem.id
+          ? { ...item, status: 'uploading', abortController: controller }
+          : item,
+      ),
+    );
+
+    try {
+      const initialTags = nextItem.tags ? nextItem.tags.split(',').map((t) => t.trim()) : [];
+      let newMediaId: number | undefined;
+      let detectedDuration = 0;
+      let detectedEnableStat = 'Inherit';
+      let detectedRetired = 0;
+
+      if (nextItem.type === 'url' && nextItem.url) {
+        const response = await uploadMediaFromUrl({
+          url: nextItem.url,
+          name: nextItem.displayName,
+          folderId: nextItem.folderId || defaultFolderId,
+          tags: initialTags,
+        });
+
+        const result = response.data;
+        if (result.error) {
+          throw new Error(result.error);
+        }
+        if (!result.mediaId) {
+          throw new Error('No Media ID returned');
+        }
+
+        newMediaId = result.mediaId;
+        detectedDuration = result.duration || 10;
+        detectedEnableStat = 'Inherit';
+        detectedRetired = 0;
+      } else if (nextItem.type === 'file' && nextItem.file) {
+        // Video/audio duration read from the file's metadata in the browser; sent to the CMS so
+        // it doesn't have to analyse the whole file with getID3 after the transfer.
+        const isAvMedia =
+          nextItem.file.type.startsWith('video/') || nextItem.file.type.startsWith('audio/');
+        const clientDuration = isAvMedia ? await detectMediaDuration(nextItem.file) : 0;
+
+        const response = await uploadMedia({
+          file: nextItem.file,
+          name: nextItem.displayName,
+          folderId: nextItem.folderId || defaultFolderId,
+          tags: initialTags,
+          duration: clientDuration,
+          signal: controller.signal,
+          onProgress: (percent) => {
+            setQueue((prev) =>
+              prev.map((item) => (item.id === nextItem.id ? { ...item, progress: percent } : item)),
+            );
+          },
+        });
+
+        // A body that isn't JSON (for example a PHP warning printed before it) arrives as a string.
+        if (typeof response.data !== 'object' || response.data === null) {
+          throw new Error('The CMS returned an unexpected response. Check the CMS log.');
+        }
+
+        const fileResult = response.data.files?.[0];
+
+        if (fileResult?.error) {
+          throw new Error(fileResult.error);
+        }
+
+        if (!fileResult?.mediaId) {
+          throw new Error('Upload successful, but no Media ID was returned.');
+        }
+
+        newMediaId = response.data.files?.[0]?.mediaId;
+        detectedDuration = fileResult.duration ?? 0;
+        detectedEnableStat = fileResult.enableStat ?? 'Inherit';
+        detectedRetired = fileResult.retired ?? 0;
+      }
 
       setQueue((prev) =>
         prev.map((item) =>
           item.id === nextItem.id
-            ? { ...item, status: 'uploading', abortController: controller }
+            ? {
+                ...item,
+                status: 'completed',
+                progress: 100,
+                mediaId: newMediaId,
+                duration: detectedDuration,
+                enableStat: detectedEnableStat,
+                retired: detectedRetired,
+              }
             : item,
         ),
       );
+    } catch (err: unknown) {
+      if (!axios.isCancel(err)) {
+        let errMsg = 'Upload failed';
 
-      try {
-        const initialTags = nextItem.tags ? nextItem.tags.split(',').map((t) => t.trim()) : [];
-        let newMediaId: number | undefined;
-        let detectedDuration = 0;
-        let detectedEnableStat = 'Inherit';
-        let detectedRetired = 0;
+        if (err instanceof AxiosError) {
+          const data = err.response?.data as XiboApiErrorData | undefined;
+          const apiError = err.response?.data as XiboApiError | undefined;
 
-        if (nextItem.type === 'url' && nextItem.url) {
-          const response = await uploadMediaFromUrl({
-            url: nextItem.url,
-            name: nextItem.displayName,
-            folderId: nextItem.folderId || defaultFolderId,
-            tags: initialTags,
-          });
-
-          const result = response.data;
-          if (result.error) {
-            throw new Error(result.error);
+          if (apiError?.message) {
+            errMsg = apiError.message;
+          } else if (data?.message) {
+            errMsg = data.message;
+          } else {
+            errMsg = err.message;
           }
-          if (!result.mediaId) {
-            throw new Error('No Media ID returned');
-          }
-
-          newMediaId = result.mediaId;
-          detectedDuration = result.duration || 10;
-          detectedEnableStat = 'Inherit';
-          detectedRetired = 0;
-        } else if (nextItem.type === 'file' && nextItem.file) {
-          const response = await uploadMedia({
-            file: nextItem.file,
-            name: nextItem.displayName,
-            folderId: nextItem.folderId || defaultFolderId,
-            tags: initialTags,
-            signal: controller.signal,
-            onProgress: (percent) => {
-              setQueue((prev) =>
-                prev.map((item) =>
-                  item.id === nextItem.id ? { ...item, progress: percent } : item,
-                ),
-              );
-            },
-          });
-
-          // A body that isn't JSON (for example a PHP warning printed before it) arrives as a string.
-          if (typeof response.data !== 'object' || response.data === null) {
-            throw new Error('The CMS returned an unexpected response. Check the CMS log.');
-          }
-
-          const fileResult = response.data.files?.[0];
-
-          if (fileResult?.error) {
-            throw new Error(fileResult.error);
-          }
-
-          if (!fileResult?.mediaId) {
-            throw new Error('Upload successful, but no Media ID was returned.');
-          }
-
-          newMediaId = response.data.files?.[0]?.mediaId;
-          detectedDuration = fileResult.duration ?? 0;
-          detectedEnableStat = fileResult.enableStat ?? 'Inherit';
-          detectedRetired = fileResult.retired ?? 0;
+        } else if (err instanceof Error) {
+          errMsg = err.message;
         }
 
         setQueue((prev) =>
           prev.map((item) =>
-            item.id === nextItem.id
-              ? {
-                  ...item,
-                  status: 'completed',
-                  progress: 100,
-                  mediaId: newMediaId,
-                  duration: detectedDuration,
-                  enableStat: detectedEnableStat,
-                  retired: detectedRetired,
-                }
-              : item,
+            item.id === nextItem.id ? { ...item, status: 'error', error: errMsg } : item,
           ),
         );
-      } catch (err: unknown) {
-        if (!axios.isCancel(err)) {
-          let errMsg = 'Upload failed';
-
-          if (err instanceof AxiosError) {
-            const data = err.response?.data as XiboApiErrorData | undefined;
-            const apiError = err.response?.data as XiboApiError | undefined;
-
-            if (apiError?.message) {
-              errMsg = apiError.message;
-            } else if (data?.message) {
-              errMsg = data.message;
-            } else {
-              errMsg = err.message;
-            }
-          } else if (err instanceof Error) {
-            errMsg = err.message;
-          }
-
-          setQueue((prev) =>
-            prev.map((item) =>
-              item.id === nextItem.id ? { ...item, status: 'error', error: errMsg } : item,
-            ),
-          );
-        }
-      } finally {
-        activeUploadId.current = null;
-        setIsUploading(false);
       }
-    };
-
-    void uploadNext();
-  }, [queue, isUploading, defaultFolderId]);
+    } finally {
+      activeUploads.current -= 1;
+    }
+  };
 
   // Handles changing name and tag for a uploaded file ( or currently uploading )
   useEffect(() => {

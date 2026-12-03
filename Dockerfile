@@ -147,6 +147,7 @@ RUN LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive apt update && apt upgrade -y &
     tzdata \
     msmtp \
     openssl \
+    ffmpeg \
     cron \
     default-mysql-client \
     && dpkg-reconfigure --frontend noninteractive tzdata \
