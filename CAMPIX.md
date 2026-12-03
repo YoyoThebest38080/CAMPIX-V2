@@ -137,6 +137,21 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Correction CI : suppression du code mort resolveSidebarBg
+
+La CI (`npx vitest run`) échouait sur `src/utils/__tests__/sidebarBg.test.ts` : le test relisait la
+courbe `oklch(from var(--brand-primary))` de `--sidebar-bg` dans `global.css`, règle supprimée lors
+de la passe « sidebar rendue aux tokens » (commit `7440df1a0`) — d'où des NaN côté test alors que
+l'utilitaire renvoyait des couleurs correctes.
+
+`resolveSidebarBg` (et ses constantes `SIDEBAR_LIGHTNESS_EXPONENT` / `SIDEBAR_MAX_CHROMA`) n'avait
+plus aucun appelant en production : la sidebar suit désormais les tokens de thème et
+`BrandingContext` ne pose plus la couleur en style inline. Le code mort est retiré de
+`contrastColor.ts` ; le test est remplacé par `contrastColor.test.ts`, qui couvre ce qui reste
+utilisé (`getContrastMode`, `resolveToRgb`, y compris le cas canvas indisponible).
+
+Vérifications : vitest OK (utils + context + layout : 116 tests), tsc OK, eslint OK.
+
 ### 03/12/2026 — Onzième passe retours : marque Campix sur /welcome, manuel lié, icônes et interrupteurs thématisés
 
 1. **Nom « Campix » partout** — la valeur par défaut de `app_name` passe de « Xibo » à « Campix »
