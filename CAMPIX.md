@@ -111,6 +111,30 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Thèmes sur le menu latéral et le tableau de bord (bascule 2/4) — commit `1bb7ca3f8`
+
+Deuxième étape de la bascule des thèmes. Le menu latéral ne suivait pas les thèmes :
+ses couleurs étaient dérivées de la marque (bleu) et forcées en orange en thème sombre.
+
+- **Menu latéral aligné sur les thèmes** : les tokens `--sidebar-*` (global.css) ne
+  sont plus dérivés de `--brand-primary` mais définis par thème, selon le prototype —
+  clair : surface blanche, texte slate ; sombre : surface `#1e293b` ; RGAA : blanc +
+  noir, bordure droite 2px. Suppression du `dark:bg-orange-300` dans `RootLayout` et
+  des surcharges `dark:` héritées de l'ancienne sidebar (`SidebarItem`, `SidebarFooter`).
+  La surcouche white-label reste possible en redéfinissant `--sidebar-bg`.
+- **Tableau de bord** : variantes `dark:` sur `StatusDashboard` (cartes de stats,
+  graphiques Display Activity / Bandwidth / Library Usage, Actualités), `IconDashboard`,
+  `DashboardRouter` et libellés SVG des graphiques recharts. Surcharges RGAA scopées
+  `page-dashboard` (texte noir, bordures noires, surfaces blanches, libellés SVG noirs).
+- **Icônes** : le jeu d'icônes lucide (contour) est conservé — cohérent avec le style
+  du prototype ; pas de remplacement d'icônes à cette étape.
+
+Vérifications : typecheck OK, eslint 0 erreur, 279 tests vitest verts (layout, sidebar,
+dashboard), build production OK, synchronisé vers `web/app`, instance locale répond.
+
+**Reste** : vérification visuelle des 3 thèmes (menu + dashboard) ; logo du header de
+sidebar à contrôler en fond sombre selon le branding servi.
+
 ### 02/12/2026 — Thèmes sur la vue Écrans (bascule 1/4) — commit `3420b013a`
 
 Première étape de la bascule des thèmes sur l'ensemble du projet (séquence : Écrans →
