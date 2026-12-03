@@ -111,6 +111,33 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Thèmes sur la vue Écrans (bascule 1/4) — commit `3420b013a`
+
+Première étape de la bascule des thèmes sur l'ensemble du projet (séquence : Écrans →
+tableau de bord → vues secondaires → mire de connexion). Le thème sombre et le thème
+RGAA sont désormais suivis par l'ensemble de la vue Écrans (Displays) :
+
+- **Composants partagés passés aux variantes `dark:`** (le sombre existait via la classe
+  `.dark` mais ces composants restaient en couleurs claires codées en dur) :
+  `DataTable` (surface, en-têtes, cellules, ligne sélectionnée, écran vide, overlay de
+  chargement), `DataTablePagination` (menu de taille de page, numéros de page),
+  `DataTableOptions` (menu colonnes, sélecteur de mode tableau/grille/carte),
+  `DataTableBulkActions`, `FolderSidebar`, `FolderBreadCrumb`, `TabNav`,
+  `CheckboxCell`, champ de recherche et zone de chargement de la page `Displays`.
+- **Thème RGAA** : surcharges dans `themes.css` scopées par la classe `page-displays`
+  (posée sur la racine de la page) — texte intégralement noir, bordures noires,
+  cadre 2px autour du tableau, séparateur d'en-têtes 2px, champ de recherche à
+  bordure 2px, surfaces grises repassées en blanc.
+- Conséquence volontaire : ces composants étant partagés, les autres pages à tableau
+  (Layouts, Médias, Campagnes…) profitent des mêmes variantes sombres ; chaque page
+  reste à vérifier visuellement lors de sa propre étape.
+
+Vérifications : typecheck OK, eslint 0 erreur, 880 tests vitest verts (page Displays,
+table, ui), build production OK, synchronisé vers `web/app`.
+
+**Reste sur cette vue** : modales (portal hors de la page, passe générique prévue) et
+aperçu de capture d'écran ; vérification visuelle des 3 thèmes sur l'instance.
+
 ### 02/12/2026 — Fondations du design system IHM (3 thèmes, badges haute visibilité) — commit `7cec4fe79`
 
 Application de la direction artistique validée sur prototype (`prototypes/refonte-ihm.html`)
