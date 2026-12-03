@@ -51,11 +51,11 @@ interface StatCardProps {
 
 function StatCard({ icon, value, label }: StatCardProps) {
   return (
-    <div className="flex items-center space-x-4 rounded-lg border border-gray-200 bg-slate-50 p-4">
-      <img src={icon} alt="" className="h-10 w-auto text-xibo-blue-600" />
+    <div className="flex items-center space-x-4 rounded-lg border border-gray-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 p-4">
+      <img src={icon} alt="" className="h-10 w-auto text-(--x-icon-fg)" />
       <div>
-        <div className="text-[20px] font-semibold text-gray-800">{value}</div>
-        <div className="text-[16px] text-gray-500">{label}</div>
+        <div className="text-[20px] font-semibold text-gray-800 dark:text-neutral-100">{value}</div>
+        <div className="text-[16px] text-gray-500 dark:text-neutral-400">{label}</div>
       </div>
     </div>
   );

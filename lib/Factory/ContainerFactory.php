@@ -178,8 +178,10 @@ class ContainerFactory
                 // Pass in the help base configuration.
                 $helpBase = $c->get('configService')->getSetting('HELP_BASE');
                 if (stripos($helpBase, 'http://') === false && stripos($helpBase, 'https://') === false) {
-                    // We need to convert the URL to a full URL
-                    $helpBase = $c->get('configService')->rootUri() . $helpBase;
+                    // We need to convert the URL to a full URL. rtrim() avoids a double slash
+                    // when rootUri is '/' and HELP_BASE starts with one ('//' would otherwise
+                    // resolve to a protocol-relative URL with a bogus host, eg http://manual/).
+                    $helpBase = rtrim($c->get('configService')->rootUri(), '/') . '/' . ltrim($helpBase, '/');
                 }
                 return new HelpService($helpBase);
             },

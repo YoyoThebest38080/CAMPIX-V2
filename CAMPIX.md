@@ -137,6 +137,39 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Retours : lien manuel cassé, dashboard, /welcome dans le thème, pastilles Planification
+
+Quatre retours traités :
+
+- **Lien « Manuel utilisateur » du centre d'aide** : l'API `/help/page-links` renvoyait
+  `//manual/` — `rootUri` vaut `/` quand le CMS est à la racine, et la fabrique de
+  `helpService` concaténait sans normalisation. Résolu en `http://manual/` (hôte inexistant)
+  par le navigateur : le lien semblait « sans URL ». Correctif double : normalisation dans
+  `ContainerFactory` (`rtrim`/`ltrim` des slashs) et garde-fou côté `HelpGuides` pour traiter
+  une URL commençant par `//` comme un chemin relatif.
+- **Icônes du dashboard** : les 6 SVG de `src/assets/dashboard/` étaient codées en dur
+  `fill="#0E70F6"` (bleu Xibo) — passées en `currentColor`, colorées par le token
+  `--x-icon-fg`. Les tuiles de l'IconDashboard passent des classes bleues en dur aux tokens
+  `--x-icon-tile-bg/fg`, et les cartes du MediaDashboard gagnent leurs variantes `dark:`.
+- **/welcome** : les liens vers le manuel (Documentation, « En savoir plus » des tuiles,
+  carte Ressources) naviguent désormais dans la page centrale via la nouvelle route
+  `/manual/:page` (iframe same-origin, `ManualPage.tsx`), au lieu d'un nouvel onglet.
+  Les pages du manuel suivent le thème de l'application (`manuel-theme.js` recopie
+  `data-theme` depuis la page parente et surveille les changements ; `manuel.css` définit
+  les palettes sombre et RGAA). La page /welcome elle-même gagne ses variantes `dark:`
+  (héros, tuiles, textes).
+- **Planification (schedule/events)** : pastilles de la colonne sans titre — fonds
+  translucides teintés par type en mode sombre dans `themes.css` (rattrapage des variantes
+  `dark:`), RGAA déjà forcé en noir/blanc.
+
+Nota : le build déployé dans `web/app` datait d'avant le commit de 13h08 ; une partie des
+retours (badges, RGAA Planification) était déjà corrigé dans le code mais pas visible à
+l'écran. Le build a été reconstruit et redéployé.
+
+Vérifications : tsc OK, eslint OK, vitest OK (Welcome+Dashboard : 218 tests ; Schedule+ui :
+838 tests) ; `landingPage` vérifié à `/manual/` sur l'instance ; manuel servi avec le script
+de thème (10 pages).
+
 ### 03/12/2026 — Passe code mort frontend (knip + vérification manuelle)
 
 Analyse statique (knip) complétée par une vérification manuelle de chaque candidat, afin d'écarter

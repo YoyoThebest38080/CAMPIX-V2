@@ -77,6 +77,18 @@ export default function Welcome() {
     return card.links.map((link) => {
       const variant = link.variant ?? 'primary';
 
+      // Le manuel est servi localement : navigation interne, dans la page
+      // centrale (route /manual/:page), pas un nouvel onglet.
+      if (link.to.startsWith('/manual/')) {
+        return (
+          <Link key={link.labelKey} to={link.to}>
+            <Button variant={variant} rightIcon={variant === 'link' ? ArrowRight : undefined}>
+              {t(link.labelKey)}
+            </Button>
+          </Link>
+        );
+      }
+
       if (link.isExternal) {
         return (
           <a key={link.labelKey} href={link.to} target="_blank" rel="noopener noreferrer">
@@ -100,20 +112,20 @@ export default function Welcome() {
       {/* Hero Section */}
       <section className="flex py-20 bg-[radial-gradient(80%_60%_at_50%_-10%,rgba(99,102,241,0.18)_0%,rgba(0,0,0,0)_100%)]">
         <div className="flex flex-col items-center max-w-234.5 mx-auto">
-          <h2 className="mb-1 text-3xl font-bold text-gray-900">
+          <h2 className="mb-1 text-3xl font-bold text-gray-900 dark:text-neutral-100">
             {t('Welcome to the {{appName}} CMS', {
               appName: user?.branding?.appName ?? 'Campix',
             })}
           </h2>
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-neutral-400">
             {t(
               'The Content Management System (CMS) allows users to create, manage and update content to be shown on Displays. Upload images and videos, create layout designs, schedule content and manage the display network.',
             )}
           </p>
           <div className="flex gap-2 mt-5">
-            <a href="/manual/index.html" target="_blank" rel="noopener noreferrer">
+            <Link to="/manual/index">
               <Button variant="primary">{t('Documentation')}</Button>
-            </a>
+            </Link>
             <a href={TRAINING_URL} target="_blank" rel="noopener noreferrer">
               <Button variant="secondary">{t('Training')}</Button>
             </a>
@@ -126,7 +138,7 @@ export default function Welcome() {
           <div
             key={card.serviceId}
             id={card.serviceId}
-            className="flex flex-col gap-6 rounded-lg border border-gray-200 bg-white p-5 lg:flex-row"
+            className="flex flex-col gap-6 rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-5 lg:flex-row"
           >
             {/* Image with video overlay */}
             <div className="relative shrink-0 w-50">
@@ -152,8 +164,12 @@ export default function Welcome() {
 
             {/* Text content */}
             <div className="flex flex-1 flex-col justify-center">
-              <h3 className="mb-2 text-md font-bold text-gray-800">{t(card.titleKey)}</h3>
-              <p className="mb-4 text-sm text-gray-800">{t(card.descriptionKey)}</p>
+              <h3 className="mb-2 text-md font-bold text-gray-800 dark:text-neutral-100">
+                {t(card.titleKey)}
+              </h3>
+              <p className="mb-4 text-sm text-gray-800 dark:text-neutral-300">
+                {t(card.descriptionKey)}
+              </p>
               <div className="flex flex-wrap gap-2">{renderServiceCardLinks(card)}</div>
             </div>
           </div>
@@ -170,21 +186,33 @@ export default function Welcome() {
             return (
               <div
                 key={card.titleKey}
-                className="flex flex-col rounded-lg border border-gray-200 bg-white p-5"
+                className="flex flex-col rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-5"
               >
                 <div className="mb-3 flex h-11.5 w-11.5 items-center justify-center rounded-lg bg-(--x-icon-tile-bg)">
                   <Icon className="h-6 w-6 text-(--x-icon-tile-fg)" strokeWidth={1} />
                 </div>
-                <h3 className="mb-2 text-md font-bold text-gray-800">{t(card.titleKey)}</h3>
-                <p className="mb-4 flex-1 text-sm text-gray-800">{t(card.descriptionKey)}</p>
+                <h3 className="mb-2 text-md font-bold text-gray-800 dark:text-neutral-100">
+                  {t(card.titleKey)}
+                </h3>
+                <p className="mb-4 flex-1 text-sm text-gray-800 dark:text-neutral-300">
+                  {t(card.descriptionKey)}
+                </p>
                 <div className="flex flex-wrap gap-4">
-                  {visibleLinks.map((link) => (
-                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-                      <Button variant="link" className="p-0">
-                        {t(link.labelKey)}
-                      </Button>
-                    </a>
-                  ))}
+                  {visibleLinks.map((link) =>
+                    link.url.startsWith('/manual/') ? (
+                      <Link key={link.url} to={link.url}>
+                        <Button variant="link" className="p-0">
+                          {t(link.labelKey)}
+                        </Button>
+                      </Link>
+                    ) : (
+                      <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
+                        <Button variant="link" className="p-0">
+                          {t(link.labelKey)}
+                        </Button>
+                      </a>
+                    ),
+                  )}
                 </div>
               </div>
             );

@@ -145,6 +145,12 @@ export const APP_ROUTES: AppRoute[] = [
     lazy: () => import('@/pages/Welcome/Welcome').then((m) => ({ Component: m.default })),
   },
   {
+    path: 'manual/:page?',
+    labelKey: 'User Manual',
+    hideFromMenu: true,
+    lazy: () => import('@/pages/Manual/ManualPage').then((m) => ({ Component: m.default })),
+  },
+  {
     path: 'dashboard',
     labelKey: 'Dashboard',
     icon: LayoutDashboard,

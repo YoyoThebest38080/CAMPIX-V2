@@ -905,6 +905,24 @@ html[data-theme='rgaa'] .event-badge:is(.text-red-800, .text-teal-800, .text-gra
   color: #000000;
 }
 
+/* Mode sombre : pastilles translucides, teintées par type, lisibles sur
+   fond sombre (rattrapage des variantes dark: posées dans EventsConfig). */
+html[data-theme='dark'] .event-badge.bg-teal-100 {
+  background-color: rgba(45, 212, 191, 0.16);
+}
+
+html[data-theme='dark'] .event-badge.bg-red-100 {
+  background-color: rgba(248, 113, 113, 0.16);
+}
+
+html[data-theme='dark'] .event-badge.bg-blue-100 {
+  background-color: rgba(96, 165, 250, 0.16);
+}
+
+html[data-theme='dark'] .event-badge.bg-gray-100 {
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
 /* Badges de statut (type d'évènement en Planification, états dans les tableaux) :
    le RGAA impose noir/blanc avec contour marqué, quel que soit le type. */
 html[data-theme='rgaa'] .x-badge {

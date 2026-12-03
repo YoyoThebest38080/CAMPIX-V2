@@ -100,8 +100,8 @@ export default function IconDashboard() {
           const Icon = item.icon;
           const content = (
             <>
-              <div className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full bg-xibo-blue-100">
-                <Icon className="h-5 w-5 text-xibo-blue-800" />
+              <div className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full bg-(--x-icon-tile-bg) text-(--x-icon-tile-fg)">
+                <Icon className="h-5 w-5" />
               </div>
               <span className="text-[20px] font-semibold text-gray-800 dark:text-neutral-100">
                 {t(item.label)}

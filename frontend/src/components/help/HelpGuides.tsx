@@ -39,7 +39,12 @@ const markdownComponents = { p: 'span' } as const;
 
 // Les liens relatifs (ex. /manual/) sont résolus en URL absolue de l'instance :
 // le lien du manuel doit ouvrir l'outil complet, pas une adresse tronquée.
+// Une URL commençant par « // » serait interprétée comme protocol-relative
+// (http://manual/) : on la traite aussi comme un chemin relatif.
 function absoluteUrl(url: string): string {
+  if (url.startsWith('//')) {
+    return new URL(url.slice(1), window.location.origin).toString();
+  }
   if (url.startsWith('/')) {
     return new URL(url, window.location.origin).toString();
   }

@@ -1,5 +1,8 @@
-/* Manuel utilisateur CAMPIX — style industriel du référentiel (bordures 1px, rayons 6-8px). */
-:root {
+/* Manuel utilisateur CAMPIX — style industriel du référentiel (bordures 1px, rayons 6-8px).
+   Thème piloté par data-theme sur <html> (clair par défaut, sombre, RGAA) —
+   voir manuel-theme.js pour la synchronisation avec l'application. */
+:root,
+html[data-theme='light'] {
   --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -9,6 +12,47 @@
   --border: #cbd5e1;
   --primary-bg: #0f172a;
   --primary-text: #ffffff;
+}
+
+/* Thème sombre — mêmes valeurs que la SPA (frontend/src/styles/themes.css). */
+html[data-theme='dark'] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #172033;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary-bg: #e2e8f0;
+  --primary-text: #0f172a;
+}
+
+/* Thème RGAA — contraste maximal, surfaces claires, tout en noir sur blanc. */
+html[data-theme='rgaa'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --text: #000000;
+  --text-muted: #000000;
+  --border: #000000;
+  --primary-bg: #000000;
+  --primary-text: #ffffff;
+}
+
+html[data-theme='dark'] header.site,
+html[data-theme='dark'] nav.toc,
+html[data-theme='dark'] table,
+html[data-theme='dark'] .note {
+  background: var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+html[data-theme='rgaa'] :focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
 }
 
 * { box-sizing: border-box; }
