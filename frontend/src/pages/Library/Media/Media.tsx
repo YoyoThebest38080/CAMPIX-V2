@@ -557,7 +557,7 @@ export default function Media() {
   return (
     <section
       {...getGlobalRootProps()}
-      className="flex h-full w-full min-h-0 relative outline-none overflow-hidden"
+      className="page-media flex h-full w-full min-h-0 relative outline-none overflow-hidden"
     >
       <input {...getGlobalInputProps()} />
 

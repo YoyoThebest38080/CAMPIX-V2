@@ -348,7 +348,7 @@ export default function Campaigns() {
   );
 
   return (
-    <section className="flex h-full w-full min-h-0 relative outline-none overflow-hidden">
+    <section className="page-campaigns flex h-full w-full min-h-0 relative outline-none overflow-hidden">
       <FolderSidebar
         isOpen={showFolderSidebar}
         selectedFolderId={selectedFolderId}

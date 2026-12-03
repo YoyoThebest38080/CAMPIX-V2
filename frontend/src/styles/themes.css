@@ -429,3 +429,68 @@ html[data-theme='rgaa'] .data-table .border-gray-200,
 html[data-theme='rgaa'] .data-table .border-gray-300 {
   border-color: #000000;
 }
+
+/* ------------------------------------------------------------------ *
+ * Vues secondaires (bascule 3/4) — Layouts, Campagnes (liste, éditeur,
+ * aperçu), Médias, Planification. Même rattrapage que les tableaux,
+ * appliqué à toute la page.
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .page-layouts,
+html[data-theme='dark'] .page-campaigns,
+html[data-theme='dark'] .page-media,
+html[data-theme='dark'] .page-schedule {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) .text-gray-900 {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) .text-gray-800 {
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) .text-gray-600 {
+  color: #a8b3c5;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) .text-gray-500 {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) .text-gray-400 {
+  color: #64748b;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.border-gray-100, .border-gray-200, .border-gray-300),
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.divide-gray-100, .divide-gray-200, .divide-gray-300) > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.bg-white, .bg-slate-50) {
+  background-color: #1e293b;
+}
+
+html[data-theme='dark'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.bg-gray-50, .bg-gray-100) {
+  background-color: #26334b;
+}
+
+html[data-theme='rgaa'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.border-gray-100, .border-gray-200, .border-gray-300) {
+  border-color: #000000;
+}
+
+html[data-theme='rgaa'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100) {
+  background-color: #ffffff;
+}

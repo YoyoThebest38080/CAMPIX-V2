@@ -106,10 +106,10 @@ export function DataGrid<TData>({
   }, [loading]);
 
   return (
-    <div className="flex flex-col pt-5 gap-y-3 flex-1 min-h-0">
+    <div className="data-table flex flex-col pt-5 gap-y-3 flex-1 min-h-0">
       <div className="flex justify-between data-table-header flex-none">
         <div className="flex items-center gap-3">
-          <div className="text-gray-500 font-sans text-sm font-semibold leading-normal tracking-tight uppercase">
+          <div className="text-gray-500 dark:text-neutral-400 font-sans text-sm font-semibold leading-normal tracking-tight uppercase">
             {t('Gallery View')}
           </div>
           {selectedCount > 0 && bulkActions.length > 0 && (
@@ -133,12 +133,12 @@ export function DataGrid<TData>({
         </div>
       </div>
 
-      <div className="flex flex-col bg-white overflow-hidden relative flex-1 min-h-0 mb-2">
+      <div className="flex flex-col data-table-content bg-white dark:bg-neutral-900 overflow-hidden relative flex-1 min-h-0 mb-2">
         {showLoading && (
-          <div className="absolute inset-0 bg-white/60 z-50 flex items-center justify-center backdrop-blur-sm">
+          <div className="absolute inset-0 bg-white/60 dark:bg-neutral-900/60 z-50 flex items-center justify-center backdrop-blur-sm">
             <div className="flex flex-col items-center">
-              <Loader2 className="w-8 h-8 animate-spin text-gray-600" />
-              <span className="mt-2 text-gray-500">{t('Loading...')}</span>
+              <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-neutral-300" />
+              <span className="mt-2 text-gray-500 dark:text-neutral-400">{t('Loading...')}</span>
             </div>
           </div>
         )}
@@ -155,13 +155,15 @@ export function DataGrid<TData>({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center flex-1 h-full gap-3">
-            <div className="inline-flex justify-center items-center size-15.5 rounded-full bg-gray-100 text-gray-500 border-7 border-gray-50">
+            <div className="inline-flex justify-center items-center size-15.5 rounded-full bg-gray-100 dark:bg-neutral-800 text-gray-500 dark:text-neutral-400 border-7 border-gray-50 dark:border-neutral-800/50">
               <FileSearch2 className="shrink-0 size-5" />
             </div>
 
-            <h3 className="text-lg font-semibold text-gray-800">{t('No results found.')}</h3>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-neutral-200">
+              {t('No results found.')}
+            </h3>
 
-            <p className="text-gray-500">
+            <p className="text-gray-500 dark:text-neutral-400">
               {t("Reset your filters or adjust your search to find what you're looking for.")}
             </p>
           </div>

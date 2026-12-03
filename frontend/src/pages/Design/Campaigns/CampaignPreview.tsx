@@ -162,7 +162,7 @@ export default function CampaignPreview() {
     : t('Campaign Preview for {{name}}', { name: campaign?.campaign });
 
   return (
-    <section className="flex flex-col h-full w-full min-h-0 px-5 pb-5">
+    <section className="page-campaigns flex flex-col h-full w-full min-h-0 px-5 pb-5">
       <div className="flex items-center py-4 gap-x-3">
         <button
           type="button"

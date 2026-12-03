@@ -509,7 +509,7 @@ export default function CampaignEditor() {
   }
 
   return (
-    <section className="flex h-full w-full min-h-0 flex-col overflow-y-auto px-5 pb-5">
+    <section className="page-campaigns flex h-full w-full min-h-0 flex-col overflow-y-auto px-5 pb-5">
       <div className="flex items-center gap-3 py-4">
         <button
           type="button"
