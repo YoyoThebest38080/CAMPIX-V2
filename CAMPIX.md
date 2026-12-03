@@ -111,6 +111,34 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Passe globale thèmes, marque CX sidebar, retours vérification — commit `7440df1a0`
+
+Correctifs après la première vérification globale de l'utilisateur.
+
+- **Passe générique dark/RGAA** (`themes.css`) : rattrapage non scopé des utilitaires
+  Tailwind posés sans variante `dark:` — textes et bordures sur toutes les pages (les
+  icônes SVG des bibliothèques suivent `currentColor`), surfaces scopées à `<main>` :
+  les modales (portails sur `<body>`) restent hors périmètre.
+- **« À propos » de la mire** : les utilitaires recopiés à la main dans le bundle login
+  (textes gris, liens bleus, badge SHA) sont réécrits par thème — le texte était
+  illisible en thème sombre.
+- **Marque de la sidebar** : `SidebarHeader` affiche la marque CX inline (suit le
+  thème) à la place de l'image `/brand/logo.svg` restée à l'ancien logo ; tokens
+  sidebar sombres rendus plus lisibles (`--sidebar-fg: #f8fafc`,
+  `--sidebar-fg-muted: #cbd5e1`).
+- **Administration > Paramètres** : classe `page-settings` posée + surcharges RGAA.
+- **Croix des cellules Oui-Non** (`CheckMarkCell`, colonne « Archivé » des utilisateurs
+  entre autres) : rouge sur fond rouge pâle, variantes dark, noir en RGAA.
+- **Favicon** : une seule ligne SVG (`logo-icon.svg?v=2`) dans les gabarits Twig, la
+  référence à l'ancien `favicon.ico` est supprimée — c'est elle que reprenait l'onglet.
+
+Vérifications : typecheck OK, eslint 0 erreur, 337 tests verts, build OK, synchronisé
+vers `web/app`, instance en ligne (login 200, favicon SVG servi avec anti-cache).
+
+**Note** : si l'onglet affiche encore l'ancienne icône, vider le cache favicon du
+navigateur (le `?v=2` force une nouvelle URL) ; le `favicon.ico` existant n'est plus
+référencé mais pas régénéré (aucun outil de conversion ICO disponible dans l'env).
+
 ### 02/12/2026 — Marque CX, « À propos » traduit, source GitHub — commit `fe2fa0613`
 
 Personnalisation de la mire de connexion et de la fenêtre « À propos » (commune à la mire
