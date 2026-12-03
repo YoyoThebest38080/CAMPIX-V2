@@ -5,7 +5,7 @@ FROM composer as composer
 COPY ./composer.json /app
 COPY ./composer.lock /app
 
-RUN composer install --no-interaction --no-dev --optimize-autoloader
+RUN composer install --no-interaction --no-dev --optimize-autoloader --classmap-authoritative
 
 # Tidy up
 # remove non-required vendor files
@@ -157,6 +157,7 @@ RUN update-alternatives --set php /usr/bin/php8.4
 # Enable Apache module
 RUN a2enmod rewrite \
     && a2enmod headers \
+    && a2enmod deflate \
     && a2enmod proxy \
     && a2enmod proxy_http \
     && a2enmod proxy_wstunnel
@@ -182,7 +183,10 @@ RUN sed -i "s/error_reporting = .*$/error_reporting = E_ERROR | E_WARNING | E_PA
     # Production-only opcache tuning: never revalidate script timestamps (deploy = new
     # container), so PHP skips a stat() per file per request. The dev image keeps defaults.
     echo "opcache.validate_timestamps=0" > /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
-    echo "opcache.revalidate_freq=0" >> /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini
+    echo "opcache.revalidate_freq=0" >> /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
+    # realpath cache: evite un stat() par inclusion (twig, classes) en production.
+    printf "realpath_cache_size=4096K\nrealpath_cache_ttl=600\n" > /etc/php/8.4/apache2/conf.d/zz-campix-realpath.ini && \
+    printf "realpath_cache_size=4096K\nrealpath_cache_ttl=600\n" > /etc/php/8.4/cli/conf.d/zz-campix-realpath.ini
 
 # Capture the git commit for this build if we provide one
 ARG GIT_COMMIT=prod

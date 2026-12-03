@@ -55,6 +55,7 @@ RUN update-alternatives --set php /usr/bin/php8.4
 # Enable Apache module
 RUN a2enmod rewrite \
     && a2enmod headers \
+    && a2enmod deflate \
     && a2enmod proxy \
     && a2enmod proxy_http \
     && a2enmod proxy_wstunnel

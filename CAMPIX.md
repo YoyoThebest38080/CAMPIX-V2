@@ -101,6 +101,31 @@ Dans le conteneur composer, exécuter au préalable
 
 ## 3. Performance
 
+### 03/12/2026 — Optimisations 1, 4 et 6 : gzip, autoloader classmap, realpath cache
+
+Application des trois pistes à faible risque restantes de l'analyse lead tech :
+
+1. **Compression gzip des réponses** — `mod_deflate` activé dans les deux images
+   (Dockerfile et Dockerfile.dev) et filtres `AddOutputFilterByType` (HTML, CSS, JS,
+   JSON, SVG, polices) dans `000-default.conf`. Mesuré : le plus gros chunk JS
+   passe de 518 Ko à 172 Ko (-67 %), en conservant le `Cache-Control: immutable`
+   sur `/app/assets/`.
+2. **Autoloader Composer en `classmap-authoritative`** — `Dockerfile` (production
+   uniquement) : `composer install --classmap-authoritative`. Aucun proxy Doctrine
+   généré à l'exécution dans `lib/` ni `web/`, donc pas de classe hors classmap.
+   Le dev (Dockerfile.dev, sans composer) garde l'autoloader standard.
+3. **Cache realpath PHP** — `Dockerfile` (production) : `zz-campix-realpath.ini`
+   avec `realpath_cache_size=4096K` et `realpath_cache_ttl=600` pour Apache et CLI.
+   Le dev garde les valeurs par défaut (utiles pour éditer les fichiers à chaud).
+
+Rebuild de l'image dev (prune du cache BuildKit requis après l'arrêt machine),
+relance du conteneur, vérifié par curl : `/login` 200 avec `Content-Encoding: gzip`,
+asset Vite servi compressé + immutable.
+
+Pistes toujours de côté : HTTP/2 (à coupler au TLS), lazy-loading des pages
+frontend lourdes, chunk preline (investigation), retrait de la double pile
+webpack / ancienne UI, tuning MySQL et indexes en production avec volume réaliste.
+
 ### 03/12/2026 — Optimisations servables (cache HTTP, chunks, langues, cache PHP)
 
 Analyse lead tech puis application des 4 pistes à meilleur ratio gain/risque :
