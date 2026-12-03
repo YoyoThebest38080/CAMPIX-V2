@@ -108,7 +108,7 @@ function NewsArticle({ news }: { news: NewsItem }) {
           href={news.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm text-xibo-blue-600 hover:underline self-end"
+          className="inline-flex items-center gap-1 text-sm text-(--x-btn-accent) hover:underline self-end"
         >
           {t('Full Article')} <ArrowRight className="h-3.5 w-3.5" />
         </a>
@@ -187,7 +187,7 @@ export default function Dashboard() {
             </h3>
             <Link
               to="/displays/all-displays"
-              className="flex items-center gap-1 text-sm text-xibo-blue-600 hover:underline"
+              className="flex items-center gap-1 text-sm text-(--x-btn-accent) hover:underline"
             >
               {t('Displays page')} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -242,7 +242,7 @@ export default function Dashboard() {
             </h3>
             <Link
               to="/reporting/bandwidth"
-              className="flex items-center gap-1 text-sm text-xibo-blue-600 hover:underline"
+              className="flex items-center gap-1 text-sm text-(--x-btn-accent) hover:underline"
             >
               {t('View Full Report')} <ArrowRight className="h-3.5 w-3.5" />
             </Link>

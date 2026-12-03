@@ -115,7 +115,7 @@ describe('DataTableOptions', () => {
     const gridViewBtn = screen.getByTitle('Grid View');
 
     // Using the classes defined in your getToggleButtonStyle helper
-    expect(tableViewBtn).toHaveClass('bg-gray-100');
+    expect(tableViewBtn).toHaveClass('bg-(--x-btn-primary-bg)');
     expect(gridViewBtn).toHaveClass('bg-transparent');
   });
 

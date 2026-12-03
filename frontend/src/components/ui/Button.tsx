@@ -35,14 +35,14 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const buttonVariant: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'text-white bg-xibo-blue-600 min-w-[100px] hover:bg-xibo-blue-700 focus:outline-4 focus:outline-xibo-blue-500/25 disabled:bg-xibo-blue-400 disabled:outline-0',
+    'text-(--x-btn-primary-text) bg-(--x-btn-primary-bg) min-w-[100px] hover:bg-(--x-btn-primary-bg-hover) focus:outline-4 focus:outline-(--x-btn-primary-bg) disabled:opacity-50 disabled:outline-0',
   secondary:
-    'text-xibo-blue-600 border border-xibo-blue-600 bg-white hover:border-xibo-blue-800 hover:text-xibo-blue-800 focus:outline-4 focus:outline-xibo-blue-500/25 disabled:border-xibo-blue-200 disabled:text-xibo-blue-200 disabled:outline-0',
+    'text-(--x-btn-accent) border border-(--x-btn-accent) bg-transparent hover:bg-(--x-btn-hover-bg) focus:outline-4 focus:outline-(--x-btn-accent) disabled:opacity-50 disabled:outline-0',
   tertiary:
-    'p-2 text-xibo-blue-600 bg-gray-50 hover:bg-gray-100 hover:text-xibo-blue-800 focus:outline-4 focus:outline-xibo-blue-500/25 disabled:text-xibo-blue-200 disabled:outline-0',
-  link: 'text-xibo-blue-600 hover:text-xibo-blue-800 bg-transparent focus:outline-xibo-blue-500/25 focus:outline-4',
+    'p-2 text-(--x-btn-accent) bg-transparent hover:bg-(--x-btn-hover-bg) focus:outline-4 focus:outline-(--x-btn-accent) disabled:opacity-50 disabled:outline-0',
+  link: 'text-(--x-btn-accent) hover:underline bg-transparent focus:outline-4 focus:outline-(--x-btn-accent) focus:outline-offset-2',
   iconLink:
-    'flex items-center justify-center rounded-lg hover:bg-black/5 cursor-pointer text-gray-500 bg-transparent disabled:text-gray-300 focus:outline-xibo-blue-500/25 focus:outline-4',
+    'flex items-center justify-center rounded-lg hover:bg-black/5 cursor-pointer text-gray-500 dark:text-neutral-400 bg-transparent disabled:text-gray-300 focus:outline-2 focus:outline-gray-800/25!',
 };
 
 const baseClasses =

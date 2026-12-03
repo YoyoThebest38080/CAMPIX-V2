@@ -53,7 +53,7 @@ export default function FilterButton({
     >
       {label ?? t('Filters')}
       {activeCount > 0 && (
-        <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 rounded-full bg-xibo-blue-600 text-white text-xs font-medium">
+        <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 rounded-full bg-(--x-btn-primary-bg) text-(--x-btn-primary-text) text-xs font-medium">
           {activeCount}
         </span>
       )}

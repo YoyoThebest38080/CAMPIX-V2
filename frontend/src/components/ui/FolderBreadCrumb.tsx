@@ -137,7 +137,7 @@ export default function FolderBreadcrumb({
           <div
             title={folder.text}
             aria-label={folder.text}
-            className="font-semibold text-xibo-blue-500 truncate max-w-20 sm:max-w-30"
+            className="font-semibold text-(--x-btn-accent) truncate max-w-20 sm:max-w-30"
           >
             {folder.text}
           </div>

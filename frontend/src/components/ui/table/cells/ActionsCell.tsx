@@ -57,7 +57,7 @@ export function ActionsCell<TData>({ row, actions }: ActionsProps<TData>) {
             action.variant === 'danger'
               ? 'text-red-600 hover:bg-red-50 focus:bg-red-100'
               : action.variant === 'primary'
-                ? 'text-xibo-blue-600 hover:bg-xibo-blue-50 focus:bg-xibo-blue-100'
+                ? 'text-(--x-btn-accent) hover:bg-(--x-btn-hover-bg) focus:bg-(--x-btn-hover-bg)'
                 : 'text-gray-600 hover:bg-gray-50 focus:bg-gray-100',
           )}
           aria-label={action.label}

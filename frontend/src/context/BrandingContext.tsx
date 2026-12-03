@@ -24,11 +24,10 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
 
 import type { BrandingConfig } from '@/types/user';
-import { resolveSidebarBg, resolveSidebarContrastMode } from '@/utils/contrastColor';
+import { resolveSidebarContrastMode } from '@/utils/contrastColor';
 
 const THEME_LINK_ID = 'xibo-theme-css';
 const SIDEBAR_CONTRAST_ATTR = 'data-sidebar-contrast';
-const SIDEBAR_BG_PROPERTY = '--sidebar-bg';
 
 // Fallback used only while the /user/me API call is in-flight.
 // Once the response arrives, BrandingProvider replaces these with server values.
@@ -58,15 +57,12 @@ export function BrandingProvider({ branding, children }: Props) {
   useEffect(() => {
     document.getElementById(THEME_LINK_ID)?.remove();
 
-    // Value-guarded: writing --sidebar-bg mutates the [style] attribute the observer below watches.
+    // La barre latérale suit les tokens de thème (styles/global.css) ; le
+    // branding ne pilote plus --sidebar-bg en style inline (il écrasait les
+    // thèmes). Seul l'attribut de contraste reste recalculé après chargement
+    // d'une feuille de marque.
     const applyTheme = () => {
-      const root = document.documentElement;
-      const brandPrimary = getComputedStyle(root).getPropertyValue('--brand-primary').trim();
-      const sidebarBg = resolveSidebarBg(brandPrimary);
-      if (sidebarBg && root.style.getPropertyValue(SIDEBAR_BG_PROPERTY) !== sidebarBg) {
-        root.style.setProperty(SIDEBAR_BG_PROPERTY, sidebarBg);
-      }
-      root.setAttribute(SIDEBAR_CONTRAST_ATTR, resolveSidebarContrastMode());
+      document.documentElement.setAttribute(SIDEBAR_CONTRAST_ATTR, resolveSidebarContrastMode());
     };
     // A brand without a stylesheet sets its colours in the page instead.
     if (value.cssUrl) {
@@ -80,13 +76,7 @@ export function BrandingProvider({ branding, children }: Props) {
     }
     applyTheme();
 
-    // CSS var changes fire no DOM event, so also watch for live edits (e.g.
-    // devtools style.setProperty) via <html>'s inline style attribute.
-    const observer = new MutationObserver(applyTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
-
     return () => {
-      observer.disconnect();
       document.getElementById(THEME_LINK_ID)?.remove();
     };
   }, [value.cssUrl]);

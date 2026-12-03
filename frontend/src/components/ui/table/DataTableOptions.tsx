@@ -55,8 +55,8 @@ interface DataTableOptionsProps<TData> {
 
 export const getToggleButtonStyle = (active: boolean) => {
   return active
-    ? 'text-xibo-blue-800 dark:text-xibo-blue-200 bg-gray-100 dark:bg-neutral-700'
-    : 'text-xibo-blue-600 dark:text-xibo-blue-300 bg-transparent';
+    ? 'text-(--x-btn-primary-text) bg-(--x-btn-primary-bg)'
+    : 'text-(--x-btn-accent) bg-transparent';
 };
 
 export function DataTableOptions<TData>({

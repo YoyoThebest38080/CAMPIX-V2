@@ -71,7 +71,7 @@ export default function TopNav({ pathName, onToggleMobileDrawer: onToggleSidebar
           <button
             type="button"
             onClick={onToggleSidebar}
-            className="md:hidden center rounded-md p-1.5 text-xibo-blue-600 outline outline-xibo-blue-600"
+            className="md:hidden center rounded-md p-1.5 text-(--x-btn-accent) outline outline-(--x-btn-accent)"
           >
             <Menu size={14} />
           </button>
