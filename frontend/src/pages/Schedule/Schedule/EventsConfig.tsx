@@ -243,68 +243,68 @@ export type EventBadge = {
 export const BADGE_VIEW_ONLY: EventBadge = {
   icon: Lock,
   label: 'View Only',
-  bg: 'bg-red-100',
-  text: 'text-red-800',
+  bg: 'bg-red-100 dark:bg-red-950',
+  text: 'text-red-800 dark:text-red-200',
 };
 export const BADGE_SYNCHRONISED: EventBadge = {
   icon: ArrowRightLeft,
   label: 'Synchronised',
-  bg: 'bg-teal-100',
-  text: 'text-teal-800',
+  bg: 'bg-teal-100 dark:bg-teal-950',
+  text: 'text-teal-800 dark:text-teal-200',
 };
 export const BADGE_INTERACTIVE: EventBadge = {
   icon: MousePointer2,
   label: 'Interactive',
-  bg: 'bg-gray-100',
-  text: 'text-gray-800',
+  bg: 'bg-gray-100 dark:bg-neutral-700',
+  text: 'text-gray-800 dark:text-neutral-100',
 };
 export const BADGE_GEO_LOCATION: EventBadge = {
   icon: MapPin,
   label: 'Geo Location',
-  bg: 'bg-gray-100',
-  text: 'text-gray-800',
+  bg: 'bg-gray-100 dark:bg-neutral-700',
+  text: 'text-gray-800 dark:text-neutral-100',
 };
 export const BADGE_INTERRUPT: EventBadge = {
   icon: OctagonPause,
   label: 'Interrupt',
-  bg: 'bg-red-100',
-  text: 'text-red-800',
+  bg: 'bg-red-100 dark:bg-red-950',
+  text: 'text-red-800 dark:text-red-200',
 };
 export const BADGE_COMMAND: EventBadge = {
   icon: Wrench,
   label: 'Command',
-  bg: 'bg-gray-100',
-  text: 'text-gray-800',
+  bg: 'bg-gray-100 dark:bg-neutral-700',
+  text: 'text-gray-800 dark:text-neutral-100',
 };
 export const BADGE_PRIORITY: EventBadge = {
   icon: Goal,
   label: 'Priority',
-  bg: 'bg-red-100',
-  text: 'text-red-800',
+  bg: 'bg-red-100 dark:bg-red-950',
+  text: 'text-red-800 dark:text-red-200',
 };
 export const BADGE_RECURRING: EventBadge = {
   icon: RefreshCw,
   label: 'Recurring',
-  bg: 'bg-teal-100',
-  text: 'text-teal-800',
+  bg: 'bg-teal-100 dark:bg-teal-950',
+  text: 'text-teal-800 dark:text-teal-200',
 };
 export const BADGE_ALWAYS_SHOWING: EventBadge = {
   icon: Repeat2,
   label: 'Always Showing',
-  bg: 'bg-teal-100',
-  text: 'text-teal-800',
+  bg: 'bg-teal-100 dark:bg-teal-950',
+  text: 'text-teal-800 dark:text-teal-200',
 };
 export const BADGE_SINGLE_DISPLAY: EventBadge = {
   icon: Monitor,
   label: 'Single Display',
-  bg: 'bg-blue-100',
-  text: 'text-blue-800',
+  bg: 'bg-blue-100 dark:bg-blue-950',
+  text: 'text-blue-800 dark:text-blue-200',
 };
 export const BADGE_MULTI_DISPLAY: EventBadge = {
   icon: PictureInPicture2,
   label: 'Multi Display',
-  bg: 'bg-blue-100',
-  text: 'text-blue-800',
+  bg: 'bg-blue-100 dark:bg-blue-950',
+  text: 'text-blue-800 dark:text-blue-200',
 };
 
 export const EVENT_LEGEND_BADGES: EventBadge[][] = [
@@ -396,7 +396,7 @@ export const getEventColumns = (props: EventActionsProps): ColumnDef<Event>[] =>
         const Icon = badge.icon;
         return (
           <div
-            className={`inline-flex items-center justify-center w-7 h-7 rounded-full ${badge.bg} ${badge.text}`}
+            className={`event-badge inline-flex items-center justify-center w-7 h-7 rounded-full ${badge.bg} ${badge.text}`}
             title={t(badge.label)}
           >
             <Icon className="w-4 h-4" />

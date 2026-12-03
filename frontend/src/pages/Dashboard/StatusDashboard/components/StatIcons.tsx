@@ -1,0 +1,81 @@
+/*
+ * Xibo Digital Signage
+ * Copyright (C) 2006-2026 Xibo Signage Ltd
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * This program is also available under a commercial licence from
+ * Xibo Signage Ltd. See https://xibosignage.com/terms
+ */
+
+interface IconProps {
+  className?: string;
+}
+
+/* Icônes des cartes de statistiques du tableau de bord, inline et en
+ * `currentColor` : elles suivent la couleur du thème actif au lieu du bleu
+ * figé des fichiers SVG d'origine (illisible en thème sombre). */
+
+export function DisplayIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 43 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M37.3333 5.33333V26.6667H5.33333V5.33333H37.3333ZM5.33333 0C2.39167 0 0 2.39167 0 5.33333V26.6667C0 29.6083 2.39167 32 5.33333 32H17.3333L16 36H10C8.89167 36 8 36.8917 8 38C8 39.1083 8.89167 40 10 40H32.6667C33.775 40 34.6667 39.1083 34.6667 38C34.6667 36.8917 33.775 36 32.6667 36H26.6667L25.3333 32H37.3333C40.275 32 42.6667 29.6083 42.6667 26.6667V5.33333C42.6667 2.39167 40.275 0 37.3333 0H5.33333Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function ServerIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 35 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M5 3.33333C2.24219 3.33333 0 5.57552 0 8.33333V13.3333C0 16.0911 2.24219 18.3333 5 18.3333H30C32.7578 18.3333 35 16.0911 35 13.3333V8.33333C35 5.57552 32.7578 3.33333 30 3.33333H5ZM21.875 8.95833C22.3723 8.95833 22.8492 9.15588 23.2008 9.50751C23.5525 9.85914 23.75 10.3361 23.75 10.8333C23.75 11.3306 23.5525 11.8075 23.2008 12.1592C22.8492 12.5108 22.3723 12.7083 21.875 12.7083C21.3777 12.7083 20.9008 12.5108 20.5492 12.1592C20.1975 11.8075 20 11.3306 20 10.8333C20 10.3361 20.1975 9.85914 20.5492 9.50751C20.9008 9.15588 21.3777 8.95833 21.875 8.95833ZM26.25 10.8333C26.25 10.3361 26.4475 9.85914 26.7992 9.50751C27.1508 9.15588 27.6277 8.95833 28.125 8.95833C28.6223 8.95833 29.0992 9.15588 29.4508 9.50751C29.8025 9.85914 30 10.3361 30 10.8333C30 11.3306 29.8025 11.8075 29.4508 12.1592C29.0992 12.5108 28.6223 12.7083 28.125 12.7083C27.6277 12.7083 27.1508 12.5108 26.7992 12.1592C26.4475 11.8075 26.25 11.3306 26.25 10.8333ZM5 23.3333C2.24219 23.3333 0 25.5755 0 28.3333V33.3333C0 36.0911 2.24219 38.3333 5 38.3333H30C32.7578 38.3333 35 36.0911 35 33.3333V28.3333C35 25.5755 32.7578 23.3333 30 23.3333H5ZM21.875 28.9583C22.3723 28.9583 22.8492 29.1559 23.2008 29.5075C23.5525 29.8591 23.75 30.3361 23.75 30.8333C23.75 31.3306 23.5525 31.8075 23.2008 32.1592C22.8492 32.5108 22.3723 32.7083 21.875 32.7083C21.3777 32.7083 20.9008 32.5108 20.5492 32.1592C20.1975 31.8075 20 31.3306 20 30.8333C20 30.3361 20.1975 29.8591 20.5492 29.5075C20.9008 29.1559 21.3777 28.9583 21.875 28.9583ZM26.25 30.8333C26.25 30.3361 26.4475 29.8591 26.7992 29.5075C27.1508 29.1559 27.6277 28.9583 28.125 28.9583C28.6223 28.9583 29.0992 29.1559 29.4508 29.5075C29.8025 29.8591 30 30.3361 30 30.8333C30 31.3306 29.8025 31.8075 29.4508 32.1592C29.0992 32.5108 28.6223 32.7083 28.125 32.7083C27.6277 32.7083 27.1508 32.5108 26.7992 32.1592C26.4475 31.8075 26.25 31.3306 26.25 30.8333Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function UserIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 37 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M17.7874 18.75C19.0097 18.75 20.22 18.5075 21.3492 18.0364C22.4784 17.5652 23.5044 16.8747 24.3687 16.0041C25.233 15.1336 25.9186 14.1001 26.3863 12.9627C26.854 11.8252 27.0948 10.6061 27.0948 9.375C27.0948 8.14386 26.854 6.92477 26.3863 5.78734C25.9186 4.64992 25.233 3.61642 24.3687 2.74587C23.5044 1.87532 22.4784 1.18477 21.3492 0.713629C20.22 0.242491 19.0097 -1.83455e-08 17.7874 0C16.5652 -1.83455e-08 15.3549 0.242491 14.2256 0.713629C13.0964 1.18477 12.0704 1.87532 11.2061 2.74587C10.3419 3.61642 9.65628 4.64992 9.18854 5.78734C8.7208 6.92477 8.48006 8.14386 8.48006 9.375C8.48006 10.6061 8.7208 11.8252 9.18854 12.9627C9.65628 14.1001 10.3419 15.1336 11.2061 16.0041C12.0704 16.8747 13.0964 17.5652 14.2256 18.0364C15.3549 18.5075 16.5652 18.75 17.7874 18.75ZM15.4838 23.125C7.84406 23.125 1.65466 29.3594 1.65466 37.0547C1.65466 38.3359 2.68623 39.375 3.95823 39.375H31.6166C32.8886 39.375 33.9202 38.3359 33.9202 37.0547C33.9202 29.3594 27.7308 23.125 20.091 23.125H15.4838Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

@@ -102,6 +102,9 @@ body,
   --sidebar-fg-muted: #475569;
   --sidebar-overlay: #f1f5f9;
   --sidebar-overlay-strong: #cbd5e1;
+  /* Fond du bloc de sous-liens : transparent en clair et RGAA (le bloc gris
+     n'existe que sur fond sombre, où il marque l'imbrication). */
+  --sidebar-sublinks-bg: transparent;
 }
 
 [data-sidebar-contrast='light'] {
@@ -115,6 +118,7 @@ html[data-theme='dark'] {
   --sidebar-fg-muted: #cbd5e1;
   --sidebar-overlay: #26334b;
   --sidebar-overlay-strong: #475569;
+  --sidebar-sublinks-bg: rgba(0, 0, 0, 0.1);
 }
 
 html[data-theme='rgaa'] {
@@ -124,6 +128,7 @@ html[data-theme='rgaa'] {
   --sidebar-fg-muted: #000000;
   --sidebar-overlay: #f0f0f0;
   --sidebar-overlay-strong: #000000;
+  --sidebar-sublinks-bg: transparent;
 }
 
 @keyframes fade-in {

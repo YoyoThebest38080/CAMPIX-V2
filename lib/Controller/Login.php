@@ -203,6 +203,7 @@ class Login extends Base
                 'casPrompt'            => __('Connect with the Central Authentication Server'),
                 'casLoginButton'       => __('CAS Login'),
                 'signInProvidersDivider' => __('or'),
+                'signInProviderLogout'   => __('Sign out'),
                 // Two-factor
                 'tfaPrompt'            => __('Please provide your Two Factor Authorisation Code'),
                 'tfaRecoveryPrompt'    => __('Please provide your Two Factor Recovery Code'),
@@ -633,7 +634,7 @@ class Login extends Base
             'version'     => Environment::getVersion(),
             'revision'    => Environment::getGitCommit(),
             'appName'     => $this->getConfig()->getThemeConfig('app_name', 'Xibo'),
-            'productName' => $this->getConfig()->getThemeConfig('theme_title', 'Xibo Digital Signage'),
+            'productName' => $this->getConfig()->getThemeConfig('theme_title', 'Campix'),
             'logoUrl'     => $this->aboutAssetUrl(BrandServiceInterface::SLOT_LOGO),
             'logoIconUrl' => $this->aboutAssetUrl(BrandServiceInterface::SLOT_LOGO_ICON),
             'supportUrl'  => $this->getConfig()->getThemeConfig('theme_url', 'https://xibosignage.com'),

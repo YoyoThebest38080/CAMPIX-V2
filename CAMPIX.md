@@ -111,6 +111,46 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Retours vérification : titre Campix, mire traduite, popins et icônes thématisées
+
+Dixième passe de corrections après vérification de l'utilisateur.
+
+- **Titre d'onglet** : le défaut `theme_title` passe de « Xibo Digital Signage » à
+  « Campix » (`ConfigService`, mires Twig, `Login.php`, `User.php`, Vite HTML) —
+  l'onglet affiche « Campix » sur la mire et dans l'application.
+- **Mire de connexion traduite** : 26 entrées manquantes ajoutées à `locale/fr.po`
+  (mot de passe, identifiant ou adresse électronique, double authentification,
+  réinitialisation, pages « Page introuvable » / « Mise à niveau en cours » /
+  « Instance suspendue ») ; la clé `signInProviderLogout` (bouton de déconnexion
+  SSO) est désormais fournie par `Login.php` au lieu d'afficher sa clé brute.
+  Les 19 traductions `/welcome` sont déplacées dans `fr.po` (elles avaient été
+  posées directement dans `fr.json`, écrasé à chaque `i18n:convert`).
+- **Messages de notification** : « CMS is running in DEV mode » et l'avertissement
+  d'URL `/web/` traduits (fr.po) ; le bundle fr.json servi en contient la preuve.
+- **Icônes du tableau de bord** : les 3 icônes SVG des cartes (écrans, bibliothèque,
+  utilisateurs) sont inlinées dans `StatIcons.tsx` avec `currentColor` + token
+  `--x-icon-fg` (clair `#0f172a`, sombre `#f1f5f9`, RGAA noir) — elles suivaient
+  un bleu figé, illisible en thème sombre.
+- **Menu vertical** : le bloc de sous-liens n'a plus de fond grisé en clair et RGAA
+  (token `--sidebar-sublinks-bg`, transparent ; conservé en sombre).
+- **Popin de notification** : variantes `dark:` posées (fond, en-tête, éléments non
+  lus, bandeau système ambré, bouton « Centre de notification ») + classe
+  `notif-popover` avec surcharges RGAA (blanc/noir, contour 2px).
+- **Planification > Évènements** : colonne 1 (pastille d'état) avec variantes
+  sombres et classe `event-badge` (RGAA noir/blanc) ; colonne 3 (type) : les
+  badges `info`/`neutral` de `<Badge/>` gagnent leurs variantes sombres —
+  l'agenda et la légende héritent des mêmes correctifs.
+- **Design > Layouts** : la vignette (`MediaCell`) passe du gris moyen figé à
+  `bg-gray-200`/`dark:bg-neutral-700`, avec liseré noir en RGAA.
+- **« À propos »** : le bouton « Fermer » de la mire suit désormais les thèmes
+  sombre et RGAA ; la fenêtre « À propos » de l'application reçoit la classe
+  `about-modal` avec surcharges sombres et RGAA.
+
+Vérifications : `php -l` OK, typecheck OK, eslint 0 erreur, 811 tests vitest verts
+(dashboard, layout, schedule, ui), build production OK, synchronisé vers `web/app`,
+instance en ligne (login 200, mire servie avec `<title>Campix</title>`,
+fr.json servi avec la traduction du message DEV).
+
 ### 03/12/2026 — Aide : manuel français local, feedback par courriel, popin thématisée, /welcome traduit
 
 Suite aux retours sur « Aide et assistance » et la page d'accueil.

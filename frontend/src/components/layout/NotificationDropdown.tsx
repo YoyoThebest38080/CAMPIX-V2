@@ -76,14 +76,16 @@ function NotificationItem({
       type="button"
       onClick={() => onClick(notification)}
       className={`w-full text-left px-3 flex items-start gap-3 mb-1 rounded-lg cursor-pointer transition-colors ${
-        isUnread ? 'py-3 bg-xibo-blue-50 hover:bg-xibo-blue-100' : 'py-2 hover:bg-gray-100'
+        isUnread
+          ? 'py-3 bg-xibo-blue-50 hover:bg-xibo-blue-100 dark:bg-blue-950 dark:hover:bg-blue-900'
+          : 'py-2 hover:bg-gray-100 dark:hover:bg-neutral-700'
       }`}
     >
       <div className="shrink-0 mt-1.5">
         {isUnread ? (
-          <div className="w-2 h-2 rounded-full bg-xibo-blue-600" />
+          <div className="w-2 h-2 rounded-full bg-xibo-blue-600 dark:bg-blue-400" />
         ) : (
-          <div className="w-2 h-2 rounded-full bg-gray-300" />
+          <div className="w-2 h-2 rounded-full bg-gray-300 dark:bg-neutral-500" />
         )}
       </div>
       <div className="flex-1 min-w-0">
@@ -108,11 +110,13 @@ function SectionLabel({ label }: { label: string }) {
 
 function SystemNotificationItem({ notification }: { notification: Notification }) {
   return (
-    <div className="w-full px-3 py-2 flex items-start gap-2 mb-1 rounded-lg bg-amber-50 border border-amber-200">
+    <div className="w-full px-3 py-2 flex items-start gap-2 mb-1 rounded-lg bg-amber-50 border border-amber-200 dark:bg-amber-950 dark:border-amber-700">
       <div className="shrink-0 mt-0.5">
-        <AlertTriangle size={14} className="text-amber-600" />
+        <AlertTriangle size={14} className="text-amber-600 dark:text-amber-400" />
       </div>
-      <p className="text-xs text-amber-800 leading-snug mt-0.5">{notification.subject}</p>
+      <p className="text-xs text-amber-800 leading-snug mt-0.5 dark:text-amber-200">
+        {notification.subject}
+      </p>
     </div>
   );
 }
@@ -252,12 +256,12 @@ export default function NotificationDropdown({
         <button
           ref={refs.setReference}
           type="button"
-          className="cursor-pointer flex items-center justify-center relative h-9.5 w-9.5 rounded-lg transition hover:bg-blue-100"
+          className="cursor-pointer flex items-center justify-center relative h-9.5 w-9.5 rounded-lg transition hover:bg-blue-100 dark:hover:bg-neutral-700"
           {...getReferenceProps()}
           aria-label={t('Notifications')}
           title={t('Notifications')}
         >
-          <Bell size={16} className="text-xibo-blue-600" />
+          <Bell size={16} className="text-xibo-blue-600 dark:text-blue-300" />
           {unreadCount > 0 && (
             <div className="w-4.5 h-4.5 bg-xibo-blue-600 rounded-full text-[10px] text-white absolute top-0 right-0 flex items-center justify-center pointer-events-none">
               {unreadCount > 9 ? '9+' : unreadCount}
@@ -272,10 +276,10 @@ export default function NotificationDropdown({
             ref={refs.setFloating}
             style={{ ...floatingStyles, zIndex: 9999 }}
             {...getFloatingProps()}
-            className="rounded-xl bg-white shadow-lg ring-1 ring-black/5 focus:outline-none overflow-hidden w-80 flex flex-col"
+            className="notif-popover rounded-xl bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none overflow-hidden w-80 flex flex-col"
           >
             {/* Header — matches UserMenu header style */}
-            <div className="flex items-center justify-between bg-gray-100 py-2 px-4">
+            <div className="flex items-center justify-between bg-gray-100 dark:bg-neutral-900 py-2 px-4">
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-semibold text-gray-900">{t('Notifications')}</h3>
                 {unreadCount > 0 && (
@@ -288,7 +292,7 @@ export default function NotificationDropdown({
                 type="button"
                 onClick={handleMarkAllAsRead}
                 disabled={isMarkingRead || unreadCount === 0}
-                className="text-xs text-xibo-blue-600 hover:text-xibo-blue-800 font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="text-xs text-xibo-blue-600 hover:text-xibo-blue-800 dark:text-blue-300 dark:hover:text-blue-200 font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {isMarkingRead ? t('Marking…') : t('Mark All as Read')}
               </button>
@@ -369,11 +373,11 @@ export default function NotificationDropdown({
 
             {/* Footer — Notification Centre as a branded button */}
             {hasFeature(user, 'notification.centre') && (
-              <div className="p-2 border-t border-gray-200">
+              <div className="p-2 border-t border-gray-200 dark:border-neutral-700">
                 <button
                   type="button"
                   onClick={handleOpenCentre}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg cursor-pointer px-3 py-2 text-sm font-semibold text-white bg-xibo-blue-600 hover:bg-xibo-blue-700 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg cursor-pointer px-3 py-2 text-sm font-semibold text-white bg-xibo-blue-600 hover:bg-xibo-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 transition"
                 >
                   <Bell size={14} />
                   {t('Notification Centre')}

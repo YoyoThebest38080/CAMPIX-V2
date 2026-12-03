@@ -177,7 +177,7 @@ class User extends Base
         $brandConfig = $this->brandService->getConfig();
 
         $branding = [
-            'productName' => $brandConfig['productName'] ?? 'Xibo Digital Signage',
+            'productName' => $brandConfig['productName'] ?? 'Campix',
             'appName'     => $brandConfig['appName']     ?? 'Xibo',
             'logoUrl'     => $this->brandService->getAssetUrl(BrandServiceInterface::SLOT_LOGO),
             'logoDarkUrl' => $this->brandService->getAssetUrl(BrandServiceInterface::SLOT_LOGO_DARK),

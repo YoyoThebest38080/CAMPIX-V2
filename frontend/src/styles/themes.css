@@ -40,6 +40,9 @@ html[data-theme='light'] {
   --x-badge-border-width: 1.5px;
 
   --overlay: rgba(15, 23, 42, 0.45);
+
+  /* Icônes d'illustration (cartes du tableau de bord…). */
+  --x-icon-fg: #0f172a;
 }
 
 html[data-theme='dark'] {
@@ -50,6 +53,9 @@ html[data-theme='dark'] {
   --x-badge-border-width: 1.5px;
 
   --overlay: rgba(2, 6, 23, 0.6);
+
+  /* Icônes d'illustration (cartes du tableau de bord…). */
+  --x-icon-fg: #f1f5f9;
 }
 
 /* RGAA : contraste maximal, aucune information portée par la seule couleur. */
@@ -61,6 +67,9 @@ html[data-theme='rgaa'] {
   --x-badge-border-width: 2px;
 
   --overlay: rgba(0, 0, 0, 0.5);
+
+  /* Icônes d'illustration (cartes du tableau de bord…). */
+  --x-icon-fg: #000000;
 }
 
 /* Focus clavier renforcé sur toute l'application. */
@@ -721,8 +730,17 @@ html[data-theme='rgaa'] :is(.border-gray-100, .border-gray-200, .border-gray-300
   border-color: #000000;
 }
 
-html[data-theme='rgaa'] main :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100) {
+html[data-theme='rgaa'] main :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100, .bg-gray-200) {
   background-color: #ffffff;
+}
+
+/* Vignette des tableaux (Médias, Layouts) : conteneur avec liseré noir. */
+html[data-theme='rgaa'] main :is(.hover\:bg-gray-300:hover, .focus\:bg-gray-300:focus) {
+  background-color: #f0f0f0;
+}
+
+html[data-theme='rgaa'] main .media-thumb {
+  border: 1.5px solid #000000;
 }
 
 /* ------------------------------------------------------------------ *
@@ -831,4 +849,133 @@ html[data-theme='dark'] .hover\:bg-blue-100:hover {
 
 html[data-theme='rgaa'] .hover\:bg-blue-100:hover {
   background-color: #f0f0f0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Popin de notification (portail rendu hors de <main>) — thème RGAA :
+ * surfaces blanches, contours et textes noirs, accent en noir/blanc.
+ * ------------------------------------------------------------------ */
+html[data-theme='rgaa'] .notif-popover {
+  background-color: #ffffff;
+  outline: 2px solid #000000;
+}
+
+html[data-theme='rgaa'] .notif-popover .bg-gray-100 {
+  background-color: #ffffff;
+}
+
+html[data-theme='rgaa'] .notif-popover :is(.bg-xibo-blue-50, .bg-amber-50) {
+  background-color: #ffffff;
+  outline: 1.5px solid #000000;
+}
+
+html[data-theme='rgaa'] .notif-popover :is(.text-amber-800, .text-amber-600) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .notif-popover :is(.text-xibo-blue-600, .hover\:text-xibo-blue-800:hover) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .notif-popover .bg-xibo-blue-600 {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Pastilles d'évènement (Planification : colonne sans titre, agenda).
+   Le RGAA les force en noir/blanc avec un contour marqué. */
+html[data-theme='rgaa'] .event-badge {
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+}
+
+html[data-theme='rgaa'] .event-badge:is(.text-red-800, .text-teal-800, .text-gray-800, .text-blue-800) {
+  color: #000000;
+}
+
+/* ------------------------------------------------------------------ *
+ * Bouton secondaire des vues de la mire de connexion (« Fermer » de la
+ * popin « À propos »…) : fond blanc posé en dur — réécrit par thème.
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .login-btn-secondary {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+html[data-theme='dark'] .login-btn-secondary:hover {
+  background-color: #26334b;
+  color: #f8fafc;
+  border-color: #64748b;
+}
+
+html[data-theme='dark'] .login-btn-secondary:focus-visible {
+  outline: 2px solid #f8fafc;
+  outline-offset: 2px;
+}
+
+html[data-theme='rgaa'] .login-btn-secondary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+html[data-theme='rgaa'] .login-btn-secondary:hover {
+  background-color: #f0f0f0;
+  color: #000000;
+  border-color: #000000;
+}
+
+html[data-theme='rgaa'] .login-btn-secondary:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Fenêtre « À propos » de l'application (portail hors de <main>) —
+ * le composant Modal reste clair en dur : réécrit par thème ici.
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .about-modal {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .about-modal :is(.text-gray-900, .text-gray-800) {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .about-modal .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .about-modal :is(.text-blue-600, .text-blue-800) {
+  color: #93c5fd;
+}
+
+html[data-theme='dark'] .about-modal .bg-blue-100 {
+  background-color: rgba(96, 165, 250, 0.14);
+}
+
+html[data-theme='dark'] .about-modal .bg-gray-50 {
+  background-color: #172033;
+}
+
+html[data-theme='rgaa'] .about-modal {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .about-modal :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-blue-600, .text-blue-800) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .about-modal .bg-blue-100 {
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+}
+
+html[data-theme='rgaa'] .about-modal .bg-gray-50 {
+  background-color: #ffffff;
+  border-top: 2px solid #000000;
 }

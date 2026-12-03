@@ -28,15 +28,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import display from '../../../assets/dashboard/display.svg';
-import server from '../../../assets/dashboard/server.svg';
-import users from '../../../assets/dashboard/user.svg';
-
 import { getDisplayColumns } from './StatusDashboardConfig';
 import BandwidthChart from './components/BandwidthChart';
 import type { DisplayChartItem } from './components/DisplayChart';
 import DisplayChart from './components/DisplayChart';
 import LibraryUsageChart from './components/LibraryUsageChart';
+import { DisplayIcon, ServerIcon, UserIcon } from './components/StatIcons';
 import { useDashboardStats } from './hooks/useDashboardStats';
 
 import { DataTable } from '@/components/ui/table/DataTable';
@@ -45,7 +42,7 @@ import { useDisplaysData } from '@/pages/Displays/Displays/hooks/useDisplaysData
 import { formatRelativeDate } from '@/utils/formatters';
 
 interface StatCardProps {
-  icon: string;
+  icon: ReactNode;
   value: ReactNode;
   label: ReactNode;
 }
@@ -53,7 +50,9 @@ interface StatCardProps {
 function StatCard({ icon, value, label }: StatCardProps) {
   return (
     <div className="flex items-center space-x-4 rounded-lg border border-gray-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 p-4">
-      <img src={icon} alt="" className="h-10 w-auto text-xibo-blue-600" />
+      <div className="h-10 w-10 shrink-0 flex items-center justify-center text-(--x-icon-fg)">
+        {icon}
+      </div>
       <div>
         <div className="text-[20px] font-semibold text-gray-800 dark:text-neutral-100">{value}</div>
         <div className="text-[16px] text-gray-500 dark:text-neutral-400">{label}</div>
@@ -172,9 +171,21 @@ export default function Dashboard() {
 
       {/* Top Stats */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-        <StatCard icon={display} value={displayCount} label={t('Active Displays')} />
-        <StatCard icon={server} value={librarySize} label={t('Library Size')} />
-        <StatCard icon={users} value={userCount} label={t('Active Users')} />
+        <StatCard
+          icon={<DisplayIcon className="size-8" />}
+          value={displayCount}
+          label={t('Active Displays')}
+        />
+        <StatCard
+          icon={<ServerIcon className="size-8" />}
+          value={librarySize}
+          label={t('Library Size')}
+        />
+        <StatCard
+          icon={<UserIcon className="size-8" />}
+          value={userCount}
+          label={t('Active Users')}
+        />
       </div>
 
       {/* Charts & News */}

@@ -44,7 +44,8 @@ export function MediaCell({ thumb, alt, title, mediaType, onPreview }: MediaProp
   const showThumbnail = thumb && !hasError;
   const Icon = getMediaIcon(mediaType);
 
-  const containerClass = 'rounded-sm w-16 h-11.75 bg-gray-400 overflow-hidden';
+  const containerClass =
+    'media-thumb rounded-sm w-16 h-11.75 bg-gray-200 dark:bg-neutral-700 overflow-hidden';
 
   const inner = showThumbnail ? (
     <div className="flex h-full justify-center items-center">
@@ -62,7 +63,7 @@ export function MediaCell({ thumb, alt, title, mediaType, onPreview }: MediaProp
     </div>
   ) : (
     <div className="flex h-full justify-center items-center">
-      <Icon className="size-6 text-gray-500" />
+      <Icon className="size-6 text-gray-500 dark:text-neutral-300" />
     </div>
   );
 
@@ -73,7 +74,7 @@ export function MediaCell({ thumb, alt, title, mediaType, onPreview }: MediaProp
           type="button"
           title={title ?? t('Preview media')}
           aria-label={title ?? t('Preview media')}
-          className={`cursor-pointer hover:bg-gray-300 focus:bg-gray-300 ${containerClass}`}
+          className={`cursor-pointer hover:bg-gray-300 dark:hover:bg-neutral-600 focus:bg-gray-300 dark:focus:bg-neutral-600 ${containerClass}`}
           onClick={(e) => {
             e.stopPropagation();
             onPreview();

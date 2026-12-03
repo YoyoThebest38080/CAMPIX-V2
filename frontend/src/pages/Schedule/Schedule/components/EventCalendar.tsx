@@ -167,7 +167,7 @@ function CalendarEventBadge({
       }}
     >
       <span
-        className={`inline-flex items-center justify-center w-5.5 h-5.5 rounded-full ${badge.bg} ${badge.text}`}
+        className={`event-badge inline-flex items-center justify-center w-5.5 h-5.5 rounded-full ${badge.bg} ${badge.text}`}
       >
         <Icon className="w-3 h-3" />
       </span>
@@ -275,7 +275,7 @@ function DayDetailPanel({
                 className={`flex items-center gap-3 min-w-0 rounded px-1 -mx-1${onEditEvent ? ' cursor-pointer hover:bg-gray-50' : ''}`}
               >
                 <span
-                  className={`inline-flex items-center justify-center w-6.5 h-6.5 rounded-full shrink-0 mt-0.5 ${badge.bg} ${badge.text}`}
+                  className={`event-badge inline-flex items-center justify-center w-6.5 h-6.5 rounded-full shrink-0 mt-0.5 ${badge.bg} ${badge.text}`}
                   title={t(badge.label)}
                 >
                   <Icon className="w-4 h-4" />
@@ -367,7 +367,7 @@ function EventContextMenu({
     >
       <div className="flex items-center gap-3 px-3 py-3">
         <span
-          className={`inline-flex items-center justify-center w-6.5 h-6.5 rounded-full shrink-0 ${badge.bg} ${badge.text}`}
+          className={`event-badge inline-flex items-center justify-center w-6.5 h-6.5 rounded-full shrink-0 ${badge.bg} ${badge.text}`}
           title={t(badge.label)}
         >
           <Icon className="w-4 h-4" />

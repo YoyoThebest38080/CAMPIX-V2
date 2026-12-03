@@ -42,6 +42,7 @@ export default function AboutModal({ isOpen = true, onClose }: AboutModalProps) 
       title={t('About')}
       size="lg"
       scrollable={true}
+      className="about-modal"
       actions={[{ label: t('Close'), variant: 'secondary', onClick: onClose }]}
     >
       <div className="p-6 text-gray-700 space-y-6">

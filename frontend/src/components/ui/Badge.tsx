@@ -95,8 +95,9 @@ const STYLE_VARIANTS = {
       'text-yellow-800 bg-yellow-50 border-[1.5px] border-yellow-600 dark:text-yellow-200 dark:bg-yellow-950 dark:border-yellow-400',
     danger:
       'text-red-800 bg-red-50 border-[1.5px] border-red-600 dark:text-red-200 dark:bg-red-950 dark:border-red-400',
-    info: 'text-blue-800 bg-blue-100 border-transparent',
-    neutral: 'text-gray-800 bg-gray-50 border-transparent',
+    info: 'text-blue-800 bg-blue-100 border-transparent dark:text-blue-200 dark:bg-blue-950',
+    neutral:
+      'text-gray-800 bg-gray-50 border-transparent dark:text-neutral-200 dark:bg-neutral-700',
     light: 'text-gray-800 bg-white border border-gray-200 border-transparent',
     dark: 'text-white bg-gray-900 border-transparent',
   },
@@ -107,8 +108,9 @@ const STYLE_VARIANTS = {
       'bg-white border-[1.5px] text-yellow-700 border-yellow-500 dark:bg-transparent dark:text-yellow-300',
     danger:
       'bg-white border-[1.5px] text-red-700 border-red-500 dark:bg-transparent dark:text-red-300',
-    info: 'bg-white border text-blue-600 border-blue-400',
-    neutral: 'bg-white border text-gray-800 border-gray-200',
+    info: 'bg-white border text-blue-600 border-blue-400 dark:bg-transparent dark:text-blue-300 dark:border-blue-500',
+    neutral:
+      'bg-white border text-gray-800 border-gray-200 dark:bg-transparent dark:text-neutral-200 dark:border-neutral-500',
     light: 'bg-white border text-gray-800 border-gray-200',
     dark: 'bg-white border text-gray-800 border-gray-400',
   },
