@@ -111,6 +111,28 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Thèmes sur les vues secondaires (bascule 3/4) — commit `3d8873713`
+
+Troisième étape de la bascule : Layouts, Campagnes (liste, éditeur, aperçu), Médias,
+Planification.
+
+- **Classes de page** `page-layouts`, `page-campaigns`, `page-media`, `page-schedule`
+  posées sur les racines des vues (y compris éditeur et aperçu de campagne).
+- **`DataGrid`** (vue galerie, utilisée par Layouts/Médias) aligné sur `DataTable` :
+  classes structurelles `data-table`/`data-table-content` et mêmes variantes `dark:`
+  (surface, overlay de chargement, écran vide).
+- **Rattrapage thématique étendu** dans `themes.css` aux quatre classes de page :
+  mêmes règles que les tableaux (textes clairs et surfaces `#1e293b`/`#26334b` en
+  thème sombre, noir/blanc en RGAA, bordures suivies), couvrant cartes de galerie,
+  panneaux de l'éditeur de campagne et popups du calendrier.
+
+Vérifications : typecheck OK, eslint 0 erreur, 1085 tests vitest verts (Layouts,
+Campagnes, Médias, Planification, table), build OK, synchronisé vers `web/app`,
+instance en ligne (login 200).
+
+**Reste** : vérification visuelle des 3 thèmes sur ces vues (grille, éditeur,
+calendrier) ; modales toujours hors périmètre (passe générique à prévoir).
+
 ### 02/12/2026 — Scrollbar thémée + textes de tableaux suivis (bascule 2/4, suite 2) — commit `e67e7cc68`
 
 Correctifs après seconde vérification en interface :
