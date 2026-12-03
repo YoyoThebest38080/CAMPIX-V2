@@ -51,19 +51,19 @@
   padding: 13px;
   font-size: 16px;
   font-weight: 600;
-  color: var(--brand-primary, #0e70f6);
+  color: var(--x-btn-primary-bg, #0f172a);
   background-color: #fff;
-  border: 1px solid var(--brand-primary, #0e70f6);
-  border-radius: 10px;
+  border: 1px solid var(--x-btn-primary-bg, #0f172a);
+  border-radius: 8px;
   text-decoration: none;
   transition:
     color 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .login-provider-button:hover,
 .login-provider-button:focus-visible {
-  border-color: var(--brand-accent, #1d4ed8);
-  color: var(--brand-accent, #1d4ed8);
+  background-color: var(--x-btn-hover-bg, #f1f5f9);
   outline: none;
 }

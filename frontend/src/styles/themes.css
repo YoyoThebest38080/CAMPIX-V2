@@ -38,6 +38,8 @@ html[data-theme='light'] {
   --x-focus-offset: 2px;
 
   --x-badge-border-width: 1.5px;
+
+  --overlay: rgba(15, 23, 42, 0.45);
 }
 
 html[data-theme='dark'] {
@@ -46,6 +48,8 @@ html[data-theme='dark'] {
   --x-focus-offset: 2px;
 
   --x-badge-border-width: 1.5px;
+
+  --overlay: rgba(2, 6, 23, 0.6);
 }
 
 /* RGAA : contraste maximal, aucune information portée par la seule couleur. */
@@ -55,6 +59,8 @@ html[data-theme='rgaa'] {
   --x-focus-offset: 3px;
 
   --x-badge-border-width: 2px;
+
+  --overlay: rgba(0, 0, 0, 0.5);
 }
 
 /* Focus clavier renforcé sur toute l'application. */
@@ -217,6 +223,173 @@ html[data-theme='rgaa'] .login-input {
 }
 
 html[data-theme='rgaa'] .login-input::placeholder {
+  color: #000000;
+}
+
+/* Élément identifiant affiché à l'étape 2 (mot de passe). */
+html[data-theme='dark'] .login-identifier {
+  background-color: #172033;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-theme='rgaa'] .login-identifier {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+/* Bandeaux d'alerte (erreur / information). */
+html[data-theme='dark'] .login-banner-danger {
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+html[data-theme='dark'] .login-banner-info {
+  background-color: rgba(96, 165, 250, 0.14);
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+html[data-theme='rgaa'] .login-banner-danger,
+html[data-theme='rgaa'] .login-banner-info {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+/* Boutons SSO (fournisseurs de connexion). */
+html[data-theme='dark'] .login-provider-button {
+  background-color: #1e293b;
+}
+
+html[data-theme='rgaa'] .login-provider-button {
+  background-color: #ffffff;
+  border-width: 2px;
+}
+
+/* Diviseur au-dessus des boutons SSO. */
+html[data-theme='dark'] .login-providers-divider {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .login-providers-divider::before,
+html[data-theme='dark'] .login-providers-divider::after {
+  border-top-color: #334155;
+}
+
+html[data-theme='rgaa'] .login-providers-divider {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-providers-divider::before,
+html[data-theme='rgaa'] .login-providers-divider::after {
+  border-top-color: #000000;
+}
+
+/* Vue message (TFA, mot de passe oublié, redirection…). */
+html[data-theme='dark'] .login-message-title {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .login-message-message {
+  color: #94a3b8;
+}
+
+html[data-theme='rgaa'] .login-message-title,
+html[data-theme='rgaa'] .login-message-message {
+  color: #000000;
+}
+
+/* Pied de page (version, à propos, support). */
+html[data-theme='dark'] .login-footer {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .login-footer-sep {
+  color: #475569;
+}
+
+html[data-theme='dark'] .login-footer-badge {
+  color: #f1f5f9;
+  border-color: #64748b;
+}
+
+html[data-theme='rgaa'] .login-footer {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-footer-sep {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-footer-badge {
+  color: #000000;
+  border-color: #000000;
+}
+
+/* Modale « à propos » de la mire de connexion. */
+html[data-theme='dark'] .login-about-card {
+  background-color: #1e293b;
+}
+
+html[data-theme='dark'] .login-about-header {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .login-about-body {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .login-about-footer-bar {
+  background-color: #172033;
+  border-top-color: #334155;
+}
+
+html[data-theme='dark'] .login-about-body a {
+  color: #93c5fd;
+}
+
+html[data-theme='rgaa'] .login-about-card {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+}
+
+html[data-theme='rgaa'] .login-about-header,
+html[data-theme='rgaa'] .login-about-body,
+html[data-theme='rgaa'] .login-about-footer-bar {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-about-footer-bar {
+  border-top: 2px solid #000000;
+}
+
+/* Vue not-found de la SPA de connexion. */
+html[data-theme='dark'] .not-found-icon {
+  background-color: #26334b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .not-found-title {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .not-found-message {
+  color: #94a3b8;
+}
+
+html[data-theme='rgaa'] .not-found-icon {
+  background-color: #ffffff;
+  border: 4px solid #000000;
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .not-found-title,
+html[data-theme='rgaa'] .not-found-message {
   color: #000000;
 }
 
