@@ -667,3 +667,118 @@ html[data-theme='rgaa'] :is(.page-layouts, .page-campaigns, .page-media, .page-s
 html[data-theme='rgaa'] :is(.page-layouts, .page-campaigns, .page-media, .page-schedule) :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100) {
   background-color: #ffffff;
 }
+
+/* ------------------------------------------------------------------ *
+ * Passe générique — rattrapage des utilitaires Tailwind posés sans
+ * variante dark:/rgaa sur l'ensemble des pages.
+ *
+ * Textes et bordures : globaux (les icônes SVG des bibliothèques
+ * utilisent currentColor, elles suivent donc la couleur du texte).
+ * Surfaces : scopées à <main> — les modales sont des portails rendus
+ * sur <body> et restent hors périmètre (surface blanche lisible).
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] :is(.text-black, .text-gray-900) {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .text-gray-800 {
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .text-gray-600 {
+  color: #a8b3c5;
+}
+
+html[data-theme='dark'] :is(.text-gray-500, .text-gray-400) {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] :is(.border-gray-100, .border-gray-200, .border-gray-300) {
+  border-color: #334155;
+}
+
+html[data-theme='dark'] main.bg-white {
+  background-color: #0f172a;
+}
+
+html[data-theme='dark'] main :is(.bg-white, .bg-slate-50) {
+  background-color: #1e293b;
+}
+
+html[data-theme='dark'] main :is(.bg-gray-50, .bg-gray-100) {
+  background-color: #26334b;
+}
+
+html[data-theme='rgaa'] :is(.text-black, .text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] :is(.border-gray-100, .border-gray-200, .border-gray-300) {
+  border-color: #000000;
+}
+
+html[data-theme='rgaa'] main :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100) {
+  background-color: #ffffff;
+}
+
+/* ------------------------------------------------------------------ *
+ * Fenêtre « À propos » de la mire de connexion : le corps recopie à la
+ * main les utilitaires Tailwind (bundle sans Tailwind) avec des couleurs
+ * claires en dur — réécrites par thème ici.
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .login-about-body :is(.text-gray-900, .text-gray-800) {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .login-about-body .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .login-about-body .text-gray-500 {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .login-about-body :is(.text-blue-600, .text-blue-800) {
+  color: #93c5fd;
+}
+
+html[data-theme='dark'] .login-about-body .bg-blue-100 {
+  background-color: rgba(96, 165, 250, 0.14);
+}
+
+html[data-theme='rgaa'] .login-about-body :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-500, .text-blue-600, .text-blue-800) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .login-about-body .bg-blue-100 {
+  background-color: #ffffff;
+}
+
+/* Case à cocher / croix des cellules Oui-Non : la croix (état négatif)
+   ressort en rouge, comme les badges « danger » du référentiel. */
+html[data-theme='rgaa'] :is(.text-red-700, .dark\:text-red-300) {
+  color: #000000;
+}
+
+/* ------------------------------------------------------------------ *
+ * Vue Administration > Paramètres (page-settings) — thème RGAA.
+ * ------------------------------------------------------------------ */
+html[data-theme='rgaa'] .page-settings {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .page-settings :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400) {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .page-settings :is(.border-gray-100, .border-gray-200, .border-gray-300) {
+  border-color: #000000;
+}
+
+html[data-theme='rgaa'] .page-settings :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100) {
+  background-color: #ffffff;
+}

@@ -36,7 +36,9 @@ export function CheckMarkCell({ active = true, title }: { active?: boolean; titl
         title={title}
         className={twMerge(
           BASE_STYLE,
-          active ? 'text-teal-800 bg-teal-100' : 'text-gray-500 bg-gray-50',
+          active
+            ? 'text-teal-800 bg-teal-100'
+            : 'text-red-700 bg-red-100 dark:text-red-300 dark:bg-red-900/40',
         )}
       >
         <Icon className="size-4"></Icon>

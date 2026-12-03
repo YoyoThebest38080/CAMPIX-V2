@@ -23,8 +23,6 @@
 
 import { X } from 'lucide-react';
 
-import { useBranding } from '@/context/BrandingContext';
-
 interface Props {
   isCollapsed: boolean;
   contentHidden: boolean;
@@ -32,8 +30,8 @@ interface Props {
 }
 
 export function SidebarHeader({ isCollapsed, contentHidden, closeMobileDrawer }: Props) {
-  const { logoUrl, faviconUrl, appName } = useBranding();
-
+  // Marque CX du prototype, rendue inline pour suivre le thème
+  // (l'ancien logo était une image /brand/logo.svg non thémable).
   const showLogo = !contentHidden;
 
   return (
@@ -41,12 +39,23 @@ export function SidebarHeader({ isCollapsed, contentHidden, closeMobileDrawer }:
       className={`flex items-center h-8 ${isCollapsed ? 'justify-center' : 'justify-between pl-3'}`}
     >
       {showLogo ? (
-        <div className="flex items-end gap-3 animate-fade-in">
-          <img src={logoUrl} alt={appName} className="w-15.75 h-8 object-contain object-left" />
+        <div className="flex items-center gap-2.5 animate-fade-in text-(--sidebar-fg)">
+          <span
+            aria-hidden="true"
+            className="flex w-7 h-7 items-center justify-center border-2 border-current rounded-md text-[11px] font-extrabold tracking-wide"
+          >
+            CX
+          </span>
+          {!isCollapsed && <span className="text-sm font-bold">CAMPIX</span>}
         </div>
       ) : (
-        <div className="flex justify-center">
-          <img src={faviconUrl} alt={appName} className="w-11 h-8 object-contain" />
+        <div className="flex justify-center text-(--sidebar-fg)">
+          <span
+            aria-hidden="true"
+            className="flex w-7 h-7 items-center justify-center border-2 border-current rounded-md text-[11px] font-extrabold tracking-wide"
+          >
+            CX
+          </span>
         </div>
       )}
 

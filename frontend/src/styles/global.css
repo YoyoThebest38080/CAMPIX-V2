@@ -111,8 +111,8 @@ body,
 html[data-theme='dark'] {
   --sidebar-bg: #1e293b;
   --sidebar-bg-hover: #26334b;
-  --sidebar-fg: #f1f5f9;
-  --sidebar-fg-muted: #94a3b8;
+  --sidebar-fg: #f8fafc;
+  --sidebar-fg-muted: #cbd5e1;
   --sidebar-overlay: #26334b;
   --sidebar-overlay-strong: #475569;
 }
