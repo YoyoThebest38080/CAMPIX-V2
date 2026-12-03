@@ -111,6 +111,37 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Thèmes sur la mire de connexion (bascule 4/4) — commit `28e22c297`
+
+Quatrième et dernière étape de la bascule : la SPA de connexion (login, TFA, mot de
+passe oublié, vue message, modale « à propos », not-found). Les surcharges de surfaces
+(clair/sombre/RGAA) existaient déjà ; cette passe élimine le bleu de marque resté en dur
+et aligne la mire sur le référentiel du prototype.
+
+- **Bouton primaire et liens** (`styles.css`) : le bouton « Se connecter », les liens
+  (mot de passe oublié, pied de page) et l'icône des vues message passent des fallbacks
+  `--brand-primary` (bleu) aux tokens par thème (`--x-btn-primary-bg/-hover/-text`) :
+  navy/blanc en clair, inversé en sombre, noir sur blanc en RGAA.
+- **Focus des champs** : la bordure de focus passe du bleu de marque à
+  `--x-focus-color` (thème RGAA : 3px via la règle globale existante).
+- **Boutons SSO** (`SignInProviders.css`) : bordure/texte sur tokens, survol sur fond
+  `--x-btn-hover-bg` (plus d'inversion bleu foncé).
+- **Surcharges dark/RGAA** (`themes.css`) pour les éléments restés en dur : identifiant
+  affiché à l'étape 2, bandeaux d'erreur/information, diviseur et boutons SSO, vue
+  message, pied de page (version, badge), modale « à propos » (carte, corps, pied,
+  bouton secondaire), vue not-found.
+- **Alignement référentiel** : rayons 12/10px → 8px (carte, boutons), ombre portée de
+  la carte supprimée, `backdrop-filter: blur` de l'overlay remplacé par un token
+  `--overlay` défini par thème (le référentiel interdit le blur).
+
+Vérifications : typecheck OK, tests vitest login verts (7), build OK, CSS servi vérifié
+(tokens et surcharges présents dans le bundle login), instance en ligne (login 200).
+
+**Reste** : vérification globale des 3 thèmes sur l'ensemble du parcours par
+l'utilisateur (mire : connexion, FID/CAS si configuré, TFA, à propos) ; échelle
+`xibo-blue` résiduelle dans l'app (cases à cocher, badges info) et modales de l'app
+toujours hors périmètre.
+
 ### 02/12/2026 — Thèmes sur les vues secondaires (bascule 3/4) — commit `3d8873713`
 
 Troisième étape de la bascule : Layouts, Campagnes (liste, éditeur, aperçu), Médias,
