@@ -151,6 +151,33 @@ After the containers have come up you should be able to login with the details:
 U: `xibo_admin`
 P: `password`
 
+## CAMPIX specifics (branch Amelioration_sncf)
+
+Environment differences and recent work, kept here so they don't surprise anyone:
+
+ - **Node version**: the React SPA requires Node >= 22 (see `frontend/package.json`), not Node 12.
+ - **Frontend build and deployment**: the SPA is built with `npm run build` in `frontend/`,
+   then synchronised to the served folder with
+   `rsync -a --delete frontend/dist/ web/app/` (bind-mounted into the container).
+   Changes to `web/app` show up on refresh, no container restart needed.
+ - **PHP is live**: `lib/` is bind-mounted, so PHP changes apply immediately
+   (lint with `php -l` inside the container). Container rebuild is only needed when
+   `Dockerfile.dev` or `docker/etc/` change: `docker compose -f docker-compose.dev.yml build web`.
+ - **Upload pipeline**: the SPA sends media in parallel (3 at a time). Files over 16 MB are
+   sent in 8 MB `Content-Range` chunks (supported by the server since the BlueImp handler);
+   video/audio duration is read in the browser and sent along, so the CMS skips getID3.
+ - **Apache (both dev and prod images)**: `mod_deflate` gzip compression, `KeepAlive On`,
+   immutable cache on `/app/assets/`. Session hardening (`CMS_PHP_COOKIE_SECURE`,
+   `CMS_PHP_SESSION_STRICT_MODE`) is documented in `.env.template` — enable the secure
+   cookie only once HTTPS is in place.
+ - **Static analysis**: PHPStan level 2 runs in CI. Existing issues live in
+   `phpstan-baseline.neon`; run locally with `composer phpstan` (or
+   `vendor/bin/phpstan analyse`) and regenerate the baseline only deliberately:
+   new errors must fail, not be baselined.
+ - **Manual**: the user manual is served from `web/manual/` (French, themed with
+   `web/manual/manuel-theme.js` + `manuel.css`).
+
+
 
 ## Translations
 To parse the translations:

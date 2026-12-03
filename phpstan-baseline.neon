@@ -1,0 +1,4693 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 20
+			path: lib/Connector/AlphaVantageConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 25
+			path: lib/Connector/CapConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Connector/NationalWeatherServiceConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 136
+			path: lib/Connector/OpenWeatherMapConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Connector/PixabayConnector.php
+
+		-
+			message: '#^Call to an undefined method Lcobucci\\JWT\\Token\:\:claims\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Connector/XiboDashboardConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Connector/XiboDashboardConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Connector/XiboExchangeConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 20
+			path: lib/Connector/XiboSspConnector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Controller/Action.php
+
+		-
+			message: '#^Variable \$triggerType in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: lib/Controller/Action.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 12
+			path: lib/Controller/Applications.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Controller/AuditLog.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 6
+			path: lib/Controller/Base.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Controller/Campaign.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Controller/DataSet.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Controller/DataSetColumn.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Controller/DataSetData.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Controller/DataSetRss.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Controller/DayPart.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Controller/Developer.php
+
+		-
+			message: '#^Binary operation "\*" between string and 60 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Controller/Display.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: lib/Controller/Display.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 60
+			path: lib/Controller/Display.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 13
+			path: lib/Controller/DisplayClaim.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 50
+			path: lib/Controller/DisplayGroup.php
+
+		-
+			message: '#^Variable \$ttl in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Controller/DisplayGroup.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 17
+			path: lib/Controller/DisplayProfile.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Controller/Folder.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Controller/Font.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Controller/Font.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 6
+			path: lib/Controller/Help.php
+
+		-
+			message: '#^Instantiated class Xibo\\Exception\\GeneralException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Controller/Help.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Xibo\\Exception\\GeneralException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: lib/Controller/Help.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Session\:\:\$refreshExpiry\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Controller/Layout.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Controller/Layout.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: lib/Controller/Layout.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 63
+			path: lib/Controller/Layout.php
+
+		-
+			message: '#^Variable \$publishDate in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 2
+			path: lib/Controller/Layout.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Controller/Library.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 6
+			path: lib/Controller/Library.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 41
+			path: lib/Controller/Library.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Controller/Logging.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 68
+			path: lib/Controller/Login.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Controller/Maintenance.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Controller/MediaManager.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Controller/Module.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 8
+			path: lib/Controller/Notification.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Controller/PlayerSoftware.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Controller/PlayerSoftware.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 19
+			path: lib/Controller/Playlist.php
+
+		-
+			message: '#^Call to an undefined method Lcobucci\\JWT\\Token\:\:claims\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/Preview.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Controller/Preview.php
+
+		-
+			message: '#^Variable \$token in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 3
+			path: lib/Controller/Preview.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Controller/Pwa.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 11
+			path: lib/Controller/Pwa.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 29
+			path: lib/Controller/Region.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Controller/Resolution.php
+
+		-
+			message: '#^Cannot access property \$metadata on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/Controller/SavedReport.php
+
+		-
+			message: '#^Cannot access property \$table on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/Controller/SavedReport.php
+
+		-
+			message: '#^Cannot call method jsonSerialize\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/SavedReport.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Controller/SavedReport.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 11
+			path: lib/Controller/SavedReport.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 31
+			path: lib/Controller/Schedule.php
+
+		-
+			message: '#^PHPDoc tag @var with type Xibo\\Entity\\Display is not subtype of native type null\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: lib/Controller/Schedule.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 17
+			path: lib/Controller/ScheduleReport.php
+
+		-
+			message: '#^Variable \$fromDt in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: lib/Controller/ScheduleReport.php
+
+		-
+			message: '#^Variable \$toDt in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: lib/Controller/ScheduleReport.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Controller/Sessions.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Service\\ConfigServiceInterface\:\:getPhoneticKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/Settings.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:latitude\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Controller/Settings.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:longitude\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Controller/Settings.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Controller/Settings.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 13
+			path: lib/Controller/Settings.php
+
+		-
+			message: '#^Cannot access property \$dg on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/Controller/Stats.php
+
+		-
+			message: '#^Cannot access property \$layout on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/Controller/Stats.php
+
+		-
+			message: '#^Cannot access property \$media on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/Controller/Stats.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 11
+			path: lib/Controller/Stats.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: lib/Controller/StatusDashboard.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 6
+			path: lib/Controller/StatusDashboard.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:error\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Controller/StatusDashboard.php
+
+		-
+			message: '#^Variable \$label in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Controller/StatusDashboard.php
+
+		-
+			message: '#^Variable \$labelContent in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Controller/StatusDashboard.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Controller/SyncGroup.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Controller/Tag.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: lib/Controller/Task.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Controller/Task.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Controller/Template.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$layout$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Controller/Template.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Controller/Transition.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 51
+			path: lib/Controller/User.php
+
+		-
+			message: '#^PHPDoc tag @throws with type QRException\|RobThree\\Auth\\TwoFactorAuthException\|Xibo\\Support\\Exception\\GeneralException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 2
+			path: lib/Controller/User.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$object \\Xibo\\Entity\\Region\)\: Unexpected token "\$object", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Controller/User.php
+
+		-
+			message: '#^Variable \$code in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Controller/User.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 13
+			path: lib/Controller/UserGroup.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 70
+			path: lib/Controller/Widget.php
+
+		-
+			message: '#^Variable \$token in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: lib/Controller/Widget.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 14
+			path: lib/Controller/WidgetData.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Action\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Action.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Action\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Action.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Action\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Action.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Action.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Entity/Action.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Application\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Application.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Application\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Application.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Application\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Application.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Application.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationRedirectUri\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationRedirectUri.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationRedirectUri\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationRedirectUri.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationRedirectUri\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationRedirectUri.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ApplicationRedirectUri.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationRequest\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationRequest.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationRequest\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationRequest.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationRequest\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationRequest.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ApplicationRequest.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationScope\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationScope.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationScope\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationScope.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ApplicationScope\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ApplicationScope.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ApplicationScope.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\AuditLog\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\AuditLog\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\AuditLog\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/AuditLog.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Bandwidth\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Bandwidth.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Bandwidth\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Bandwidth.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Bandwidth\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Bandwidth.php
+
+		-
+			message: '#^Caught class Xibo\\Support\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Entity/Bandwidth.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Bandwidth.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Campaign\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Campaign.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Campaign.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 8
+			path: lib/Entity/Campaign.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Command\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Command.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Command\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Command.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Command\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Command.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Command.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Entity/Command.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Connector\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Connector.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Connector\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Connector.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Connector\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Connector.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Connector.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Entity/Connector.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSet\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSet.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DataSet.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 13
+			path: lib/Entity/DataSet.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$dataSetColumnId contains unresolvable type\.$#'
+			identifier: parameter.unresolvableType
+			count: 1
+			path: lib/Entity/DataSet.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetColumn\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetColumn.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetColumn\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetColumn.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetColumn\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetColumn.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DataSetColumn.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 15
+			path: lib/Entity/DataSetColumn.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetColumnType\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetColumnType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetColumnType\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetColumnType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetColumnType\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetColumnType.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DataSetColumnType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetRss\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetRss.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetRss\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetRss.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSetRss\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataSetRss.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DataSetRss.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataType\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataType\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataType\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DataType.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DataType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DayPart\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DayPart.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DayPart\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DayPart.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DayPart\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DayPart.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DayPart.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Entity/DayPart.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Display\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Display\:\:\$linkTags\.$#'
+			identifier: property.notFound
+			count: 2
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Display\:\:\$unlinkTags\.$#'
+			identifier: property.notFound
+			count: 2
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:latitude\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:longitude\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:numeric\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Caught class Xibo\\Support\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^PHPDoc tag @var for property Xibo\\Entity\\Display\:\:\$commands contains unresolvable type\.$#'
+			identifier: property.unresolvableType
+			count: 1
+			path: lib/Entity/Display.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayEvent\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayEvent.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayEvent\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayEvent.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayEvent\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayEvent.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DisplayEvent.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 8
+			path: lib/Entity/DisplayEvent.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DisplayGroup.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Entity/DisplayGroup.php
+
+		-
+			message: '#^PHPDoc tag @var above a method has no effect\.$#'
+			identifier: varTag.misplaced
+			count: 1
+			path: lib/Entity/DisplayGroup.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayProfile\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayProfile\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayProfile\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 4 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Entity/DisplayProfile.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayType\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayType\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DisplayType\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/DisplayType.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/DisplayType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Folder\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Folder.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Folder\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Folder.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Folder.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/Folder.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Font\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Font.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Font\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Font.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Font\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Font.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Font.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Entity/Font.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Homepage\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Homepage.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Homepage\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Homepage.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Homepage\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Homepage.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Homepage.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\DataSet\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Layout.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Layout\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Layout.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Layout.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 26
+			path: lib/Entity/Layout.php
+
+		-
+			message: '#^Variable \$mediaEnableStat in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Entity/Layout.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\LayoutOnCampaign\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/LayoutOnCampaign.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\LayoutOnCampaign\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/LayoutOnCampaign.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\LayoutOnCampaign\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/LayoutOnCampaign.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/LayoutOnCampaign.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\LogEntry\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/LogEntry.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\LogEntry\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/LogEntry.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\LogEntry\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/LogEntry.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/LogEntry.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Media\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Media.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Media.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 14
+			path: lib/Entity/Media.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoard\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoard.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/MenuBoard.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Entity/MenuBoard.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardCategory\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardCategory.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardCategory\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardCategory.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardCategory\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardCategory.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/MenuBoardCategory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Entity/MenuBoardCategory.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardProduct\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardProduct.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardProduct\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardProduct.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardProduct\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardProduct.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/MenuBoardProduct.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/MenuBoardProduct.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardProductOption\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardProductOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardProductOption\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardProductOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\MenuBoardProductOption\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/MenuBoardProductOption.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/MenuBoardProductOption.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/MenuBoardProductOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Module\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Module.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Module\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Module.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Module\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Module.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Module.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/Module.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ModuleTemplate\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ModuleTemplate.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ModuleTemplate\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ModuleTemplate.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ModuleTemplate\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ModuleTemplate.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ModuleTemplate.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Entity/ModuleTemplate.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Notification\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Notification.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Notification\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Notification.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Notification\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Notification.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Notification.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/Notification.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Permission\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Permission.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Permission\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Permission.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Permission\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Permission.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Permission.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\PlayerFault\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/PlayerFault.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\PlayerFault\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/PlayerFault.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\PlayerFault\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/PlayerFault.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/PlayerFault.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\PlayerVersion\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/PlayerVersion.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\PlayerVersion\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/PlayerVersion.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\PlayerVersion\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/PlayerVersion.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/PlayerVersion.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Entity/PlayerVersion.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Playlist\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Playlist.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Playlist.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Entity/Playlist.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Region\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Region.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Region\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Region.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Region\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Region.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Region.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Entity/Region.php
+
+		-
+			message: '#^Variable \$campaignId might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: lib/Entity/Region.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\RegionOption\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/RegionOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\RegionOption\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/RegionOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\RegionOption\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/RegionOption.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/RegionOption.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$reportAddBtnTitle with type string\|null is not subtype of native type string\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: lib/Entity/ReportForm.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ReportSchedule\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ReportSchedule.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ReportSchedule\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ReportSchedule.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ReportSchedule\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ReportSchedule.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ReportSchedule.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Entity/ReportSchedule.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\RequiredFile\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/RequiredFile.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\RequiredFile\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/RequiredFile.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\RequiredFile\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/RequiredFile.php
+
+		-
+			message: '#^Caught class Xibo\\Support\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Entity/RequiredFile.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/RequiredFile.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Resolution\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Resolution.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Resolution\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Resolution.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Resolution\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Resolution.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Resolution.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Entity/Resolution.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\SavedReport\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/SavedReport.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\SavedReport\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/SavedReport.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\SavedReport\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/SavedReport.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/SavedReport.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Schedule\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Schedule\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Schedule\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 45
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Xibo\\Exception\\NotFoundException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Xibo\\Exception\\XiboException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: lib/Entity/Schedule.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleCriteria\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleCriteria.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleCriteria\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleCriteria.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleCriteria\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleCriteria.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ScheduleCriteria.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Entity/ScheduleCriteria.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleExclusion\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleExclusion.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleExclusion\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleExclusion.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleExclusion\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleExclusion.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ScheduleExclusion.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleReminder\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleReminder.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleReminder\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleReminder.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\ScheduleReminder\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/ScheduleReminder.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/ScheduleReminder.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Session\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Session.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Session\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Session.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Session\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Session.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Session.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Setting\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Setting.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Setting\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Setting.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Setting\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Setting.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Setting.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\SyncGroup\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/SyncGroup.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/SyncGroup.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Entity/SyncGroup.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Tag\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Tag.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Tag\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Tag.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Tag\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Tag.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Tag.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/Tag.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Entity/Tag.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\TagLink\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/TagLink.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\TagLink\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/TagLink.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\TagLink\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/TagLink.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/TagLink.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/TagLink.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Task\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Task.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Task\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Task.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Task\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Task.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Task.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Entity/Task.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Entity/Task.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Transition\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Transition.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Transition\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Transition.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Transition\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Transition.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Transition.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\User\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\User\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\User\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 16
+			path: lib/Entity/User.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^PHPDoc tag @var for property Xibo\\Entity\\User\:\:\$pagePermissionCache contains unresolvable type\.$#'
+			identifier: property.unresolvableType
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^PHPDoc tag @var for property Xibo\\Entity\\User\:\:\$permissionCache contains unresolvable type\.$#'
+			identifier: property.unresolvableType
+			count: 1
+			path: lib/Entity/User.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserGroup\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserGroup.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserGroup\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserGroup.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserGroup\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserGroup.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/UserGroup.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Entity/UserGroup.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Entity/UserGroup.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserNotification\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserNotification.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserNotification\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserNotification.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserNotification\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserNotification.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/UserNotification.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserOption\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserOption\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserOption\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserOption.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/UserOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserType\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserType\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\UserType\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/UserType.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/UserType.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\Widget\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/Widget.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/Widget.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Entity/Widget.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: lib/Entity/Widget.php
+
+		-
+			message: '#^PHPDoc tag @var for property Xibo\\Entity\\Widget\:\:\$originalAudio contains unresolvable type\.$#'
+			identifier: property.unresolvableType
+			count: 1
+			path: lib/Entity/Widget.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetAudio\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetAudio.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetAudio\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetAudio.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetAudio\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetAudio.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/WidgetAudio.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetData\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetData.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetData\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetData.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetData\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetData.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/WidgetData.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetHistory\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetHistory.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetHistory\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetHistory.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetHistory\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetHistory.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/WidgetHistory.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetOption\:\:\$folderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetOption\:\:\$jsonInclude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetOption.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\WidgetOption\:\:\$permissionsFolderId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Entity/WidgetOption.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Entity/WidgetOption.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Event/DataConnectorSourceRequestEvent.php
+
+		-
+			message: '#^Method Xibo\\Event\\LibraryReplaceEvent\:\:getModule\(\) has invalid return type Xibo\\Widget\\ModuleWidget\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/LibraryReplaceEvent.php
+
+		-
+			message: '#^Parameter \$module of method Xibo\\Event\\LibraryReplaceEvent\:\:__construct\(\) has invalid type Xibo\\Widget\\ModuleWidget\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/LibraryReplaceEvent.php
+
+		-
+			message: '#^Property Xibo\\Event\\LibraryReplaceEvent\:\:\$module has unknown class Xibo\\Widget\\ModuleWidget as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/LibraryReplaceEvent.php
+
+		-
+			message: '#^Method Xibo\\Event\\LibraryReplaceWidgetEvent\:\:getModule\(\) has invalid return type Xibo\\Widget\\ModuleWidget\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/LibraryReplaceWidgetEvent.php
+
+		-
+			message: '#^Parameter \$module of method Xibo\\Event\\LibraryReplaceWidgetEvent\:\:__construct\(\) has invalid type Xibo\\Widget\\ModuleWidget\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/LibraryReplaceWidgetEvent.php
+
+		-
+			message: '#^Property Xibo\\Event\\LibraryReplaceWidgetEvent\:\:\$module has unknown class Xibo\\Widget\\ModuleWidget as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/LibraryReplaceWidgetEvent.php
+
+		-
+			message: '#^Method Xibo\\Event\\MaintenanceDailyEvent\:\:addMessage\(\) has invalid return type Xibo\\Event\\MaintenanceEventTrait\.$#'
+			identifier: return.trait
+			count: 1
+			path: lib/Event/MaintenanceDailyEvent.php
+
+		-
+			message: '#^Method Xibo\\Event\\MaintenanceRegularEvent\:\:addMessage\(\) has invalid return type Xibo\\Event\\MaintenanceEventTrait\.$#'
+			identifier: return.trait
+			count: 1
+			path: lib/Event/MaintenanceRegularEvent.php
+
+		-
+			message: '#^Property Xibo\\Event\\MediaDeleteEvent\:\:\$purge has unknown class phpDocumentor\\Reflection\\Types\\Boolean as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Event/MediaDeleteEvent.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 15
+			path: lib/Event/ScheduleCriteriaRequestEvent.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/ActionFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/ApplicationRedirectUriFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/BaseFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/CampaignFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/CampaignFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/CampaignFactory.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$options$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Factory/CampaignFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/CampaignFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\CampaignFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/CampaignFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/ConnectorFactory.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Service\\JwtServiceInterface\:\:useKeys\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Factory/ContainerFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/DataSetColumnTypeFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Factory/DataSetFactory.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(String Chunks split by a Dot where the main entries are hold\)\: Unexpected token "Chunks", expected variable at offset 150 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Factory/DataSetFactory.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array List of Chunks which interprets the FieldNames in the actual DataEntry\)\: Unexpected token "List", expected variable at offset 247 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Factory/DataSetFactory.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array\|\\stdClass The Value from the remote request\)\: Unexpected token "The", expected variable at offset 234 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Factory/DataSetFactory.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(string String to replace \{\{DATE\}\}, \{\{TIME\}\} and \{\{COL\.xxx\}\}\)\: Unexpected token "String", expected variable at offset 69 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Factory/DataSetFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/DataSetFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/DataTypeFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/DayPartFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/DisplayFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/DisplayFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/DisplayFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\DisplayFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/DisplayFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/DisplayGroupFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/DisplayGroupFactory.php
+
+		-
+			message: '#^Method Xibo\\Factory\\BaseFactory\:\:viewPermissionSql\(\) invoked with 8 parameters, 4\-7 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Factory/DisplayGroupFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/DisplayGroupFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\DisplayGroupFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/DisplayGroupFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/DisplayProfileFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Factory/FolderFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/FontFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Call to an undefined method DOMNameSpaceNode\|DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 11
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Call to an undefined method DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 25
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(int campaignId\)\: Unexpected token "campaignId", expected variable at offset 83 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^PHPDoc tag @var with type Xibo\\Entity\\DataSet is not subtype of native type null\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\LayoutFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Variable \$backgroundColor in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^Variable \$playlists in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Factory/LayoutFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/LogFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/MediaFactory.php
+
+		-
+			message: '#^Anonymous function has an unused use \$log\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: lib/Factory/MediaFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/MediaFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 6
+			path: lib/Factory/MediaFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\MediaFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/MediaFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/MenuBoardCategoryFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/MenuBoardFactory.php
+
+		-
+			message: '#^Call to an undefined method DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Factory/ModuleFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 18
+			path: lib/Factory/ModuleFactory.php
+
+		-
+			message: '#^Variable \$elementNode in PHPDoc tag @var does not exist\.$#'
+			identifier: varTag.variableNotFound
+			count: 1
+			path: lib/Factory/ModuleFactory.php
+
+		-
+			message: '#^Variable \$node in PHPDoc tag @var does not match any variable in the foreach loop\: \$childNode$#'
+			identifier: varTag.differentVariable
+			count: 1
+			path: lib/Factory/ModuleFactory.php
+
+		-
+			message: '#^Call to an undefined method DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Factory/ModuleTemplateFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 17
+			path: lib/Factory/ModuleTemplateFactory.php
+
+		-
+			message: '#^Variable \$elementNode in PHPDoc tag @var does not exist\.$#'
+			identifier: varTag.variableNotFound
+			count: 1
+			path: lib/Factory/ModuleTemplateFactory.php
+
+		-
+			message: '#^Variable \$node in PHPDoc tag @var does not match any variable in the foreach loop\: \$childNode$#'
+			identifier: varTag.differentVariable
+			count: 1
+			path: lib/Factory/ModuleTemplateFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Factory/PermissionFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/PlayerVersionFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/PlaylistFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/PlaylistFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/PlaylistFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\PlaylistFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/PlaylistFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Factory/RegionFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 3
+			path: lib/Factory/RegionFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/RegionOptionFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/ReportScheduleFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/Factory/RequiredFileFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Factory/ResolutionFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/SavedReportFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/ScheduleExclusionFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 3
+			path: lib/Factory/ScheduleFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/ScheduleReminderFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/ScheduleReminderFactory.php
+
+		-
+			message: '#^Parameter \$nextRunDate of method Xibo\\Factory\\ScheduleReminderFactory\:\:getDueReminders\(\) has invalid type Xibo\\Factory\\Date\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/ScheduleReminderFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Factory/SyncGroupFactory.php
+
+		-
+			message: '#^Access to property \$tags on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Factory/TagFactory.php
+
+		-
+			message: '#^Call to method setOriginalValue\(\) on an unknown class Xibo\\Entity\\EntityTrait\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Factory/TagFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Factory/TagFactory.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: lib/Factory/TagFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/TagFactory.php
+
+		-
+			message: '#^Parameter \$entries of method Xibo\\Factory\\TagFactory\:\:decorateWithTagLinks\(\) has invalid type Xibo\\Entity\\EntityTrait\.$#'
+			identifier: parameter.trait
+			count: 1
+			path: lib/Factory/TagFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/TransitionFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 6
+			path: lib/Factory/UserFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/UserFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 108
+			path: lib/Factory/UserGroupFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/UserGroupFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/UserOptionFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/UserTypeFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Factory/WidgetDataFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Factory/WidgetFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 1
+			path: lib/Factory/WidgetFactory.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
+			count: 2
+			path: lib/Factory/WidgetOptionFactory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/AttachmentUploadHandler.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/BlueImpUploadHandler.php
+
+		-
+			message: '#^Binary operation "\*\=" between string and 1024 results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: lib/Helper/ByteFormatter.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Helper/DataSetUploadHandler.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: lib/Helper/Environment.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 11
+			path: lib/Helper/LayoutDescription.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/LayoutUploadHandler.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Helper/LibraryDescription.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/LibraryFile.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Helper/ModuleFolders.php
+
+		-
+			message: '#^Method Xibo\\Helper\\NullSanitizer\:\:getSanitizer\(\) should return Xibo\\Support\\Sanitizer\\SanitizerInterface but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/Helper/NullSanitizer.php
+
+		-
+			message: '#^Method Xibo\\Helper\\NullSanitizer\:\:getValidator\(\) should return Xibo\\Support\\Validator\\ValidatorInterface but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/Helper/NullSanitizer.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(string \[Optional\] \$secondKey\)\: Unexpected token "\[", expected variable at offset 121 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Helper/NullSession.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/Pbkdf2Hash.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/SendFile.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:error\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 5
+			path: lib/Helper/Session.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Helper/SsoSignInProviders.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Helper/Translate.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Helper/UploadHandler.php
+
+		-
+			message: '#^Variable \$filePath might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Helper/UploadHandler.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Helper/ViteManifest.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Helper/WakeOnLan.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Helper/XiboUploadHandler.php
+
+		-
+			message: '#^Parameter \$controller of method Xibo\\Helper\\XiboUploadHandler\:\:resolveDuration\(\) has invalid type Xibo\\Controller\\ControllerBase\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Helper/XiboUploadHandler.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Listener/CampaignListener.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Listener/DataSetDataProviderListener.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Listener/WidgetListener.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Log\\LoggerInterface\:\:pushProcessor\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/ApiAuthorization.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Middleware/ApiAuthorization.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Log\\LoggerInterface\:\:pushProcessor\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/AuthenticationBase.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Service\\ConfigServiceInterface\:\:\$casSettings\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Middleware/CASAuthentication.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/CASAuthentication.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withRedirect\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/CASAuthentication.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Middleware/CASAuthentication.php
+
+		-
+			message: '#^Variable \$user in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Middleware/CASAuthentication.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Middleware/CsrfGuard.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Middleware/FeatureAuth.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Middleware/Handlers.php
+
+		-
+			message: '#^Call to an undefined method Twig\\Loader\\LoaderInterface\:\:prependPath\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/Handlers.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Middleware/Handlers.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Middleware/Handlers.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Middleware/LayoutLock.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Log\\LoggerInterface\:\:pushProcessor\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/Log.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Service\\ConfigServiceInterface\:\:\$samlSettings\.$#'
+			identifier: property.notFound
+			count: 5
+			path: lib/Middleware/SAMLAuthentication.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/SAMLAuthentication.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withRedirect\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Middleware/SAMLAuthentication.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Middleware/SAMLAuthentication.php
+
+		-
+			message: '#^Variable \$user in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Middleware/SAMLAuthentication.php
+
+		-
+			message: '#^Anonymous function has an unused use \$app\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: lib/Middleware/State.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Container\\ContainerInterface\:\:set\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Middleware/State.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ServerRequestInterface\:\:isXhr\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/State.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Middleware/SuperAdminAuth.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Middleware/Theme.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Middleware/Theme.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ServerRequestInterface\:\:getParams\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/TokenAuthMiddleware.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Middleware/TokenAuthMiddleware.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/WebAuthentication.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:withRedirect\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Middleware/WebAuthentication.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Container\\ContainerInterface\:\:set\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Middleware/Xmr.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: lib/Middleware/Xtr.php
+
+		-
+			message: '#^Access to an undefined property League\\OAuth2\\Server\\Entities\\ClientEntityInterface\:\:\$userId\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/OAuth/AccessTokenRepository.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Report\\ApiRequests\:\:\$displayFactory\.$#'
+			identifier: property.notFound
+			count: 2
+			path: lib/Report/ApiRequests.php
+
+		-
+			message: '#^Class Xibo\\Report\\ApiRequests has an uninitialized readonly property \$apiRequestsFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ApiRequests.php
+
+		-
+			message: '#^Class Xibo\\Report\\ApiRequests has an uninitialized readonly property \$auditLogFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ApiRequests.php
+
+		-
+			message: '#^Class Xibo\\Report\\ApiRequests has an uninitialized readonly property \$logFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ApiRequests.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Report/ApiRequests.php
+
+		-
+			message: '#^Class Xibo\\Report\\Bandwidth has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/Bandwidth.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Report/Bandwidth.php
+
+		-
+			message: '#^Class Xibo\\Report\\DisplayAlerts has an uninitialized readonly property \$displayEventFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DisplayAlerts.php
+
+		-
+			message: '#^Class Xibo\\Report\\DisplayAlerts has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DisplayAlerts.php
+
+		-
+			message: '#^Class Xibo\\Report\\DisplayAlerts has an uninitialized readonly property \$displayGroupFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DisplayAlerts.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Report/DisplayAlerts.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$displayGroupFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$layoutFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$mediaFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$reportService\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$sanitizer\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\DistributionReport has an uninitialized readonly property \$savedReportFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 23
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Undefined variable\: \$filterCriteria$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Variable \$Duration might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Variable \$NumberPlays might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Variable \$filterCriteria in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Variable \$label might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Variable \$saveAs might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: lib/Report/DistributionReport.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Report\\LibraryUsage\:\:\$displayFactory\.$#'
+			identifier: property.notFound
+			count: 2
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$configService\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$dispatcher\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$mediaFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$reportService\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$sanitizer\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$userFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\LibraryUsage has an uninitialized readonly property \$userGroupFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Report/LibraryUsage.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$displayGroupFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$layoutFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$mediaFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$reportScheduleFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$sanitizer\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Class Xibo\\Report\\ProofOfPlay has an uninitialized readonly property \$tagFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(array\[array result, date periodStart, date periodEnd, int count, int totalStats\]\)\: Unexpected token "\[", expected TOKEN_HORIZONTAL_WS at offset 470 on line 15$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(array\[array result, date periodStart, date periodEnd, int count, int totalStats\]\)\: Unexpected token "\[", expected TOKEN_HORIZONTAL_WS at offset 521 on line 16$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Variable \$layoutIds in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Variable \$mediaIds in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: lib/Report/ProofOfPlay.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Report\\SessionHistory\:\:\$displayFactory\.$#'
+			identifier: property.notFound
+			count: 2
+			path: lib/Report/SessionHistory.php
+
+		-
+			message: '#^Class Xibo\\Report\\SessionHistory has an uninitialized readonly property \$auditLogFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SessionHistory.php
+
+		-
+			message: '#^Class Xibo\\Report\\SessionHistory has an uninitialized readonly property \$logFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SessionHistory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Report/SessionHistory.php
+
+		-
+			message: '#^Class Xibo\\Report\\SummaryReport has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\SummaryReport has an uninitialized readonly property \$layoutFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\SummaryReport has an uninitialized readonly property \$mediaFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\SummaryReport has an uninitialized readonly property \$reportService\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\SummaryReport has an uninitialized readonly property \$sanitizer\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 21
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Method Carbon\\Carbon\:\:addMonth\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Variable \$Duration might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Variable \$NumberPlays might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Variable \$extendedPeriodEnd might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Variable \$extendedPeriodStart might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Variable \$monthperiods might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Report/SummaryReport.php
+
+		-
+			message: '#^Class Xibo\\Report\\TimeConnected has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/TimeConnected.php
+
+		-
+			message: '#^Class Xibo\\Report\\TimeConnected has an uninitialized readonly property \$displayGroupFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/TimeConnected.php
+
+		-
+			message: '#^Class Xibo\\Report\\TimeConnected has an uninitialized readonly property \$reportService\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/TimeConnected.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Report/TimeConnected.php
+
+		-
+			message: '#^Class Xibo\\Report\\TimeDisconnectedSummary has an uninitialized readonly property \$displayFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/TimeDisconnectedSummary.php
+
+		-
+			message: '#^Class Xibo\\Report\\TimeDisconnectedSummary has an uninitialized readonly property \$displayGroupFactory\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/TimeDisconnectedSummary.php
+
+		-
+			message: '#^Class Xibo\\Report\\TimeDisconnectedSummary has an uninitialized readonly property \$sanitizer\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: lib/Report/TimeDisconnectedSummary.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/Report/TimeDisconnectedSummary.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: lib/Service/ConfigService.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 39
+			path: lib/Service/ConfigService.php
+
+		-
+			message: '#^Variable \$dbhost might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Service/ConfigService.php
+
+		-
+			message: '#^Variable \$dbname might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Service/ConfigService.php
+
+		-
+			message: '#^Variable \$dbpass might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Service/ConfigService.php
+
+		-
+			message: '#^Variable \$dbuser might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Service/ConfigService.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$default contains unresolvable type\.$#'
+			identifier: parameter.unresolvableType
+			count: 1
+			path: lib/Service/ConfigServiceInterface.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$full contains unresolvable type\.$#'
+			identifier: parameter.unresolvableType
+			count: 1
+			path: lib/Service/ConfigServiceInterface.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Service/DefaultsImporter.php
+
+		-
+			message: '#^Call to method getMessage\(\) on an unknown class Xibo\\Support\\Exception\\DeadlockException\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/DisplayNotifyService.php
+
+		-
+			message: '#^Caught class Xibo\\Support\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/DisplayNotifyService.php
+
+		-
+			message: '#^Method Xibo\\Service\\DisplayNotifyService\:\:processQueue\(\) should return \$this\(Xibo\\Service\\DisplayNotifyService\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/Service/DisplayNotifyService.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: lib/Service/HelpService.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Log\\LoggerInterface\:\:getHandlers\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogService.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(string\)\: Unexpected token "\\n     \* ", expected variable at offset 24 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Service/LogServiceInterface.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Service/MediaService.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Service/MediaService.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\XmrTargetInterface\:\:\$display\.$#'
+			identifier: property.notFound
+			count: 3
+			path: lib/Service/PlayerActionService.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\XmrTargetInterface\:\:\$xmrChannel\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Service/PlayerActionService.php
+
+		-
+			message: '#^Access to an undefined property Xibo\\Entity\\XmrTargetInterface\:\:\$xmrPubKey\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Service/PlayerActionService.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Service/PlayerActionService.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Service/PlayerActionService.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Report\\ReportInterface\:\:setCommonDependencies\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Storage/MongoDbTimeSeriesStore.php
+
+		-
+			message: '#^Variable \$widgetName on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Storage/MongoDbTimeSeriesStore.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Storage/MySqlTimeSeriesStore.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Storage/PdoStorageService.php
+
+		-
+			message: '#^Instantiated class Xibo\\Support\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Storage/PdoStorageService.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Xibo\\Support\\Exception\\DeadlockException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: lib/Storage/StorageServiceInterface.php
+
+		-
+			message: '#^Cannot call method toDateTime\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Storage/TimeSeriesMongoDbResults.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(string The tag name\)\: Unexpected token "The", expected variable at offset 92 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Twig/TransTokenParser.php
+
+		-
+			message: '#^Variable \$newTemplateId in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: lib/Widget/Compatibility/CalendarWidgetCompatibility.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Widget/DataType/Article.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: lib/Widget/DataType/Event.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Widget/DataType/Forecast.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/Widget/DataType/Product.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Widget/DataType/ProductCategory.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 10
+			path: lib/Widget/DataType/SocialMedia.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Widget/Definition/Asset.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Widget/Definition/Asset.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 17
+			path: lib/Widget/Definition/Property.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Widget/Definition/Sql.php
+
+		-
+			message: '#^Access to an undefined property ICal\\Event\:\:\$dtend_array\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Widget/IcsProvider.php
+
+		-
+			message: '#^Access to an undefined property ICal\\Event\:\:\$dtstart_array\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Widget/IcsProvider.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Widget/IcsProvider.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Widget/MastodonProvider.php
+
+		-
+			message: '#^Call to an undefined method DateTime\:\:isBefore\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetDataProviderCache.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Widget\\Provider\\DataProviderInterface\:\:getCacheTtl\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Widget/Render/WidgetDataProviderCache.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Widget\\Provider\\DataProviderInterface\:\:getData\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetDataProviderCache.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Widget\\Provider\\DataProviderInterface\:\:getImageIds\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetDataProviderCache.php
+
+		-
+			message: '#^Call to an undefined method Xibo\\Widget\\Provider\\DataProviderInterface\:\:getMeta\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetDataProviderCache.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:write\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetDownloader.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/Widget/Render/WidgetDownloader.php
+
+		-
+			message: '#^Class Gettext\\Translator referenced with incorrect case\: GetText\\Translator\.$#'
+			identifier: class.nameCase
+			count: 1
+			path: lib/Widget/Render/WidgetHtmlRenderer.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetHtmlRenderer.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Widget/Render/WidgetHtmlRenderer.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/Widget/RssProvider.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:latitude\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Widget/Validator/DisplayOrGeoValidator.php
+
+		-
+			message: '#^Call to an undefined static method Respect\\Validation\\Validator\:\:longitude\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: lib/Widget/Validator/DisplayOrGeoValidator.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Widget/Validator/DisplayOrGeoValidator.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/Widget/Validator/RemoteUrlsZeroDurationValidator.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Widget/Validator/ShellCommandValidator.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Widget/Validator/ZeroDurationValidator.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/XMR/OverlayLayoutAction.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/XMR/ScheduleCriteriaUpdateAction.php
+
+		-
+			message: '#^Method Xibo\\XTR\\AnonymousUsageTask\:\:run\(\) should return \$this\(Xibo\\XTR\\AnonymousUsageTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/AnonymousUsageTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/XTR/AuditLogArchiveTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\AuditLogArchiveTask\:\:run\(\) should return \$this\(Xibo\\XTR\\AuditLogArchiveTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/AuditLogArchiveTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\CampaignSchedulerTask\:\:run\(\) should return \$this\(Xibo\\XTR\\CampaignSchedulerTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/CampaignSchedulerTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/XTR/ClearCachedMediaDataTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\ClearCachedMediaDataTask\:\:run\(\) should return \$this\(Xibo\\XTR\\ClearCachedMediaDataTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/ClearCachedMediaDataTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\DataSetConvertTask\:\:run\(\) should return \$this\(Xibo\\XTR\\DataSetConvertTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/DataSetConvertTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\DropPlayerCacheTask\:\:run\(\) should return \$this\(Xibo\\XTR\\DropPlayerCacheTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/DropPlayerCacheTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\DynamicPlaylistSyncTask\:\:run\(\) should return \$this\(Xibo\\XTR\\DynamicPlaylistSyncTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/DynamicPlaylistSyncTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/XTR/EmailNotificationsTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\EmailNotificationsTask\:\:run\(\) should return \$this\(Xibo\\XTR\\EmailNotificationsTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/EmailNotificationsTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/XTR/ImageProcessingTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\ImageProcessingTask\:\:run\(\) should return \$this\(Xibo\\XTR\\ImageProcessingTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/ImageProcessingTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\LayoutConvertTask\:\:run\(\) should return \$this\(Xibo\\XTR\\LayoutConvertTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/LayoutConvertTask.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/XTR/MaintenanceDailyTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 20
+			path: lib/XTR/MaintenanceDailyTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\MaintenanceDailyTask\:\:run\(\) should return \$this\(Xibo\\XTR\\MaintenanceDailyTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/MaintenanceDailyTask.php
+
+		-
+			message: '#^Binary operation "\*" between string and 1024 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/XTR/MaintenanceRegularTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 21
+			path: lib/XTR/MaintenanceRegularTask.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/XTR/MaintenanceRegularTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\MaintenanceRegularTask\:\:run\(\) should return \$this\(Xibo\\XTR\\MaintenanceRegularTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/MaintenanceRegularTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/XTR/MediaOrientationTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\MediaOrientationTask\:\:run\(\) should return \$this\(Xibo\\XTR\\MediaOrientationTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/MediaOrientationTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/XTR/NotificationTidyTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\NotificationTidyTask\:\:run\(\) should return \$this\(Xibo\\XTR\\NotificationTidyTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/NotificationTidyTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/XTR/PurgeListCleanupTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\PurgeListCleanupTask\:\:run\(\) should return \$this\(Xibo\\XTR\\PurgeListCleanupTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/PurgeListCleanupTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 6
+			path: lib/XTR/RemoteDataSetFetchTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\RemoteDataSetFetchTask\:\:run\(\) should return \$this\(Xibo\\XTR\\RemoteDataSetFetchTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/RemoteDataSetFetchTask.php
+
+		-
+			message: '#^PHPDoc tag @var with type Xibo\\Entity\\DataSet is not subtype of native type null\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: lib/XTR/RemoteDataSetFetchTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/XTR/RemoveOldScreenshotsTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\RemoveOldScreenshotsTask\:\:run\(\) should return \$this\(Xibo\\XTR\\RemoveOldScreenshotsTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: lib/XTR/RemoveOldScreenshotsTask.php
+
+		-
+			message: '#^Cannot access property \$metadata on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/XTR/ReportScheduleTask.php
+
+		-
+			message: '#^Cannot access property \$table on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: lib/XTR/ReportScheduleTask.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/XTR/ReportScheduleTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/XTR/ReportScheduleTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\ReportScheduleTask\:\:run\(\) should return \$this\(Xibo\\XTR\\ReportScheduleTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/ReportScheduleTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/XTR/ScheduleReminderTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\ScheduleReminderTask\:\:run\(\) should return \$this\(Xibo\\XTR\\ScheduleReminderTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/ScheduleReminderTask.php
+
+		-
+			message: '#^Variable \$body might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: lib/XTR/ScheduleReminderTask.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/XTR/SeedDatabaseTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: lib/XTR/SeedDatabaseTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\SeedDatabaseTask\:\:run\(\) should return \$this\(Xibo\\XTR\\SeedDatabaseTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/SeedDatabaseTask.php
+
+		-
+			message: '#^Variable \$mediaId might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/XTR/SeedDatabaseTask.php
+
+		-
+			message: '#^Variable \$widgetId might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: lib/XTR/SeedDatabaseTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 12
+			path: lib/XTR/StatsArchiveTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\StatsArchiveTask\:\:run\(\) should return \$this\(Xibo\\XTR\\StatsArchiveTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/StatsArchiveTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: lib/XTR/StatsMigrationTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\StatsMigrationTask\:\:run\(\) should return \$this\(Xibo\\XTR\\StatsMigrationTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/StatsMigrationTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\UpdateEmptyVideoDurations\:\:run\(\) should return \$this\(Xibo\\XTR\\UpdateEmptyVideoDurations\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/UpdateEmptyVideoDurations.php
+
+		-
+			message: '#^Class Xibo\\Factory\\PlaylistFactory referenced with incorrect case\: Xibo\\Factory\\playlistFactory\.$#'
+			identifier: class.nameCase
+			count: 1
+			path: lib/XTR/WidgetCompatibilityTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: lib/XTR/WidgetCompatibilityTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\WidgetCompatibilityTask\:\:run\(\) should return \$this\(Xibo\\XTR\\WidgetCompatibilityTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/WidgetCompatibilityTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/XTR/WidgetSyncTask.php
+
+		-
+			message: '#^Method Xibo\\XTR\\WidgetSyncTask\:\:run\(\) should return \$this\(Xibo\\XTR\\WidgetSyncTask\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: lib/XTR/WidgetSyncTask.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Xmds/Listeners/XmdsDataConnectorListener.php
+
+		-
+			message: '#^Constant PROJECT_ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: lib/Xmds/Listeners/XmdsPlayerBundleListener.php
+
+		-
+			message: '#^Call to an undefined method DOMNameSpaceNode\|DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 12
+			path: lib/Xmds/Soap.php
+
+		-
+			message: '#^Call to an undefined method DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 14
+			path: lib/Xmds/Soap.php
+
+		-
+			message: '#^Caught class Xibo\\Support\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Xmds/Soap.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: lib/Xmds/Soap.php
+
+		-
+			message: '#^Variable \$assetType in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: lib/Xmds/Soap.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Xmds/Soap3.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:debug\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Xmds/Soap3.php
+
+		-
+			message: '#^Method Xibo\\Service\\LogServiceInterface\:\:error\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Xmds/Soap3.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: lib/Xmds/Soap4.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Xmds/Soap5.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$licenceCheck$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Xmds/Soap5.php
+
+		-
+			message: '#^Variable \$syncNodeValue on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Xmds/Soap5.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Xmds/Soap6.php
+
+		-
+			message: '#^Variable \$currentFaults in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: lib/Xmds/Soap6.php
+
+		-
+			message: '#^Variable \$app might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/routes-spa.php
+
+		-
+			message: '#^Variable \$app might not be defined\.$#'
+			identifier: variable.undefined
+			count: 60
+			path: lib/routes-web.php
+
+		-
+			message: '#^Anonymous function has an unused use \$app\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: lib/routes.php

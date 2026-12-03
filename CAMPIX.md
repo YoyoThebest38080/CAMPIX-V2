@@ -62,6 +62,38 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 03/12/2026 — Passe sécurité/maintenabilité : sessions durcies, PHPStan en CI, doc dev
+
+Trois pistes de l'audit sécurité/maintenabilité appliquées :
+
+- **Sessions durcies (S1)** — `docker/lib.sh` configure désormais
+  `session.use_strict_mode` (nouveau `CMS_PHP_SESSION_STRICT_MODE`, On par
+  défaut dans les deux images) et le sed de `session.cookie_secure` couvre la
+  forme commentée et décommentée du php.ini. `.env.template` documente les deux
+  variables : basculer `CMS_PHP_COOKIE_SECURE=On` une fois le CMS derrière
+  HTTPS, sinon les navigateurs refusent le cookie.
+- **PHPStan en CI (M1)** — `phpstan/phpstan` en require-dev (v2.3), niveau 2 sur
+  `lib/`. Les 2 739 erreurs préexistantes sont consignées dans
+  `phpstan-baseline.neon` (incluse depuis `phpstan.neon`) : toute nouvelle
+  erreur fait échouer le job. Nouveau job CI « Analyse statique PHP » +
+  script `composer phpstan`. La baseline ne doit être régénérée que
+  délibérément.
+- **DEVELOPING.md à jour (M4)** — nouvelle section « CAMPIX specifics » :
+  Node >= 22 pour la SPA, workflow build + rsync vers `web/app`, PHP live via
+  bind-mount, pipeline d'upload (parallèle, chunked, durée client), conf Apache
+  (gzip, KeepAlive), PHPStan, manuel thématisé.
+
+Bonus : le chemin chunked d'upload a été validé en conditions réelles dans le
+conteneur de dev (session `xibo_admin`) — fichier de 17 Mo en 3 tranches de
+8/8/1 Mo : les deux premières ne créent pas de média, la troisième rend le
+`mediaId` et le md5 du fichier recomposé est identique à celui d'un envoi en un
+seul POST. Données de test supprimées.
+
+Reste à faire (audit du 03/12) : HSTS + cookie secure au passage en HTTPS,
+CSP trop permissive (`unsafe-eval`, `strict-dynamic`), i18next < 26.3.4,
+ports de dev liés à 127.0.0.1, lazy-loading frontend, preline, double pile
+webpack, tuning MySQL.
+
 ### 02/12/2026 — Correction de l'audit Composer en CI
 
 `composer audit` échouait (exit 1) à cause de `doctrine/annotations`, paquet abandonné

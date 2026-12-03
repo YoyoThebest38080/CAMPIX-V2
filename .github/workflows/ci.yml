@@ -31,6 +31,22 @@ jobs:
         # vulnérabilité et ne doit pas faire échouer l'audit.
         run: composer audit --no-interaction --abandoned=ignore
 
+  phpstan:
+    name: Analyse statique PHP (PHPStan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: composer install
+        run: composer install --no-interaction --no-progress
+      - name: phpstan
+        # Niveau 2, avec phpstan-baseline.neon pour les erreurs préexistantes :
+        # toute nouvelle erreur du code lib/ fait échouer le job.
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
   phpunit:
     name: Tests PHPUnit
     runs-on: ubuntu-latest

@@ -325,7 +325,8 @@ configure_php() {
     sed -i "s/memory_limit = .*$/memory_limit = $memory_limit/" "$ini"
     sed -i "s/session.cookie_httponly =.*$/session.cookie_httponly = $CMS_PHP_COOKIE_HTTP_ONLY/" "$ini"
     sed -i "s/session.cookie_samesite =.*$/session.cookie_samesite = $CMS_PHP_COOKIE_SAMESITE/" "$ini"
-    sed -i "s/;session.cookie_secure =.*$/session.cookie_secure = $CMS_PHP_COOKIE_SECURE/" "$ini"
+    sed -i "s/^;\?session.cookie_secure =.*$/session.cookie_secure = $CMS_PHP_COOKIE_SECURE/" "$ini"
+    sed -i "s/^;\?session.use_strict_mode =.*$/session.use_strict_mode = $CMS_PHP_SESSION_STRICT_MODE/" "$ini"
   done
 }
 
