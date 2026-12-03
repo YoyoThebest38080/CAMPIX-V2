@@ -111,6 +111,33 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Boutons et accents thémés, sidebar rendue aux tokens (bascule 2/4, suite) — commit `d45cdc03d`
+
+Correctifs après vérification en interface de l'étape 2 : la sidebar restait bleue et
+des boutons/textes/icônes restaient bleus (page Design/Layout notamment).
+
+- **Cause sidebar** : `BrandingProvider` écrivait `--sidebar-bg` en style inline sur
+  `<html>` à partir de la couleur de marque, ce qui écrasait les tokens de thème.
+  L'injection inline est supprimée (l'attribut de contraste sidebar est conservé) ;
+  la barre latérale suit désormais réellement les tokens par thème.
+- **Boutons** : les variantes de `Button` (primaire, secondaire, tertiaire, lien) ne
+  utilisent plus l'échelle bleue mais des tokens par thème (`--x-btn-primary-bg`,
+  `--x-btn-primary-text`, `--x-btn-accent`, `--x-btn-hover-bg` définis dans
+  `themes.css`) : primaire navy/texte blanc en thème clair (conforme au prototype),
+  primaire clair/texte sombre en thème sombre, noir sur blanc en RGAA.
+- **Accents de navigation** alignés sur le même token : onglets actifs (`TabNav`),
+  breadcrumb de dossiers, actions rapides de ligne (`ActionsCell`), sélecteur de mode
+  tableau/grille/carte (style segmenté du prototype), hamburger mobile, liens du
+  tableau de bord, compteur de filtres.
+- **Toujours bleu (assumé)** : l'échelle `xibo-blue` reste la couleur d'accent pour
+  les cases à cocher, badges `info`, liens d'aide et éléments de données — un
+  éventuel passage complet au navy se ferait via `--brand-primary` et demanderait une
+  passe dédiée (lisibilité en thème sombre à revoir).
+
+Vérifications : typecheck OK, eslint 0 erreur, 1098 tests vitest verts (ui, Displays,
+Dashboard, layout, BrandingContext), build OK, synchronisé vers `web/app`, instance
+relancée et login 200.
+
 ### 02/12/2026 — Thèmes sur le menu latéral et le tableau de bord (bascule 2/4) — commit `1bb7ca3f8`
 
 Deuxième étape de la bascule des thèmes. Le menu latéral ne suivait pas les thèmes :
