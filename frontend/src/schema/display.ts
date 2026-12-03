@@ -70,5 +70,3 @@ export const getEditDisplaySchema = (t: TFunction) =>
       .regex(/^([01]\d|2[0-3]):[0-5]\d$/, t('Please enter a valid time format (e.g., HH:MM).'))
       .optional(),
   });
-
-export const getDisplaySchema = getEditDisplaySchema;

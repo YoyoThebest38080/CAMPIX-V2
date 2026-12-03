@@ -38,5 +38,3 @@ export const getEditDisplayProfileSchema = (t: TFunction) =>
     name: z.string().min(1, t('Name is required')).max(50, t('Name must be 50 characters or less')),
     isDefault: z.number(),
   });
-
-export const getDisplayProfileSchema = getEditDisplayProfileSchema;

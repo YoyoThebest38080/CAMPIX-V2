@@ -21,9 +21,7 @@
  * Xibo Signage Ltd. See https://xibosignage.com/terms
  */
 
-import { createContext, useContext } from 'react';
+import { createContext } from 'react';
 
 /** Where the help menu was opened from, e.g. "Layout Editor: Summer promo (ID 12)". */
 export const HelpSourceContext = createContext<string | undefined>(undefined);
-
-export const useHelpSource = () => useContext(HelpSourceContext);

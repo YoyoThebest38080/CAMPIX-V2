@@ -102,13 +102,3 @@ export async function requireAuthOnlyLoader() {
   }
   return { user };
 }
-
-export async function redirectIfAuthedLoader() {
-  const user = await getUserSession();
-
-  if (user) {
-    throw redirect('/');
-  }
-
-  return null;
-}

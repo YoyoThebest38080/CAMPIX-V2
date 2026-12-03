@@ -62,11 +62,6 @@ export async function fetchTasks(options: FetchTaskRequest = {}): Promise<FetchT
   return { rows, totalCount };
 }
 
-export async function fetchTaskById(id: number, signal?: AbortSignal): Promise<Task> {
-  const { data } = await http.get(`/task/${id}`, { signal });
-  return normalizeTaskOptions(data);
-}
-
 export async function fetchAvailableTasks(signal?: AbortSignal): Promise<TaskAvailable[]> {
   const { data } = await http.get('/task/list', { signal });
   return data.tasksAvailable;

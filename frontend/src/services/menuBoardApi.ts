@@ -163,21 +163,6 @@ export async function deleteMenuBoard(menuBoardId: number | string): Promise<voi
   });
 }
 
-export async function selectMenuBoardFolder(
-  menuBoardId: number | string,
-  folderId: number,
-): Promise<void> {
-  const params = new URLSearchParams();
-  params.append('folderId', String(folderId));
-
-  await http.put(`/menuboard/${menuBoardId}/selectfolder`, params.toString(), {
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'X-Requested-With': 'XMLHttpRequest',
-    },
-  });
-}
-
 // Categories
 
 export interface FetchMenuBoardCategoriesRequest {
@@ -350,29 +335,6 @@ export async function fetchMenuBoardProducts(
   const totalCount = totalCountHeader ? parseInt(totalCountHeader, 10) : 0;
 
   return { rows: response.data, totalCount };
-}
-
-export interface FetchMenuBoardProductsForWidgetRequest {
-  menuId?: number;
-  menuProductId?: number;
-  menuCategoryId?: number;
-  name?: string;
-  availability?: number;
-  categories?: string;
-  signal?: AbortSignal;
-}
-
-export async function fetchMenuBoardProductsForWidget(
-  options: FetchMenuBoardProductsForWidgetRequest = {},
-): Promise<MenuBoardProduct[]> {
-  const { signal, ...queryParams } = options;
-
-  const response = await http.get('/menuboard/products', {
-    params: queryParams,
-    signal,
-  });
-
-  return response.data;
 }
 
 export interface MenuBoardProductOptionRequest {

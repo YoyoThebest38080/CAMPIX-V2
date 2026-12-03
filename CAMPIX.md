@@ -137,6 +137,38 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Passe code mort frontend (knip + vérification manuelle)
+
+Analyse statique (knip) complétée par une vérification manuelle de chaque candidat, afin d'écarter
+les faux positifs (références dynamiques). Côté PHP, la grande majorité des symboles sans référence
+directe est résolue dynamiquement (connecteurs via `className` en base, reports via `reports/*.report`,
+tâches XTR via migrations, compatibility/providers/validators via `modules/*.xml`) : ils ne sont pas
+touchés. Seul un lot PHP mort confirmé reste à traiter plus tard (`MongoDbTimeSeriesStore` +
+`TimeSeriesMongoDbResults` câblés nowhere, `DisplayProfileLoadedEvent`, `CustomMiddlewareTrait`,
+`NullHelpService`, exceptions Latitude/Longitude, traits de report orphelins).
+
+Supprimé dans ce commit (frontend uniquement) :
+
+- Dépendances npm inutilisées : `@tiptap/extension-image`, `-link`, `-task-item`, `-task-list`,
+  `-typography` (jamais importées par l'éditeur), `papaparse`, et en devDependencies
+  `autoprefixer`, `postcss` (utilisés uniquement par le webpack racine `ui/`, qui lit le
+  `package.json` racine) et `eslint-plugin-react-refresh` (jamais référencé).
+- Fichiers jamais importés : `src/App.css`, `LanguageSwitcher.tsx`, `useCloseOnScroll.ts`,
+  `useTablePreferences.ts`, `getDropdownPosition.ts`, `shims/react-dom-dnd-compat.ts`.
+- Exports sans appelant : `useHelpSource` (le Provider reste utilisé par l'éditeur),
+  `redirectIfAuthedLoader`, `unassignLayoutFromCampaign`, `selectMenuBoardFolder`,
+  `fetchMenuBoardProductsForWidget`, `fetchPlayerVersionById`, `fetchTaskById`,
+  `fetchUserGroupMembers`, `incrementFileName`, et les alias dupliqués
+  `getDisplaySchema` / `getDisplayProfileSchema`.
+
+Conservés volontairement : les ~120 exports « unused » de knip qui sont des fixtures/helpers de
+tests ou des objets `xQueryKeys` exportés par convention, ainsi que `i18next-cli` +
+`i18next.config.ts` (chaîne d'extraction de traductions potentiellement utilisée en manuel) et
+`public/theme/{default,alternative}/theme.css` (templates de white-label à confirmer).
+
+Vérifications : tsc OK, eslint OK, vitest OK (schema/utils/routes/context : 62 tests ;
+MenuBoard/PlayerVersions/Tasks : 230 tests).
+
 ### 03/12/2026 — Correction CI : suppression du code mort resolveSidebarBg
 
 La CI (`npx vitest run`) échouait sur `src/utils/__tests__/sidebarBg.test.ts` : le test relisait la

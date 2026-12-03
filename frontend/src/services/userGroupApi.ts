@@ -22,7 +22,6 @@
  */
 
 import http from '@/lib/api';
-import type { User } from '@/types/user';
 import type { UserGroup } from '@/types/userGroup';
 
 export interface FetchUserGroupsRequest {
@@ -66,11 +65,6 @@ export async function fetchUserGroups(
 export async function fetchUserGroupById(groupId: number): Promise<UserGroup> {
   const response = await http.get<UserGroup>(`/group/${groupId}`);
   return response.data;
-}
-
-export async function fetchUserGroupMembers(groupId: number): Promise<User[]> {
-  const response = await http.get<UserGroup>(`/group/${groupId}`);
-  return response.data?.users ?? [];
 }
 
 export interface CreateUserGroupPayload {

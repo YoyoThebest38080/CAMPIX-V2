@@ -251,21 +251,6 @@ export async function discardLayout(layoutId: number | string): Promise<Layout> 
   return data;
 }
 
-export async function unassignLayoutFromCampaign(
-  campaignId: number,
-  layoutId: number,
-): Promise<void> {
-  const params = new URLSearchParams();
-  params.append('layoutId', String(layoutId));
-
-  await http.delete(`/campaign/layout/remove/${campaignId}`, {
-    data: params,
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-  });
-}
-
 export async function assignLayoutToCampaign(campaignId: number, layoutId: number): Promise<void> {
   const params = new URLSearchParams();
   params.append('layoutId', String(layoutId));

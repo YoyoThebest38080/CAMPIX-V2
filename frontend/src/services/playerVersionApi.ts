@@ -71,11 +71,6 @@ export async function fetchPlayerVersions(
   return { rows, totalCount };
 }
 
-export async function fetchPlayerVersionById(versionId: number): Promise<PlayerVersion> {
-  const response = await http.get(`/playersoftware/${versionId}`);
-  return response.data;
-}
-
 export interface UpdatePlayerVersionRequest {
   version: string;
   code: number;

@@ -45,20 +45,6 @@ export function incrementName(value: string): string {
   return `${base} (${count})`;
 }
 
-// Increments a numeric suffix for media file name
-export function incrementFileName(fileName: string): string {
-  const dotIndex = fileName.lastIndexOf('.');
-
-  if (dotIndex === -1) {
-    return incrementName(fileName);
-  }
-
-  const name = fileName.slice(0, dotIndex);
-  const ext = fileName.slice(dotIndex);
-
-  return `${incrementName(name)}${ext}`;
-}
-
 // Strips characters invalid in filenames and trailing dots, so a name is safe
 // to use as a download filename base (before the extension is appended).
 export function sanitizeFileName(name: string): string {
