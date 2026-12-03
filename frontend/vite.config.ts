@@ -180,6 +180,12 @@ export default defineConfig(({ mode }) => ({
           ) {
             return 'react-core';
           }
+          // Rich-text editor: only used by the notification modal. Kept in its own
+          // chunk so it is neither bundled into (nor preloaded with) the shared
+          // Notification chunk that the entry eagerly preloads.
+          if (/\/node_modules\/(@tiptap|prosemirror-[^/]+)\//.test(id)) {
+            return 'vendor-tiptap';
+          }
           return undefined;
         },
       },

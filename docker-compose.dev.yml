@@ -39,7 +39,7 @@ services:
 
   memcached:
     image: memcached:alpine
-    command: memcached -m 15
+    command: memcached -m 128
 
   swagger:
     image: swaggerapi/swagger-ui:latest

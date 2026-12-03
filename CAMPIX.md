@@ -101,6 +101,32 @@ Dans le conteneur composer, exécuter au préalable
 
 ## 3. Performance
 
+### 03/12/2026 — Optimisations servables (cache HTTP, chunks, langues, cache PHP)
+
+Analyse lead tech puis application des 4 pistes à meilleur ratio gain/risque :
+
+1. **Cache-Control immuable sur les assets Vite** — `docker/etc/apache2/sites-available/000-default.conf`
+   ajoute `Cache-Control: public, max-age=31536000, immutable` sur `/var/www/cms/web/app/assets/`.
+   Les fichiers ont le hash de contenu dans le nom, ils sont donc servis depuis le cache navigateur
+   après la première visite. Vérifié par curl (header présent sur un asset, absent sur `/login`).
+2. **tiptap isolé dans son propre chunk** — `frontend/vite.config.ts` : `manualChunks` range
+   `@tiptap/*` et `prosemirror-*` dans `vendor-tiptap`. Auparavant l'éditeur riche (442 Ko) était
+   fusionné dans le chunk Notification préchargé par `index.html` sur toutes les pages ; ce chunk
+   passe de 484 Ko à 36 Ko, et tiptap n'est plus chargé que par la page Notification.
+3. **Langues du SPA restreintes à fr + en_GB** — `frontend/scripts/convertMoToJson.ts` ne convertit
+   plus que les langues demandées (défaut `fr,en_GB`, surcharge `I18N_LANGS=...`). en_GB reste
+   toujours généré (langue de repli codée en dur dans `src/lib/i18n.ts`). Le sélecteur de langue
+   (`LanguageSwitcher`) lit `locale/available.json` et se limite donc aux langues générées.
+   `web/app` passe de 16 Mo à 9,3 Mo. Les 46 fichiers .mo restent dans `locale/` pour le PHP.
+4. **opcache sans revalidation en production** — `Dockerfile` (prod uniquement) ajoute
+   `/etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini` avec `opcache.validate_timestamps=0` :
+   plus de `stat()` par fichier à chaque requête. Le dev garde les valeurs par défaut.
+5. **memcached 15 Mo → 128 Mo** — `docker-compose.yml` et `docker-compose.dev.yml` (éviction
+   permanente au-delà de quelques utilisateurs avec 15 Mo).
+
+Vérifications : tsc OK, eslint OK, build OK, `web/app` resynchronisé, assets servis avec
+`Cache-Control: immutable`, `available.json` = `["en_GB","fr"]`, memcached relancé à 128 Mo.
+
 ### 01/12/2026 — Builds webpack sur machine à RAM limitée
 
 Le build complet du CMS peut manquer de mémoire sur une machine à 7,9 Go. Le dernier build a été

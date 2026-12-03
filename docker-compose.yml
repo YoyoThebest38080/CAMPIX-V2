@@ -71,7 +71,7 @@ services:
 
   cms-memcached:
     image: memcached:alpine
-    command: memcached -m 15
+    command: memcached -m 128
     restart: always
     mem_limit: 100M
 

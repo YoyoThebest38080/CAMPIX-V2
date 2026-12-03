@@ -178,7 +178,11 @@ RUN sed -i "s/error_reporting = .*$/error_reporting = E_ERROR | E_WARNING | E_PA
     sed -i "s/allow_url_fopen = .*$/allow_url_fopen = Off/" /etc/php/8.4/cli/php.ini && \
     sed -i "s/expose_php = .*$/expose_php = Off/" /etc/php/8.4/cli/php.ini && \
     sed -i "s/^;\?max_input_nesting_level = .*$/max_input_nesting_level = 4/" /etc/php/8.4/cli/php.ini && \
-    sed -i "s/^;\?session.upload_progress.enabled = .*$/session.upload_progress.enabled = Off/" /etc/php/8.4/cli/php.ini
+    sed -i "s/^;\?session.upload_progress.enabled = .*$/session.upload_progress.enabled = Off/" /etc/php/8.4/cli/php.ini && \
+    # Production-only opcache tuning: never revalidate script timestamps (deploy = new
+    # container), so PHP skips a stat() per file per request. The dev image keeps defaults.
+    echo "opcache.validate_timestamps=0" > /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
+    echo "opcache.revalidate_freq=0" >> /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini
 
 # Capture the git commit for this build if we provide one
 ARG GIT_COMMIT=prod

@@ -34,10 +34,22 @@ const inputDir = path.resolve(__dirname, '../../locale');
 const outputRoot = path.resolve(__dirname, '../public/locale');
 const outputLangDir = path.join(outputRoot, 'langs');
 
+// Languages bundled with the SPA. en_GB is the hardcoded fallback (see
+// src/lib/i18n.ts) and must always be present. Override for a build with
+// I18N_LANGS=fr,en_GB,de — the other upstream .mo files stay in locale/ for PHP.
+const requestedLangs = (process.env.I18N_LANGS || 'fr,en_GB')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 fs.mkdirSync(outputLangDir, { recursive: true });
 
 function convertMoToJson() {
-  const files = fs.readdirSync(inputDir).filter((f) => f.endsWith('.mo'));
+  const langFilter = new Set([...requestedLangs, 'en_GB']);
+  const files = fs
+    .readdirSync(inputDir)
+    .filter((f) => f.endsWith('.mo'))
+    .filter((f) => langFilter.has(f.replace(/\.mo$/i, '')));
 
   for (const file of files) {
     const lang = file.replace(/\.mo$/i, '');
