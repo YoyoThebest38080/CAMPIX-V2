@@ -91,10 +91,10 @@ export default function IconDashboard() {
   const visibleItems = user ? DASHBOARD_ITEMS.filter((item) => item.visible(user)) : [];
 
   const cardClasses =
-    'flex items-center gap-4 rounded-lg border border-gray-200 bg-slate-50 py-4 px-8 text-sm font-medium col-span-2 cursor-pointer';
+    'flex items-center gap-4 rounded-lg border border-gray-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 py-4 px-8 text-sm font-medium col-span-2 cursor-pointer';
 
   return (
-    <div className="mx-auto w-full p-5">
+    <div className="page-dashboard mx-auto w-full p-5">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {visibleItems.map((item) => {
           const Icon = item.icon;
@@ -103,7 +103,9 @@ export default function IconDashboard() {
               <div className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full bg-xibo-blue-100">
                 <Icon className="h-5 w-5 text-xibo-blue-800" />
               </div>
-              <span className="text-[20px] font-semibold text-gray-800">{t(item.label)}</span>
+              <span className="text-[20px] font-semibold text-gray-800 dark:text-neutral-100">
+                {t(item.label)}
+              </span>
             </>
           );
 

@@ -75,7 +75,7 @@ function FooterButton({
       aria-label={label}
       aria-expanded={isOpen}
       title={isCollapsed ? label : undefined}
-      className={`relative flex items-center py-2 px-3 rounded-sm cursor-pointer font-medium text-sm hover:bg-(--sidebar-overlay) hover:text-(--sidebar-fg) dark:text-neutral-400 dark:hover:text-neutral-500 focus:outline-hidden ${isOpen ? 'bg-(--sidebar-overlay) text-(--sidebar-fg)' : 'text-(--sidebar-fg-muted)'} ${isCollapsed ? 'w-fit justify-center' : 'w-full'}`}
+      className={`relative flex items-center py-2 px-3 rounded-sm cursor-pointer font-medium text-sm hover:bg-(--sidebar-overlay) hover:text-(--sidebar-fg) focus:outline-hidden ${isOpen ? 'bg-(--sidebar-overlay) text-(--sidebar-fg)' : 'text-(--sidebar-fg-muted)'} ${isCollapsed ? 'w-fit justify-center' : 'w-full'}`}
     >
       <Icon width={20} height={20} className={isCollapsed ? '' : 'mr-2'} />
       {!contentHidden && (
@@ -145,11 +145,11 @@ export default function SidebarFooter({ isCollapsed, contentHidden }: SidebarFoo
             {!contentHidden && (
               <>
                 <span className="flex min-w-0 flex-1 flex-col animate-fade-in">
-                  <span className="truncate text-sm font-semibold text-(--sidebar-fg) dark:text-black">
+                  <span className="truncate text-sm font-semibold text-(--sidebar-fg)">
                     {displayName}
                   </span>
                   {user && (
-                    <span className="truncate text-xs text-(--sidebar-fg-muted) dark:text-neutral-600">
+                    <span className="truncate text-xs text-(--sidebar-fg-muted)">
                       {getUserTypeLabel(t, user.userTypeId)}
                     </span>
                   )}

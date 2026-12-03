@@ -82,9 +82,9 @@ export function SidebarItem({
   toggleMenu,
 }: SidebarItemProps) {
   const activeClasses =
-    'font-medium text-sm w-full flex items-center flex-row text-(--sidebar-fg) dark:text-black focus:outline-hidden group';
+    'font-medium text-sm w-full flex items-center flex-row text-(--sidebar-fg) focus:outline-hidden group';
   const inactiveClasses =
-    'font-medium text-sm w-full flex items-center flex-row focus:outline-hidden focus:text-gray-400 dark:text-neutral-400 dark:hover:text-neutral-500 dark:focus:text-neutral-500 group';
+    'font-medium text-sm w-full flex items-center flex-row focus:outline-hidden focus:text-gray-400 group';
 
   // Changing styles for different states
   function getSidebarItemClasses({ isCollapsed, isOpen, isActive }: SidebarItemClassProps) {

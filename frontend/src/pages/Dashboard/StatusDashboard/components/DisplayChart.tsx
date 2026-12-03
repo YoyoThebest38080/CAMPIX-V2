@@ -70,7 +70,7 @@ export default function DisplayChart({ data, label }: DisplayChartProps) {
                 y="45%"
                 textAnchor="middle"
                 dominantBaseline="central"
-                className="fill-gray-400 text-[12px] font-medium uppercase tracking-wide"
+                className="fill-gray-400 dark:fill-neutral-500 text-[12px] font-medium uppercase tracking-wide"
               >
                 {label}
               </text>
@@ -79,7 +79,9 @@ export default function DisplayChart({ data, label }: DisplayChartProps) {
             <Legend
               iconType="circle"
               iconSize={8}
-              formatter={(value: string) => <span className="text-xs text-gray-600">{value}</span>}
+              formatter={(value: string) => (
+                <span className="text-xs text-gray-600 dark:text-neutral-300">{value}</span>
+              )}
               wrapperStyle={{ paddingTop: 12 }}
               itemSorter={(a) => (a.value === data[0]?.name ? -1 : 1)}
             />

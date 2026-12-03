@@ -92,24 +92,38 @@ body,
   --color-xibo-white: #ffffff;
 }
 
-/* Sidebar tokens — lightness curve so a light brand primary gives a light
-   sidebar instead of the fixed dark shade below. Contrast flips via
-   [data-sidebar-contrast], set in BrandingContext. */
+/* Sidebar tokens — suivent les surfaces du thème (référentiel du prototype :
+   menu clair sur fond clair, menu sombre sur fond sombre, RGAA noir/blanc).
+   La surcouche white-label reste possible en redéfinissant --sidebar-bg. */
 :root {
-  --sidebar-bg: oklch(from var(--brand-primary) calc(pow(l, 1.826)) min(c, 0.155) h);
-  --sidebar-bg-hover: oklch(from var(--sidebar-bg) calc(l + 0.134) calc(c + 0.047) h);
-  --sidebar-fg: var(--color-xibo-white);
-  --sidebar-fg-muted: var(--color-xibo-blue-100);
-  --sidebar-overlay: rgb(255 255 255 / 10%);
-  --sidebar-overlay-strong: rgb(255 255 255 / 20%);
+  --sidebar-bg: #ffffff;
+  --sidebar-bg-hover: #f1f5f9;
+  --sidebar-fg: #0f172a;
+  --sidebar-fg-muted: #475569;
+  --sidebar-overlay: #f1f5f9;
+  --sidebar-overlay-strong: #cbd5e1;
 }
 
 [data-sidebar-contrast='light'] {
-  --sidebar-bg-hover: oklch(from var(--sidebar-bg) calc(l - 0.134) calc(c + 0.047) h);
-  --sidebar-fg: var(--color-xibo-black);
-  --sidebar-fg-muted: var(--color-xibo-blue-900);
-  --sidebar-overlay: rgb(0 0 0 / 10%);
-  --sidebar-overlay-strong: rgb(0 0 0 / 20%);
+  --sidebar-bg-hover: #f8fafc;
+}
+
+html[data-theme='dark'] {
+  --sidebar-bg: #1e293b;
+  --sidebar-bg-hover: #26334b;
+  --sidebar-fg: #f1f5f9;
+  --sidebar-fg-muted: #94a3b8;
+  --sidebar-overlay: #26334b;
+  --sidebar-overlay-strong: #475569;
+}
+
+html[data-theme='rgaa'] {
+  --sidebar-bg: #ffffff;
+  --sidebar-bg-hover: #f0f0f0;
+  --sidebar-fg: #000000;
+  --sidebar-fg-muted: #000000;
+  --sidebar-overlay: #f0f0f0;
+  --sidebar-overlay-strong: #000000;
 }
 
 @keyframes fade-in {

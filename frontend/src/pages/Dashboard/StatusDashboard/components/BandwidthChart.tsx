@@ -143,7 +143,9 @@ export default function BandwidthChart({ bandwidthWidget, bandwidthSuffix }: Ban
           <Legend
             iconType="circle"
             iconSize={8}
-            formatter={(value: string) => <span className="text-xs text-gray-600">{value}</span>}
+            formatter={(value: string) => (
+              <span className="text-xs text-gray-600 dark:text-neutral-300">{value}</span>
+            )}
             wrapperStyle={{ paddingTop: 8 }}
           />
           <Bar

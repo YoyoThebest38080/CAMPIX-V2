@@ -52,11 +52,11 @@ interface StatCardProps {
 
 function StatCard({ icon, value, label }: StatCardProps) {
   return (
-    <div className="flex items-center space-x-4 rounded-lg border border-gray-200 bg-slate-50 p-4">
+    <div className="flex items-center space-x-4 rounded-lg border border-gray-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 p-4">
       <img src={icon} alt="" className="h-10 w-auto text-xibo-blue-600" />
       <div>
-        <div className="text-[20px] font-semibold text-gray-800">{value}</div>
-        <div className="text-[16px] text-gray-500">{label}</div>
+        <div className="text-[20px] font-semibold text-gray-800 dark:text-neutral-100">{value}</div>
+        <div className="text-[16px] text-gray-500 dark:text-neutral-400">{label}</div>
       </div>
     </div>
   );
@@ -91,14 +91,16 @@ function NewsArticle({ news }: { news: NewsItem }) {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-slate-50 p-4 flex flex-col gap-y-3 border-b border-gray-200 last:border-b-0">
+    <div className="bg-slate-50 dark:bg-neutral-800 p-4 flex flex-col gap-y-3 border-b border-gray-200 dark:border-neutral-700 last:border-b-0">
       <div className="flex items-end justify-between gap-4">
-        <h4 className="text-[16px] font-semibold leading-snug text-gray-800">{news.title}</h4>
-        <span className="shrink-0 text-xs text-gray-500 uppercase font-semibold">
+        <h4 className="text-[16px] font-semibold leading-snug text-gray-800 dark:text-neutral-100">
+          {news.title}
+        </h4>
+        <span className="shrink-0 text-xs text-gray-500 dark:text-neutral-400 uppercase font-semibold">
           {formatRelativeDate(news.date, t)}
         </span>
       </div>
-      <p className="line-clamp-6 text-sm leading-relaxed text-gray-500">
+      <p className="line-clamp-6 text-sm leading-relaxed text-gray-500 dark:text-neutral-400">
         {stripHtml(news.description)}
       </p>
       {news.link && (
@@ -138,7 +140,9 @@ export default function Dashboard() {
   const displayPageCount = Math.ceil((displayData?.totalCount ?? 0) / displayPagination.pageSize);
   const displayColumns = getDisplayColumns(t);
 
-  const Loading = <div className="h-4 w-12 animate-pulse rounded bg-gray-200" />;
+  const Loading = (
+    <div className="h-4 w-12 animate-pulse rounded bg-gray-200 dark:bg-neutral-700" />
+  );
   const displayCount = isLoading ? Loading : getDisplayCount(data?.displayStatus);
   const librarySize = isLoading ? Loading : (data?.librarySize ?? '-');
   const userCount = isLoading ? Loading : (data?.countUsers ?? '-');
@@ -159,7 +163,7 @@ export default function Dashboard() {
   const latestNews = (data?.latestNews ?? []) as NewsItem[];
 
   return (
-    <section className="flex flex-col space-y-5 p-5">
+    <section className="page-dashboard flex flex-col space-y-5 p-5">
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-800 p-4" role="alert">
           {error}
@@ -176,9 +180,11 @@ export default function Dashboard() {
       {/* Charts & News */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Display Activity */}
-        <div className="rounded-lg flex flex-col border border-gray-200 bg-slate-50 p-5 space-y-8">
+        <div className="rounded-lg flex flex-col border border-gray-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 p-5 space-y-8">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-gray-800">{t('Display Activity')}</h3>
+            <h3 className="text-base font-semibold text-gray-800 dark:text-neutral-100">
+              {t('Display Activity')}
+            </h3>
             <Link
               to="/displays/all-displays"
               className="flex items-center gap-1 text-sm text-xibo-blue-600 hover:underline"
@@ -188,8 +194,8 @@ export default function Dashboard() {
           </div>
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-full">
-              <Loader2 className="w-8 h-8 animate-spin text-gray-600" />
-              <span className="mt-2 text-gray-500">{t('Loading...')}</span>
+              <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-neutral-300" />
+              <span className="mt-2 text-gray-500 dark:text-neutral-400">{t('Loading...')}</span>
             </div>
           ) : (
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
@@ -200,15 +206,17 @@ export default function Dashboard() {
         </div>
 
         {/* Latest News */}
-        <div className="rounded-lg border border-gray-200 bg-white p-5 max-h-100 flex flex-col overflow-hidden">
+        <div className="rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-5 max-h-100 flex flex-col overflow-hidden">
           <div className="mb-4 flex items-center gap-2">
-            <Newspaper className="h-5 w-5 text-gray-600" />
-            <h3 className="text-base font-semibold text-gray-800">{t('Latest News')}</h3>
+            <Newspaper className="h-5 w-5 text-gray-600 dark:text-neutral-300" />
+            <h3 className="text-base font-semibold text-gray-800 dark:text-neutral-100">
+              {t('Latest News')}
+            </h3>
           </div>
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-full">
-              <Loader2 className="w-8 h-8 animate-spin text-gray-600" />
-              <span className="mt-2 text-gray-500">{t('Loading...')}</span>
+              <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-neutral-300" />
+              <span className="mt-2 text-gray-500 dark:text-neutral-400">{t('Loading...')}</span>
             </div>
           ) : (
             <div className="flex flex-col flex-1 overflow-auto">
@@ -216,7 +224,9 @@ export default function Dashboard() {
                 <NewsArticle key={news.link} news={news} />
               ))}
               {latestNews.length === 0 && (
-                <p className="text-sm text-gray-400">{t('No news available.')}</p>
+                <p className="text-sm text-gray-400 dark:text-neutral-500">
+                  {t('No news available.')}
+                </p>
               )}
             </div>
           )}
@@ -225,9 +235,11 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Bandwidth Usage */}
-        <div className="rounded-lg flex flex-col border border-gray-200 bg-slate-50 p-5 space-y-8">
+        <div className="rounded-lg flex flex-col border border-gray-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 p-5 space-y-8">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-gray-800">{t('Bandwidth Usage')}</h3>
+            <h3 className="text-base font-semibold text-gray-800 dark:text-neutral-100">
+              {t('Bandwidth Usage')}
+            </h3>
             <Link
               to="/reporting/bandwidth"
               className="flex items-center gap-1 text-sm text-xibo-blue-600 hover:underline"
@@ -237,8 +249,8 @@ export default function Dashboard() {
           </div>
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-full">
-              <Loader2 className="w-8 h-8 animate-spin text-gray-600" />
-              <span className="mt-2 text-gray-500">{t('Loading...')}</span>
+              <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-neutral-300" />
+              <span className="mt-2 text-gray-500 dark:text-neutral-400">{t('Loading...')}</span>
             </div>
           ) : data?.bandwidthWidget ? (
             <BandwidthChart
@@ -246,19 +258,21 @@ export default function Dashboard() {
               bandwidthSuffix={data.bandwidthSuffix}
             />
           ) : (
-            <div className="flex h-55 items-center justify-center text-gray-400">
+            <div className="flex h-55 items-center justify-center text-gray-400 dark:text-neutral-500">
               {t('No bandwidth data available.')}
             </div>
           )}
         </div>
 
         {/* Library Usage */}
-        <div className="rounded-lg flex flex-col border border-gray-200 bg-white p-5 space-y-8">
-          <h3 className="text-base font-semibold text-gray-800">{t('Library Usage')}</h3>
+        <div className="rounded-lg flex flex-col border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-5 space-y-8">
+          <h3 className="text-base font-semibold text-gray-800 dark:text-neutral-100">
+            {t('Library Usage')}
+          </h3>
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-full">
-              <Loader2 className="w-8 h-8 animate-spin text-gray-600" />
-              <span className="mt-2 text-gray-500">{t('Loading...')}</span>
+              <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-neutral-300" />
+              <span className="mt-2 text-gray-500 dark:text-neutral-400">{t('Loading...')}</span>
             </div>
           ) : data?.libraryWidgetLabels ? (
             <LibraryUsageChart
@@ -270,7 +284,7 @@ export default function Dashboard() {
               libraryLimitSet={data.libraryLimitSet}
             />
           ) : (
-            <div className="flex h-55 items-center justify-center text-gray-400">
+            <div className="flex h-55 items-center justify-center text-gray-400 dark:text-neutral-500">
               {t('No library data available.')}
             </div>
           )}
@@ -278,9 +292,11 @@ export default function Dashboard() {
       </div>
 
       {/* Display Activity Table */}
-      <div className="rounded-lg border border-gray-200 bg-white p-5">
+      <div className="rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-5">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-base font-semibold text-gray-800">{t('Display Activity')}</h3>
+          <h3 className="text-base font-semibold text-gray-800 dark:text-neutral-100">
+            {t('Display Activity')}
+          </h3>
         </div>
         <DataTable
           columns={displayColumns}

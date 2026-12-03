@@ -288,3 +288,44 @@ html[data-theme='rgaa'] .page-displays input[name='search'] {
   background-color: #ffffff;
   color: #000000;
 }
+
+/* ------------------------------------------------------------------ *
+ * Tableau de bord (page-dashboard) — thème RGAA.
+ * Mêmes principes que la vue Écrans : texte noir, bordures noires,
+ * surfaces blanches. Les graphiques (recharts) suivent via leurs
+ * libellés SVG (fill) ; les couleurs de données restent inchangées.
+ * ------------------------------------------------------------------ */
+html[data-theme='rgaa'] .page-dashboard {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .page-dashboard .text-gray-800,
+html[data-theme='rgaa'] .page-dashboard .text-gray-700,
+html[data-theme='rgaa'] .page-dashboard .text-gray-600,
+html[data-theme='rgaa'] .page-dashboard .text-gray-500,
+html[data-theme='rgaa'] .page-dashboard .text-gray-400 {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .page-dashboard .border-gray-200,
+html[data-theme='rgaa'] .page-dashboard .border-gray-300 {
+  border-color: #000000;
+}
+
+html[data-theme='rgaa'] .page-dashboard .bg-slate-50,
+html[data-theme='rgaa'] .page-dashboard .bg-gray-50,
+html[data-theme='rgaa'] .page-dashboard .bg-gray-100 {
+  background-color: #ffffff;
+}
+
+/* Libellés SVG des graphiques en noir. */
+html[data-theme='rgaa'] .page-dashboard .fill-gray-400,
+html[data-theme='rgaa'] .page-dashboard .fill-gray-800 {
+  fill: #000000;
+}
+
+/* Menu latéral (commun à toute l'application) — thème RGAA :
+   bordure droite marquée, textes noirs (tokens --sidebar-* déjà noirs). */
+html[data-theme='rgaa'] aside.bg-\(--sidebar-bg\) {
+  border-right: 2px solid #000000;
+}

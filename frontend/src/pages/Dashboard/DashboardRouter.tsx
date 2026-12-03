@@ -52,7 +52,11 @@ export default function DashboardRouter() {
 
   return (
     <Suspense
-      fallback={<div className="flex h-full items-center justify-center text-gray-400">...</div>}
+      fallback={
+        <div className="flex h-full items-center justify-center text-gray-400 dark:text-neutral-500">
+          ...
+        </div>
+      }
     >
       <Dashboard />
     </Suspense>

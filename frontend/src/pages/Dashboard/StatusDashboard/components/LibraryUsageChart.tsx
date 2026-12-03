@@ -146,7 +146,7 @@ export default function LibraryUsageChart({
               y="46%"
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-gray-800 text-lg font-semibold"
+              className="fill-gray-800 dark:fill-neutral-100 text-lg font-semibold"
             >
               {librarySize}
             </text>
@@ -156,7 +156,7 @@ export default function LibraryUsageChart({
                 y="58%"
                 textAnchor="middle"
                 dominantBaseline="central"
-                className="fill-gray-400 text-[11px]"
+                className="fill-gray-400 dark:fill-neutral-500 text-[11px]"
               >
                 {t('Used of {{limit}}', { limit: libraryLimit })}
               </text>
@@ -168,7 +168,10 @@ export default function LibraryUsageChart({
       {/* Legend grid — file type breakdown */}
       <div className="grid grid-cols-2 gap-x-6 gap-y-2">
         {items.map((item) => (
-          <div key={item.name} className="text-sm text-gray-600 whitespace-nowrap">
+          <div
+            key={item.name}
+            className="text-sm text-gray-600 dark:text-neutral-300 whitespace-nowrap"
+          >
             {item.name}: {item.displayValue}
           </div>
         ))}
