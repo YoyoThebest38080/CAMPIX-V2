@@ -111,6 +111,23 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Scrollbar thémée + textes de tableaux suivis (bascule 2/4, suite 2) — commit `e67e7cc68`
+
+Correctifs après seconde vérification en interface :
+
+- **Barre verticale bleue dans le menu** : c'était la scrollbar (`custom-scrollbar`),
+  stylée sur l'échelle bleue de marque. Tokens `--x-scrollbar-thumb` /
+  `--x-scrollbar-thumb-hover` par thème (gris neutres en clair/sombre, noirs en RGAA)
+  définis dans `global.css` ; les variantes sombres « burnt sienna » sont supprimées.
+- **Textes illisibles en thème sombre dans les tableaux** : de nombreuses cellules
+  posent `text-gray-800`/`text-gray-600`… en dur sans variante `dark:`. Rattrapage
+  générique dans `themes.css`, scopé à la zone de tableau (`.data-table`) : textes
+  remontés en clair en sombre (et noirs en RGAA), bordures et fonds gris suivis.
+  S'applique à tous les tableaux de l'application (Écrans, Design/Layout, Médias…).
+
+Vérifications : typecheck OK, build OK, tokens présents dans le CSS servi
+(`x-scrollbar-thumb`, rattrapage `.data-table`), instance en ligne (login 200).
+
 ### 02/12/2026 — Boutons et accents thémés, sidebar rendue aux tokens (bascule 2/4, suite) — commit `d45cdc03d`
 
 Correctifs après vérification en interface de l'étape 2 : la sidebar restait bleue et
