@@ -137,6 +137,23 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Icônes de badges en blanc en mode sombre, vignettes thématisées
+
+Deux retours traités (thèmes clair / sombre / RGAA) :
+
+- **Icônes des badges de statut en mode sombre** : le trait des icônes SVG des
+  badges (colonne « Type » de la bibliothèque de médias, statuts des tableaux,
+  états de diffusion…) suivait la couleur du texte, teintée en bleu sur fond
+  bleu nuit — peu lisible. En mode sombre, le trait des icônes `.x-badge` est
+  désormais forcé en blanc (`themes.css`) ; les libellés restent teintés par
+  type. La règle RGAA (icônes noires) est inchangée.
+- **Vignettes des tableaux** (colonne « Vignette » de Design > Layouts, image
+  de la bibliothèque de médias) : la tuile `media-thumb` était posée en
+  utilitaires Tailwind gris en dur. Elle est thématisée dans `themes.css` :
+  fond clair (`#f8fafc`) en thème clair, fond bleu nuit (`#172033`) avec
+  liseré blanc et icône claire en mode sombre, survol harmonisé (`#26334b`).
+  Le RGAA conserve son contour noir à contraste maximal.
+
 ### 03/12/2026 — Retours : lien manuel cassé, dashboard, /welcome dans le thème, pastilles Planification
 
 Quatre retours traités :

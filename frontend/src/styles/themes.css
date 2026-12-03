@@ -935,6 +935,33 @@ html[data-theme='rgaa'] .x-badge svg {
   stroke: #000000;
 }
 
+/* Mode sombre : le trait des icônes de badge passe en blanc pour se
+   détacher des fonds teintés (colonne Type des médias, statuts des
+   tableaux, états de diffusion…). Les libellés restent teintés. */
+html[data-theme='dark'] .x-badge svg {
+  color: #f8fafc;
+}
+
+/* ------------------------------------------------------------------ *
+ * Vignettes des tableaux (colonne « Vignette » de Design > Layouts,
+ * colonne image de la bibliothèque de médias) : la tuile est posée en
+ * utilitaires Tailwind gris — réécrite par thème ici.
+ * ------------------------------------------------------------------ */
+html[data-theme='light'] main .media-thumb {
+  background-color: #f8fafc;
+}
+
+html[data-theme='dark'] main .media-thumb {
+  background-color: #172033;
+  border: 1px solid #f8fafc;
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] main .media-thumb:hover,
+html[data-theme='dark'] main .media-thumb:focus {
+  background-color: #26334b;
+}
+
 /* ------------------------------------------------------------------ *
  * Bouton secondaire des vues de la mire de connexion (« Fermer » de la
  * popin « À propos »…) : fond blanc posé en dur — réécrit par thème.
