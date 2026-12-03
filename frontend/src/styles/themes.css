@@ -365,3 +365,67 @@ html[data-theme='rgaa'] .page-dashboard .fill-gray-800 {
 html[data-theme='rgaa'] aside.bg-\(--sidebar-bg\) {
   border-right: 2px solid #000000;
 }
+
+/* ------------------------------------------------------------------ *
+ * Tableaux (toutes pages) — rattrapage des couleurs de texte posées
+ * en dur dans les cellules sans variante `dark:`. Scopé à la zone de
+ * tableau (.data-table) pour ne pas toucher au reste de l'IHM.
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .data-table {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .data-table .text-gray-900 {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .data-table .text-gray-800 {
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .data-table .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .data-table .text-gray-600 {
+  color: #a8b3c5;
+}
+
+html[data-theme='dark'] .data-table .text-gray-500 {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .data-table .text-gray-400 {
+  color: #64748b;
+}
+
+html[data-theme='dark'] .data-table .border-gray-100,
+html[data-theme='dark'] .data-table .border-gray-200,
+html[data-theme='dark'] .data-table .border-gray-300 {
+  border-color: #334155;
+}
+
+html[data-theme='dark'] .data-table .bg-gray-50,
+html[data-theme='dark'] .data-table .bg-gray-100 {
+  background-color: #26334b;
+}
+
+/* RGAA : texte noir dans les tableaux, bordures marquées. */
+html[data-theme='rgaa'] .data-table {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .data-table .text-gray-900,
+html[data-theme='rgaa'] .data-table .text-gray-800,
+html[data-theme='rgaa'] .data-table .text-gray-700,
+html[data-theme='rgaa'] .data-table .text-gray-600,
+html[data-theme='rgaa'] .data-table .text-gray-500,
+html[data-theme='rgaa'] .data-table .text-gray-400 {
+  color: #000000;
+}
+
+html[data-theme='rgaa'] .data-table .border-gray-100,
+html[data-theme='rgaa'] .data-table .border-gray-200,
+html[data-theme='rgaa'] .data-table .border-gray-300 {
+  border-color: #000000;
+}

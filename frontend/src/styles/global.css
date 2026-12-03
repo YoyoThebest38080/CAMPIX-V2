@@ -145,6 +145,22 @@ html[data-theme='rgaa'] {
     scrollbar-gutter: stable both-edges;
   }
 
+  /* Couleurs de scrollbar par thème (voir styles/themes.css pour les tokens). */
+  :root {
+    --x-scrollbar-thumb: #cbd5e1;
+    --x-scrollbar-thumb-hover: #94a3b8;
+  }
+
+  html[data-theme='dark'] {
+    --x-scrollbar-thumb: #475569;
+    --x-scrollbar-thumb-hover: #64748b;
+  }
+
+  html[data-theme='rgaa'] {
+    --x-scrollbar-thumb: #000000;
+    --x-scrollbar-thumb-hover: #000000;
+  }
+
   .custom-scrollbar-inset {
     padding-inline: calc(1.25rem - var(--scrollbar-size, 0px));
   }
@@ -152,11 +168,7 @@ html[data-theme='rgaa'] {
   @supports not selector(::-webkit-scrollbar) {
     .custom-scrollbar {
       scrollbar-width: auto;
-      scrollbar-color: var(--color-xibo-blue-300) var(--color-xibo-blue-900);
-    }
-    .dark .custom-scrollbar {
-      scrollbar-color: var(--color-xibo-burnt-sienna-800)
-        var(--color-xibo-burnt-sienna-200);
+      scrollbar-color: var(--x-scrollbar-thumb) transparent;
     }
     .custom-scrollbar-inset {
       padding-inline: 1.25rem;
@@ -170,7 +182,7 @@ html[data-theme='rgaa'] {
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: color-mix(in srgb, var(--color-xibo-blue-500) 70%, transparent);
+    background-color: color-mix(in srgb, var(--x-scrollbar-thumb) 70%, transparent);
     border: 4px solid transparent;
     background-clip: padding-box;
     border-radius: 9999px;
@@ -180,18 +192,7 @@ html[data-theme='rgaa'] {
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     border-width: 1px;
-    background-color: var(--color-xibo-blue-400);
-  }
-
-  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: color-mix(
-      in srgb,
-      var(--color-xibo-burnt-sienna-700) 70%,
-      transparent
-    );
-  }
-  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-xibo-burnt-sienna-600);
+    background-color: var(--x-scrollbar-thumb-hover);
   }
 }
 
