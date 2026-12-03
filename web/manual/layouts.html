@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layouts — Manuel CAMPIX</title>
+<link rel="stylesheet" href="manuel.css">
+</head>
+<body>
+
+<header class="site">
+  <span class="mark" aria-hidden="true">CX</span>
+  <strong>CAMPIX</strong>
+  <span class="crumb">Manuel &gt; Layouts</span>
+</header>
+
+<main>
+  <a class="back" href="index.html">← Sommaire</a>
+  <h1>Layouts</h1>
+  <p class="lead">Un layout est une mise en page composée de régions dans lesquelles
+  sont placés des widgets (médias, textes, flux de données).</p>
+
+  <h2>Créer un layout</h2>
+  <ol class="steps">
+    <li>Depuis la vue Layouts, cliquer sur « Nouveau layout » et saisir un nom parlant
+    (gare, usages, version).</li>
+    <li>Définir les régions : principal, bandeau, ticker. Chaque région a une position,
+    une taille et une durée de rotation.</li>
+    <li>Glisser les widgets depuis la bibliothèque de médias vers une région.</li>
+    <li>Enregistrer : le layout passe en brouillon.</li>
+  </ol>
+
+  <h2>Valider un layout</h2>
+  <p>Un layout en brouillon n'est pas diffusé. Le bouton « Valider le layout » le rend
+  éligible à la diffusion ; la validation est visible depuis la vue Écrans via l'état
+  du layout. Un layout validé peut être repassé en brouillon à tout moment.</p>
+
+  <h2>Statuts</h2>
+  <table>
+    <thead><tr><th>Statut</th><th>Signification</th></tr></thead>
+    <tbody>
+      <tr><td>Diffusé</td><td>Layout validé, utilisé par au moins un écran.</td></tr>
+      <tr><td>Brouillon</td><td>Modifications non validées, non diffusées.</td></tr>
+      <tr><td>Bloquant</td><td>Layout en erreur : corriger avant diffusion.</td></tr>
+    </tbody>
+  </table>
+
+  <footer class="page">
+    <a class="back" href="ecrans.html">← Écrans</a>
+    <a href="campagnes.html">Suivant : Campagnes →</a>
+  </footer>
+</main>
+
+</body>
+</html>

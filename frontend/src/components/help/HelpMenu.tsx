@@ -126,7 +126,7 @@ export default function HelpMenu({ placement = 'top-end', renderTrigger }: MenuT
               ref={refs.setFloating}
               style={floatingStyles}
               {...getFloatingProps()}
-              className="z-50 flex max-h-[calc(100vh-6.25rem)] w-105 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-xl outline outline-gray-200 border-gray-200 bg-white shadow-lg"
+              className="help-popover z-50 flex max-h-[calc(100vh-6.25rem)] w-105 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-xl outline outline-gray-200 border-gray-200 bg-white shadow-lg"
               role="dialog"
               aria-label={t('Help Centre')}
             >

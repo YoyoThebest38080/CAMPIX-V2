@@ -40,7 +40,9 @@ interface HelpMainPanelProps {
   extraResources?: ReactNode;
 }
 
-const TRAINING_URL = 'https://xibosignage.com/training';
+// Guides CAMPIX — SharePoint DSNU (remplace la formation Xibo).
+const TRAINING_URL =
+  'https://sncf.sharepoint.com/sites/Offrecrand%27information/SitePages/Comment-%C3%A7a-marche-Campix--.aspx';
 
 export default function HelpMainPanel({
   appName,

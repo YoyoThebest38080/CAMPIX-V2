@@ -1,0 +1,114 @@
+/* Manuel utilisateur CAMPIX — style industriel du référentiel (bordures 1px, rayons 6-8px). */
+:root {
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --primary-bg: #0f172a;
+  --primary-text: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+header.site {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header.site .mark {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+header.site strong { font-size: 15px; }
+header.site span.crumb { color: var(--text-muted); font-size: 13px; }
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1 { font-size: 26px; margin: 0 0 6px; }
+h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 14px; border-top: 1px solid var(--border); }
+h3 { font-size: 15.5px; margin: 20px 0 6px; }
+p.lead { color: var(--text-muted); margin: 0 0 18px; }
+
+nav.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 18px 0;
+}
+
+nav.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+nav.toc a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border); }
+nav.toc a:hover { border-bottom-color: var(--text); }
+nav.toc .desc { color: var(--text-muted); font-weight: 400; font-size: 13.5px; }
+
+ol.steps, ul.list { padding-left: 22px; }
+ol.steps li, ul.list li { margin-bottom: 6px; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  background: var(--surface);
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+th { background: var(--surface-2); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.note {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--text);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+footer.page {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+footer.page a { color: var(--text); font-weight: 600; }
+a.back { color: var(--text-muted); text-decoration: none; font-size: 13.5px; }
+a.back:hover { color: var(--text); }

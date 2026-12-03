@@ -85,4 +85,96 @@ class Help extends Base
             'links' => $links,
         ]);
     }
+
+    /**
+     * Feedback du centre d'aide : envoi par email à la boîte DSNU.
+     *
+     * Remplace l'envoi au service Xibo (api.xibosignage.com) : le formulaire
+     * « Aidez-nous à nous améliorer » poste ici, en multipart (champs + fichiers).
+     *
+     * @return ResponseInterface|Response
+     * @throws \Xibo\Exception\GeneralException si l'envoi échoue
+     */
+    public function feedback(Request $request, Response $response): ResponseInterface|Response
+    {
+        $sanitizer = $this->getSanitizer($request->getParsedBody());
+        $userName = $sanitizer->getString('userName');
+        $email = $sanitizer->getString('email');
+        $message = $sanitizer->getString('message');
+        $accountId = $sanitizer->getString('accountId');
+        $pageUrl = $sanitizer->getString('pageUrl');
+
+        if ($userName === null || $userName === '' || $message === null || $message === '') {
+            throw new \InvalidArgumentException(__('Missing name or message'), 'feedback');
+        }
+
+        // Adresse de destination du feedback (boîte fonctionnelle DSNU).
+        $mailTo = 'Ecran.information@sncf.fr';
+
+        $mailFrom = $this->getConfig()->getSetting('mail_from');
+        if ($mailFrom == '') {
+            throw new \InvalidArgumentException(
+                __('Sending email address in CMS Settings is not configured'),
+                'mail_from'
+            );
+        }
+
+        $mail = new \PHPMailer\PHPMailer\PHPMailer();
+        $mail->CharSet = 'UTF-8';
+        $mail->Encoding = 'base64';
+        $mail->From = $mailFrom;
+        $msgFromName = $this->getConfig()->getSetting('mail_from_name');
+        if ($msgFromName != null) {
+            $mail->FromName = $msgFromName;
+        }
+
+        $mail->Subject = '[CAMPIX] Retour utilisateur — ' . $userName;
+        $mail->addAddress($mailTo);
+        if ($email != '') {
+            $mail->addReplyTo($email, $userName);
+        }
+        $mail->isHTML(true);
+        $mail->Body = $this->renderTemplateToString('email-template', [
+            'config' => $this->getConfig(),
+            'subject' => $mail->Subject,
+            'body' => '<p><strong>' . __('Name') . ' :</strong> ' . htmlspecialchars($userName) . '</p>'
+                . '<p><strong>' . __('Email') . ' :</strong> ' . htmlspecialchars((string)$email) . '</p>'
+                . '<p><strong>Page :</strong> ' . htmlspecialchars((string)$pageUrl) . '</p>'
+                . '<p><strong>Compte :</strong> ' . htmlspecialchars((string)$accountId) . '</p>'
+                . '<p><strong>' . __('Message') . ' :</strong></p>'
+                . '<p>' . nl2br(htmlspecialchars($message)) . '</p>',
+        ]);
+
+        // Pièces jointes (captures d'écran, PDF…) envoyées par le formulaire.
+        foreach ($request->getUploadedFiles() as $files) {
+            foreach ((is_array($files) ? $files : [$files]) as $file) {
+                if ($file === null || !($file instanceof \Psr\Http\Message\UploadedFileInterface)) {
+                    continue;
+                }
+                $mail->addStringAttachment(
+                    (string)$file->getStream(),
+                    $file->getClientFilename() ?? 'attachment'
+                );
+            }
+        }
+
+        // Dev mode : on journalise au lieu d'envoyer (pas de SMTP en dev).
+        if (\Xibo\Helper\Environment::isDevMode()) {
+            $this->getLog()->info('DEV MODE — feedback email for ' . $mailTo . ' from ' . $userName
+                . ' (' . $email . '): ' . substr($message, 0, 200));
+        } else {
+            if (!$mail->send()) {
+                throw new \Xibo\Exception\GeneralException(
+                    __('Unable to send the feedback email'),
+                    'feedback'
+                );
+            }
+        }
+
+        $this->getLog()->audit('User', $this->getUser()->userId, 'Feedback sent', [
+            'to' => $mailTo,
+        ]);
+
+        return $response->withJson(['success' => true]);
+    }
 }

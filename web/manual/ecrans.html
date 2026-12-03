@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écrans et diffusions — Manuel CAMPIX</title>
+<link rel="stylesheet" href="manuel.css">
+</head>
+<body>
+
+<header class="site">
+  <span class="mark" aria-hidden="true">CX</span>
+  <strong>CAMPIX</strong>
+  <span class="crumb">Manuel &gt; Écrans et diffusions</span>
+</header>
+
+<main>
+  <a class="back" href="index.html">← Sommaire</a>
+  <h1>Écrans et diffusions</h1>
+  <p class="lead">Vue principale d'exploitation : état de chaque lecteur, dernière
+  synchronisation et layout en diffusion.</p>
+
+  <h2>Bandeau de synthèse</h2>
+  <p>Quatre indicateurs résument le parc : nombre d'écrans déclarés, écrans en ligne,
+  écrans en alerte (synchronisation partielle ou en attente) et écrans hors ligne.</p>
+
+  <h2>Recherche et filtres</h2>
+  <ul class="list">
+    <li>La recherche porte sur le nom de l'écran, le lieu et le layout actif.</li>
+    <li>Les filtres de statut (Tous, Diffusé, Brouillon, Bloquant) réduisent la liste
+    aux écrans concernés.</li>
+  </ul>
+
+  <h2>Détail d'un écran</h2>
+  <ol class="steps">
+    <li>Cliquer sur une ligne du tableau (ou sur l'icône œil) pour ouvrir le panneau
+    de détail.</li>
+    <li>Le panneau affiche le statut, les informations du lecteur (version, adresse IP,
+    stockage, disponibilité) et le layout en diffusion.</li>
+    <li>Depuis ce panneau, valider le layout ou le repasser en brouillon, et demander
+    le redémarrage du lecteur.</li>
+  </ol>
+
+  <h2>Demander une synchronisation</h2>
+  <p>L'icône de synchronisation de chaque ligne envoie une demande au lecteur ; la
+  colonne « Dernière sync. » se met à jour après collecte du statut.</p>
+
+  <div class="note">Un écran dont le stockage dépasse 90 % est signalé en erreur :
+  purgez les médias obsolètes ou augmentez la capacité du lecteur.</div>
+
+  <footer class="page">
+    <a class="back" href="index.html">← Sommaire</a>
+    <a href="layouts.html">Suivant : Layouts →</a>
+  </footer>
+</main>
+
+</body>
+</html>

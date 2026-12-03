@@ -782,3 +782,53 @@ html[data-theme='rgaa'] .page-settings :is(.border-gray-100, .border-gray-200, .
 html[data-theme='rgaa'] .page-settings :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100) {
   background-color: #ffffff;
 }
+
+/* ------------------------------------------------------------------ *
+ * Centre d'aide (popin flottante, portail hors <main>) — classe
+ * help-popover posée sur le panneau ; textes déjà couverts par la
+ * passe générique, ici surfaces et survols.
+ * ------------------------------------------------------------------ */
+html[data-theme='dark'] .help-popover {
+  background-color: #1e293b;
+}
+
+html[data-theme='dark'] .help-popover :is(.bg-white, .bg-slate-50) {
+  background-color: #1e293b;
+}
+
+html[data-theme='dark'] .help-popover :is(.bg-gray-50, .bg-gray-100, .bg-gray-200) {
+  background-color: #26334b;
+}
+
+html[data-theme='dark'] .help-popover :is(.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover) {
+  background-color: #26334b;
+}
+
+html[data-theme='dark'] .help-popover .bg-blue-50 {
+  background-color: rgba(96, 165, 250, 0.14);
+}
+
+html[data-theme='dark'] .help-popover .bg-white\/70 {
+  background-color: rgba(15, 23, 42, 0.7);
+}
+
+html[data-theme='rgaa'] .help-popover {
+  background-color: #ffffff;
+}
+
+html[data-theme='rgaa'] .help-popover :is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-blue-50) {
+  background-color: #ffffff;
+}
+
+html[data-theme='rgaa'] .help-popover :is(.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover) {
+  background-color: #f0f0f0;
+}
+
+/* Survol du déclencheur d'aide dans la barre supérieure. */
+html[data-theme='dark'] .hover\:bg-blue-100:hover {
+  background-color: #26334b;
+}
+
+html[data-theme='rgaa'] .hover\:bg-blue-100:hover {
+  background-color: #f0f0f0;
+}
