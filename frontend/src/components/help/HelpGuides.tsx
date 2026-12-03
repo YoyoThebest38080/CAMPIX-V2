@@ -37,10 +37,19 @@ interface HelpGuidesProps {
 // Render markdown inline (no wrapping <p>) since summary is a single line of text.
 const markdownComponents = { p: 'span' } as const;
 
+// Les liens relatifs (ex. /manual/) sont résolus en URL absolue de l'instance :
+// le lien du manuel doit ouvrir l'outil complet, pas une adresse tronquée.
+function absoluteUrl(url: string): string {
+  if (url.startsWith('/')) {
+    return new URL(url, window.location.origin).toString();
+  }
+  return url;
+}
+
 function GuideLink({ title, url, summary }: { title: string; url: string; summary?: string }) {
   return (
     <a
-      href={url}
+      href={absoluteUrl(url)}
       target="_blank"
       rel="noopener noreferrer"
       className="block px-3 py-2 transition-colors hover:bg-gray-50 cursor-pointer"

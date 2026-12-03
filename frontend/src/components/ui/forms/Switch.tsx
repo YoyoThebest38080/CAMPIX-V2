@@ -83,9 +83,11 @@ export default function Switch({
           disabled={disabled}
           onClick={() => onChange(!checked)}
           className={twMerge(
-            'relative inline-flex border p-0.5 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-xibo-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+            'relative inline-flex border p-0.5 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
             size === 'sm' ? 'h-6.5 w-10' : 'h-9.5 w-15.5',
-            checked ? 'bg-xibo-blue-100 border-xibo-blue-300' : 'bg-gray-100 border-gray-300',
+            checked
+              ? 'bg-green-100 border-green-400 dark:bg-green-950 dark:border-green-500'
+              : 'bg-gray-100 border-gray-300 dark:bg-neutral-700 dark:border-neutral-500',
           )}
         >
           <span
@@ -94,8 +96,11 @@ export default function Switch({
               mounted && 'transition-all duration-200 ease-in-out',
               size === 'sm' ? 'h-5 w-5' : 'h-8 w-8',
               checked
-                ? twMerge(size === 'sm' ? 'translate-x-3.5' : 'translate-x-6', 'bg-xibo-blue-600')
-                : 'translate-x-0 bg-gray-200 border-xibo-blue-200 border',
+                ? twMerge(
+                    size === 'sm' ? 'translate-x-3.5' : 'translate-x-6',
+                    'bg-green-600 dark:bg-green-500',
+                  )
+                : 'translate-x-0 bg-gray-200 border-gray-300 border dark:bg-neutral-900 dark:border-neutral-500',
             )}
           >
             {checked ? (
@@ -112,7 +117,7 @@ export default function Switch({
               <svg
                 className={twMerge(
                   size === 'sm' ? 'h-2.5 w-2.5' : 'h-3.5 w-3.5',
-                  'text-xibo-blue-500',
+                  'text-gray-500 dark:text-neutral-300',
                 )}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -128,7 +133,7 @@ export default function Switch({
           <span
             className={twMerge(
               'text-sm font-medium',
-              checked ? 'text-xibo-blue-600' : 'text-gray-400',
+              checked ? 'text-green-700 dark:text-green-400' : 'text-gray-400',
             )}
           >
             {t('On')}

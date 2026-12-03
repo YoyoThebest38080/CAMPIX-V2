@@ -347,7 +347,7 @@ class ConfigService implements ConfigServiceInterface
         $this->themeConfig = [
             'theme_name'     => 'Xibo Default Theme',
             'theme_title'    => 'Campix',
-            'app_name'       => 'Xibo',
+            'app_name'       => 'Campix',
             'theme_url'      => 'https://xibosignage.com',
             'cms_source_url'           => 'https://github.com/YoyoThebest38080/CAMPIX-V2',
             'about_text'               => null,

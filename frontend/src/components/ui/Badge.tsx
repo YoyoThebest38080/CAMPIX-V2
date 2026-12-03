@@ -127,7 +127,9 @@ export default function Badge({
   const statusIcon = icon ? STATUS_ICONS[type] : undefined;
 
   return (
-    <span className={twMerge(BASE_CLASSES, variantClasses, className)}>
+    <span
+      className={twMerge('x-badge', `x-badge-${type}`, BASE_CLASSES, variantClasses, className)}
+    >
       {statusIcon}
       {children}
     </span>

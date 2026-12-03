@@ -139,7 +139,7 @@ export default function SidebarFooter({ isCollapsed, contentHidden }: SidebarFoo
             title={isCollapsed ? displayName : undefined}
             className={`flex items-center gap-2.5 p-2 rounded-lg border border-(--sidebar-overlay-strong) cursor-pointer text-left hover:bg-(--sidebar-overlay) focus:outline-hidden ${isOpen ? 'bg-(--sidebar-overlay)' : ''} ${isCollapsed ? 'w-fit' : 'w-full'}`}
           >
-            <span className="flex size-9.5 shrink-0 items-center justify-center rounded-full bg-xibo-blue-100 text-sm font-semibold text-xibo-blue-800">
+            <span className="flex size-9.5 shrink-0 items-center justify-center rounded-full bg-(--x-icon-tile-bg) text-sm font-semibold text-(--x-icon-tile-fg)">
               {getUserInitials(user)}
             </span>
             {!contentHidden && (

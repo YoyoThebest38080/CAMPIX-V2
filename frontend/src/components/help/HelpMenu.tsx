@@ -105,7 +105,7 @@ export default function HelpMenu({ placement = 'top-end', renderTrigger }: MenuT
           type="button"
           aria-label={t('Help Centre')}
           aria-expanded={isOpen}
-          className="flex size-11.25 items-center justify-center rounded-full bg-xibo-blue-600 text-white shadow-lg transition-colors hover:bg-xibo-blue-700 cursor-pointer focus:outline-4 focus:outline-xibo-blue-500/25"
+          className="flex size-11.25 items-center justify-center rounded-full bg-(--x-btn-primary-bg) text-(--x-btn-primary-text) shadow-lg transition-colors hover:opacity-90 cursor-pointer focus:outline-4 focus:outline-(--x-focus-color)"
         >
           <span className="text-2xl">?</span>
         </button>

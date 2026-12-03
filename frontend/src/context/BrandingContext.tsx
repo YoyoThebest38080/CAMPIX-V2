@@ -35,8 +35,8 @@ const SIDEBAR_CONTRAST_ATTR = 'data-sidebar-contrast';
 // already branded per install (default vs WL).
 // faviconUrl below is only used as the collapsed-sidebar icon mark (SidebarHeader.tsx).
 const defaults: BrandingConfig = {
-  productName: 'Xibo Digital Signage',
-  appName: 'Xibo',
+  productName: 'Campix',
+  appName: 'Campix',
   logoUrl: '/brand/logo.svg',
   logoDarkUrl: '/brand/logo-dark.svg',
   faviconUrl: '/brand/logo-icon.svg',

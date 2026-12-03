@@ -229,8 +229,8 @@ function TiptapToolbar({ editor }: { editor: ReturnType<typeof useEditor> }) {
     twMerge(
       'p-1.5 rounded transition-colors cursor-pointer shrink-0',
       active
-        ? 'bg-xibo-blue-100 text-xibo-blue-600'
-        : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700',
+        ? 'bg-(--x-icon-tile-bg) text-(--x-icon-tile-fg)'
+        : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-neutral-700 hover:text-gray-700',
     );
 
   const selectClass =

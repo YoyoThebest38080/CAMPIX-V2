@@ -67,31 +67,23 @@ export default function HelpMainPanel({
 
       <HelpGuides links={links} landingPage={landingPage} isXiboThemed={isXiboThemed} />
 
-      {(isXiboThemed || extraResources) && (
-        <>
-          <HelpHeader title={t('Resources')} />
-          <div className="flex flex-col py-2">
-            {isXiboThemed && (
-              <HelpCard
-                icon={Smile}
-                title={t('Feedback')}
-                desc={t('Help us improve')}
-                onClick={onOpenFeedback}
-              />
-            )}
-            {extraResources}
-            {isXiboThemed && (
-              <HelpCard
-                icon={PlaySquare}
-                title={t('Training')}
-                desc={t('Access guides and tutorials')}
-                href={TRAINING_URL}
-                target="_blank"
-              />
-            )}
-          </div>
-        </>
-      )}
+      <HelpHeader title={t('Resources')} />
+      <div className="flex flex-col py-2">
+        <HelpCard
+          icon={Smile}
+          title={t('Feedback')}
+          desc={t('Help us improve')}
+          onClick={onOpenFeedback}
+        />
+        {extraResources}
+        <HelpCard
+          icon={PlaySquare}
+          title={t('Training')}
+          desc={t('Access guides and tutorials')}
+          href={TRAINING_URL}
+          target="_blank"
+        />
+      </div>
     </div>
   );
 }

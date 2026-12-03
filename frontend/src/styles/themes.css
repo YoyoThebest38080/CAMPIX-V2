@@ -43,6 +43,10 @@ html[data-theme='light'] {
 
   /* Icônes d'illustration (cartes du tableau de bord…). */
   --x-icon-fg: #0f172a;
+
+  /* Tuiles rondes porteuses d'une icône (en-têtes de rapports, modales…). */
+  --x-icon-tile-bg: #e2e8f0;
+  --x-icon-tile-fg: #0f172a;
 }
 
 html[data-theme='dark'] {
@@ -56,6 +60,10 @@ html[data-theme='dark'] {
 
   /* Icônes d'illustration (cartes du tableau de bord…). */
   --x-icon-fg: #f1f5f9;
+
+  /* Tuiles rondes porteuses d'une icône (en-têtes de rapports, modales…). */
+  --x-icon-tile-bg: #26334b;
+  --x-icon-tile-fg: #f1f5f9;
 }
 
 /* RGAA : contraste maximal, aucune information portée par la seule couleur. */
@@ -70,6 +78,10 @@ html[data-theme='rgaa'] {
 
   /* Icônes d'illustration (cartes du tableau de bord…). */
   --x-icon-fg: #000000;
+
+  /* Tuiles rondes porteuses d'une icône : blanc/noir, contour marqué. */
+  --x-icon-tile-bg: #ffffff;
+  --x-icon-tile-fg: #000000;
 }
 
 /* Focus clavier renforcé sur toute l'application. */
@@ -891,6 +903,18 @@ html[data-theme='rgaa'] .event-badge {
 
 html[data-theme='rgaa'] .event-badge:is(.text-red-800, .text-teal-800, .text-gray-800, .text-blue-800) {
   color: #000000;
+}
+
+/* Badges de statut (type d'évènement en Planification, états dans les tableaux) :
+   le RGAA impose noir/blanc avec contour marqué, quel que soit le type. */
+html[data-theme='rgaa'] .x-badge {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+html[data-theme='rgaa'] .x-badge svg {
+  stroke: #000000;
 }
 
 /* ------------------------------------------------------------------ *

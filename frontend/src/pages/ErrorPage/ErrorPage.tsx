@@ -82,7 +82,7 @@ export default function ErrorPage() {
   return (
     <BrandingProvider>
       <section className="flex min-h-screen flex-col items-center justify-center gap-3 text-center">
-        <div className="inline-flex justify-center items-center size-15.5 rounded-full bg-xibo-blue-100 text-xibo-blue-800 border-7 border-xibo-blue-50">
+        <div className="inline-flex justify-center items-center size-15.5 rounded-full bg-(--x-icon-tile-bg) text-(--x-icon-tile-fg) border-7 border-(--x-icon-tile-bg)">
           <AlertTriangle className="shrink-0 size-6" />
         </div>
 

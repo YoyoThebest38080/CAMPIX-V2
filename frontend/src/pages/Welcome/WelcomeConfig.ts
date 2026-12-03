@@ -45,7 +45,6 @@ export interface ServiceCard {
     to: string;
     isExternal?: boolean;
     variant?: 'primary' | 'secondary' | 'link';
-    xiboOnly?: boolean;
   }[];
   videoLinks: VideoLink[];
 }
@@ -55,7 +54,6 @@ export interface ResourceCard {
   descriptionKey: string;
   iconName: string;
   icon: LucideIcon;
-  xiboOnly?: boolean;
   links: {
     labelKey: string;
     url: string;
@@ -76,10 +74,9 @@ export const SERVICE_CARDS: ServiceCard[] = [
       { labelKey: 'Get Started', to: '/displays/all-displays', variant: 'primary' },
       {
         labelKey: 'Learn More',
-        to: 'https://xibosignage.com/manual/en/displays',
+        to: '/manual/ecrans.html',
         isExternal: true,
         variant: 'link',
-        xiboOnly: true,
       },
     ],
     videoLinks: [{ id: 'ZFpgArKZgU8', title: 'What is a Display?' }],
@@ -96,10 +93,9 @@ export const SERVICE_CARDS: ServiceCard[] = [
       { labelKey: 'Schedule Content', to: '/schedule/events', variant: 'secondary' },
       {
         labelKey: 'Learn More',
-        to: 'https://xibosignage.com/manual/en/getting_started_showing_an_image',
+        to: '/manual/premiers-pas-image.html',
         isExternal: true,
         variant: 'link',
-        xiboOnly: true,
       },
     ],
     videoLinks: [
@@ -124,10 +120,9 @@ export const SERVICE_CARDS: ServiceCard[] = [
       { labelKey: 'Get Started', to: '/library/playlists', variant: 'primary' },
       {
         labelKey: 'Learn More',
-        to: 'https://xibosignage.com/manual/en/getting_started_showing_a_playlist',
+        to: '/manual/premiers-pas-playlist.html',
         isExternal: true,
         variant: 'link',
-        xiboOnly: true,
       },
     ],
     videoLinks: [{ id: '2yLj4C1-zhA', title: 'How to create a Playlist and show on Displays' }],
@@ -143,10 +138,9 @@ export const SERVICE_CARDS: ServiceCard[] = [
       { labelKey: 'Get Started', to: '/design/layout', variant: 'primary' },
       {
         labelKey: 'Learn More',
-        to: 'https://xibosignage.com/manual/en/layouts_editor',
+        to: '/manual/layouts.html',
         isExternal: true,
         variant: 'link',
-        xiboOnly: true,
       },
     ],
     videoLinks: [{ id: '4cB0YpLqYtc', title: 'Layout Editor Overview' }],
@@ -162,10 +156,9 @@ export const SERVICE_CARDS: ServiceCard[] = [
       { labelKey: 'Get Started', to: '/schedule/events', variant: 'primary' },
       {
         labelKey: 'Learn More',
-        to: 'https://xibosignage.com/manual/en/simple_scheduling',
+        to: '/manual/planification.html',
         isExternal: true,
         variant: 'link',
-        xiboOnly: true,
       },
     ],
     videoLinks: [
@@ -174,7 +167,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
   },
 ];
 
-// Resource/help cards at the bottom
+// Resource/help cards at the bottom (ressources Campix)
 export const RESOURCE_CARDS: ResourceCard[] = [
   {
     titleKey: 'Documentation',
@@ -182,31 +175,25 @@ export const RESOURCE_CARDS: ResourceCard[] = [
       "Our documentation is there to help you at every turn. It's updated regularly to reflect changes and additions to the platform, and so it's a valuable reference tool for all users.",
     iconName: 'documentation',
     icon: BookOpen,
-    xiboOnly: true,
-    links: [
-      { labelKey: 'User Manual', url: 'https://xibosignage.com/docs' },
-      { labelKey: 'Admin', url: 'https://docs.xibosignage.com/', superAdminOnly: true },
-      {
-        labelKey: 'Developer',
-        url: 'https://docs.xibosignage.com/developer',
-        superAdminOnly: true,
-      },
-    ],
+    links: [{ labelKey: 'User Manual', url: '/manual/index.html' }],
   },
   {
     titleKey: 'Training',
     descriptionKey: 'A collection of training videos to help new users get started.',
     iconName: 'training',
     icon: PlayCircle,
-    xiboOnly: true,
-    links: [{ labelKey: 'New User Training', url: 'https://xibosignage.com/training' }],
+    links: [
+      {
+        labelKey: 'Access guides and tutorials',
+        url: 'https://sncf.sharepoint.com/sites/Offrecrand%27information/SitePages/Comment-%C3%A7a-marche-Campix--.aspx',
+      },
+    ],
   },
   {
     titleKey: 'Help',
     descriptionKey: 'We are here to help! All the support you are looking for, at your fingertips.',
     iconName: 'help',
     icon: CircleHelp,
-    xiboOnly: true,
-    links: [{ labelKey: 'Help Centre', url: 'https://xibosignage.com/install-upgrade#install' }],
+    links: [{ labelKey: 'Email us', url: 'mailto:Ecran.information@sncf.fr' }],
   },
 ];

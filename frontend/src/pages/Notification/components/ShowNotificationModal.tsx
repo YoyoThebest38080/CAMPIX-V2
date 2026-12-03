@@ -98,8 +98,8 @@ export default function ShowNotificationModal({
     >
       <div className="flex flex-col items-center gap-4 p-8">
         {/* Bell icon header */}
-        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-xibo-blue-100">
-          <Bell size={24} className="text-xibo-blue-600" />
+        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-(--x-icon-tile-bg)">
+          <Bell size={24} className="text-(--x-icon-tile-fg)" />
         </div>
 
         <p className="text-lg font-bold text-gray-600 text-center">{notification.subject}</p>

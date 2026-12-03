@@ -91,7 +91,7 @@ function ReportCardBase({
     >
       <div
         className={
-          'flex h-11.5 w-11.5 items-center justify-center rounded-full bg-xibo-blue-100 text-xibo-blue-800'
+          'flex h-11.5 w-11.5 items-center justify-center rounded-full bg-(--x-icon-tile-bg) text-(--x-icon-tile-fg)'
         }
       >
         <Icon size={24} />

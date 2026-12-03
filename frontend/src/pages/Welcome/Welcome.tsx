@@ -35,6 +35,10 @@ import { markWelcomeSeen } from '@/services/welcomeApi';
 import { UserType } from '@/types/user';
 import { hasFeature } from '@/utils/permissions';
 
+// Guides CAMPIX — SharePoint DSNU.
+const TRAINING_URL =
+  'https://sncf.sharepoint.com/sites/Offrecrand%27information/SitePages/Comment-%C3%A7a-marche-Campix--.aspx';
+
 export default function Welcome() {
   const { t } = useTranslation();
   const { user } = useUserContext();
@@ -61,7 +65,7 @@ export default function Welcome() {
 
   // Filter resource cards (some are Xibo-branded only)
   const isXiboThemed = user?.branding?.appName === 'Xibo';
-  const visibleResourceCards = RESOURCE_CARDS.filter((card) => !card.xiboOnly || isXiboThemed);
+  const visibleResourceCards = RESOURCE_CARDS;
 
   const openVideoModal = (videos: VideoLink[]) => {
     if (videos.length > 0) {
@@ -70,27 +74,25 @@ export default function Welcome() {
   };
 
   const renderServiceCardLinks = (card: ServiceCard) => {
-    return card.links
-      .filter((link) => !link.xiboOnly || isXiboThemed)
-      .map((link) => {
-        const variant = link.variant ?? 'primary';
+    return card.links.map((link) => {
+      const variant = link.variant ?? 'primary';
 
-        if (link.isExternal) {
-          return (
-            <a key={link.labelKey} href={link.to} target="_blank" rel="noopener noreferrer">
-              <Button variant={variant} rightIcon={variant === 'link' ? ArrowRight : undefined}>
-                {t(link.labelKey)}
-              </Button>
-            </a>
-          );
-        }
-
+      if (link.isExternal) {
         return (
-          <Link key={link.to} to={link.to}>
-            <Button variant={variant}>{t(link.labelKey)}</Button>
-          </Link>
+          <a key={link.labelKey} href={link.to} target="_blank" rel="noopener noreferrer">
+            <Button variant={variant} rightIcon={variant === 'link' ? ArrowRight : undefined}>
+              {t(link.labelKey)}
+            </Button>
+          </a>
         );
-      });
+      }
+
+      return (
+        <Link key={link.to} to={link.to}>
+          <Button variant={variant}>{t(link.labelKey)}</Button>
+        </Link>
+      );
+    });
   };
 
   return (
@@ -100,7 +102,7 @@ export default function Welcome() {
         <div className="flex flex-col items-center max-w-234.5 mx-auto">
           <h2 className="mb-1 text-3xl font-bold text-gray-900">
             {t('Welcome to the {{appName}} CMS', {
-              appName: user?.branding?.appName ?? 'Xibo',
+              appName: user?.branding?.appName ?? 'Campix',
             })}
           </h2>
           <p className="text-gray-600">
@@ -109,20 +111,12 @@ export default function Welcome() {
             )}
           </p>
           <div className="flex gap-2 mt-5">
-            {isXiboThemed && (
-              <>
-                <a href="https://docs.xibosignage.com" target="_blank" rel="noopener noreferrer">
-                  <Button variant="primary">{t('Documentation')}</Button>
-                </a>
-                <a
-                  href="https://xibosignage.com/training"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button variant="secondary">{t('Training')}</Button>
-                </a>
-              </>
-            )}
+            <a href="/manual/index.html" target="_blank" rel="noopener noreferrer">
+              <Button variant="primary">{t('Documentation')}</Button>
+            </a>
+            <a href={TRAINING_URL} target="_blank" rel="noopener noreferrer">
+              <Button variant="secondary">{t('Training')}</Button>
+            </a>
           </div>
         </div>
       </section>
@@ -178,8 +172,8 @@ export default function Welcome() {
                 key={card.titleKey}
                 className="flex flex-col rounded-lg border border-gray-200 bg-white p-5"
               >
-                <div className="mb-3 flex h-11.5 w-11.5 items-center justify-center rounded-lg bg-teal-100">
-                  <Icon className="h-6 w-6 text-teal-800" strokeWidth={1} />
+                <div className="mb-3 flex h-11.5 w-11.5 items-center justify-center rounded-lg bg-(--x-icon-tile-bg)">
+                  <Icon className="h-6 w-6 text-(--x-icon-tile-fg)" strokeWidth={1} />
                 </div>
                 <h3 className="mb-2 text-md font-bold text-gray-800">{t(card.titleKey)}</h3>
                 <p className="mb-4 flex-1 text-sm text-gray-800">{t(card.descriptionKey)}</p>

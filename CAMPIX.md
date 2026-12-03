@@ -137,6 +137,36 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Onzième passe retours : marque Campix sur /welcome, manuel lié, icônes et interrupteurs thématisés
+
+1. **Nom « Campix » partout** — la valeur par défaut de `app_name` passe de « Xibo » à « Campix »
+   (`lib/Service/ConfigService.php`, `lib/Controller/User.php`, `BrandingContext`). Conséquences :
+   le titre de /welcome affiche « Bienvenue dans le CMS Campix », les vidéos YouTube Xibo et la
+   carte Canva restent masquées, et les cartes « Formation » (SharePoint DSNU) / « Retours » du
+   panneau d'aide sont désormais affichées sans condition de marque.
+2. **Liens manuel locaux sur /welcome** — les 5 liens « En savoir plus » pointent vers le manuel
+   local : Écrans → `ecrans.html`, Layouts → `layouts.html`, Planification → `planification.html`,
+   et deux nouveaux tutoriels traduits en français : `premiers-pas-image.html` (importer une image,
+   composer, valider, planifier) et `premiers-pas-playlist.html` (créer une playlist, l'intégrer,
+   la diffuser), ajoutés au sommaire du manuel. Les 3 cartes ressources pointent vers les
+   ressources Campix (manuel local, SharePoint DSNU, courriel Ecran.information@sncf.fr).
+3. **Lien « Manuel de l'utilisateur » du panneau d'aide** — les liens relatifs du panneau sont
+   résolus en URL absolue de l'instance (`HelpGuides.absoluteUrl`) : plus de lien tronqué.
+4. **Tuiles d'icônes thématisées** — nouveaux tokens `--x-icon-tile-bg/--x-icon-tile-fg`
+   (thèmes clair/sombre/RGAA) appliqués aux pastilles rondes : en-tête des rapports, cloche de
+   notification, pages 404/erreur, avatar du menu utilisateur, déclencheur d'aide, chips de
+   notification, icônes des cartes /welcome. Plus de fond bleu en dur.
+5. **Badges de statut et RGAA** — classe stable `x-badge` sur le composant `Badge` + règle RGAA
+   noir/blanc à contour 2px : la colonne « Type d'événement » de Planification (et tous les
+   badges de tableau) suivent le thème RGAA.
+6. **Interrupteurs (Switch) verts quand activés** — le composant partagé passe en vert thème-aware
+   (piste + curseur + libellé « Activé », variantes sombres), visible dans
+   Administration/Settings et partout ailleurs.
+
+Vérifications : php -l OK (ConfigService, User), tsc OK, eslint OK, build OK, 528 tests vitest
+verts sur les composants touchés, `web/app` resynchronisé, manuel local servi (200 sur les 2
+nouvelles pages), traductions fr régénérées (`Email us` → « Nous écrire »).
+
 ### 03/12/2026 — Retours vérification : titre Campix, mire traduite, popins et icônes thématisées
 
 Dixième passe de corrections après vérification de l'utilisateur.
