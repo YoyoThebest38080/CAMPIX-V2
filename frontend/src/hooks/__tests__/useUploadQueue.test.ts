@@ -32,6 +32,7 @@ vi.mock('@/services/mediaApi', () => ({
   updateMedia: vi.fn(),
   uploadMediaFromUrl: vi.fn(),
   uploadThumbnail: vi.fn(),
+  detectMediaDuration: vi.fn().mockResolvedValue(0),
 }));
 
 const first = (queue: UploadItem[]): UploadItem => queue[0]!;

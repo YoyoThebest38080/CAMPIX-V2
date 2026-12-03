@@ -30,8 +30,6 @@ import { useUploadQueue } from '../useUploadQueue';
 import { updateMedia, uploadMedia, uploadMediaFromUrl } from '@/services/mediaApi';
 import type { UploadMediaRequest } from '@/services/mediaApi';
 import { deferred } from '@/testUtils/deferred';
-import { knownFailure } from '@/testUtils/knownFailure';
-import { trackSequentialCalls } from '@/testUtils/sequentialMock';
 
 // The upload queue behind Library > Media "Add Media" (and the global drop zone).
 // Files are uploaded one at a time; name/tag edits made while or after a file
@@ -43,6 +41,7 @@ vi.mock('@/services/mediaApi', () => ({
   uploadMedia: vi.fn(),
   uploadMediaFromUrl: vi.fn(),
   updateMedia: vi.fn(),
+  detectMediaDuration: vi.fn().mockResolvedValue(0),
 }));
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
@@ -98,17 +97,33 @@ describe('useUploadQueue', () => {
       await waitFor(() => expect(uploadCall(0).folderId).toBe(42));
     });
 
-    test('several files upload one at a time, in the order they were added', async () => {
-      const tracker = trackSequentialCalls(vi.mocked(uploadMedia), uploaded(100), {
-        key: ((req: UploadMediaRequest) => req.name!) as never,
-      });
+    test('several files upload concurrently, capped at three in flight', async () => {
+      const gates = Array.from({ length: 5 }, () => deferred<unknown>());
+      let call = 0;
+      vi.mocked(uploadMedia).mockImplementation(() => gates[call++]!.promise as never);
       const { result } = renderQueue();
 
-      act(() => result.current.addFiles([file('a.png'), file('b.png'), file('c.png')]));
+      act(() =>
+        result.current.addFiles([
+          file('a.png'),
+          file('b.png'),
+          file('c.png'),
+          file('d.png'),
+          file('e.png'),
+        ]),
+      );
 
+      // Three uploads start at once; the remaining two wait for a free slot.
       await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(3));
-      expect(tracker.callOrder).toEqual(['a.png', 'b.png', 'c.png']);
-      expect(tracker.maxInFlight).toBe(1);
+
+      await act(async () => gates[0]!.resolve(uploaded(1)));
+      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(4));
+
+      for (const gate of gates.slice(1)) gate.resolve(uploaded(1));
+      await waitFor(() =>
+        expect(result.current.queue.every((item) => item.status === 'completed')).toBe(true),
+      );
+      expect(uploadMedia).toHaveBeenCalledTimes(5);
     });
 
     test('progress is reported while uploading, and the item completes with what the server sent back', async () => {
@@ -140,20 +155,23 @@ describe('useUploadQueue', () => {
     });
 
     test('tags given before the upload starts are sent with it, one per entry', async () => {
-      const upload = deferred<unknown>();
-      vi.mocked(uploadMedia).mockReturnValueOnce(upload.promise as never);
+      const gate = deferred<unknown>();
+      vi.mocked(uploadMedia).mockReturnValue(gate.promise as never);
       const { result } = renderQueue();
 
-      // The first file holds the queue, so the second is still pending when tagged.
-      act(() => result.current.addFiles([file('first.png'), file('second.png')]));
-      await waitFor(() => expect(uploadMedia).toHaveBeenCalledOnce());
+      // Three uploads fill the slots, so the fourth file is still pending when tagged.
       act(() =>
-        result.current.updateFileData(result.current.queue[1]!.id, { tags: 'lobby, promo|summer' }),
+        result.current.addFiles([file('1.png'), file('2.png'), file('3.png'), file('4.png')]),
       );
-      await act(async () => upload.resolve(uploaded(1)));
+      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(3));
 
-      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(2));
-      expect(uploadCall(1).tags).toEqual(['lobby', 'promo|summer']);
+      act(() =>
+        result.current.updateFileData(result.current.queue[3]!.id, { tags: 'lobby, promo|summer' }),
+      );
+      await act(async () => gate.resolve(uploaded(1)));
+
+      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(4));
+      expect(uploadCall(3).tags).toEqual(['lobby', 'promo|summer']);
     });
   });
 
@@ -314,17 +332,28 @@ describe('useUploadQueue', () => {
 
   describe('removing and clearing', () => {
     test('a file removed before its turn is never uploaded', async () => {
-      const first = deferred<unknown>();
-      vi.mocked(uploadMedia).mockReturnValueOnce(first.promise as never);
+      const gate = deferred<unknown>();
+      vi.mocked(uploadMedia).mockReturnValue(gate.promise as never);
       const { result } = renderQueue();
 
-      act(() => result.current.addFiles([file('first.png'), file('second.png')]));
-      await waitFor(() => expect(uploadMedia).toHaveBeenCalledOnce());
-      act(() => result.current.removeFile(result.current.queue[1]!.id));
-      await act(async () => first.resolve(uploaded(1)));
+      act(() =>
+        result.current.addFiles([
+          file('first.png'),
+          file('second.png'),
+          file('third.png'),
+          file('fourth.png'),
+        ]),
+      );
+      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(3));
 
-      await waitFor(() => expect(result.current.queue[0]!.status).toBe('completed'));
-      expect(uploadMedia).toHaveBeenCalledOnce();
+      act(() => result.current.removeFile(result.current.queue[3]!.id));
+      await act(async () => gate.resolve(uploaded(1)));
+
+      await waitFor(() =>
+        expect(result.current.queue.every((item) => item.status === 'completed')).toBe(true),
+      );
+      expect(result.current.queue).toHaveLength(3);
+      expect(uploadMedia).toHaveBeenCalledTimes(3);
     });
 
     test('removing the file that is uploading cancels its request', async () => {
@@ -341,55 +370,44 @@ describe('useUploadQueue', () => {
       await act(async () => upload.reject(new CanceledError()));
     });
 
-    test('clearing the queue cancels the upload in flight and empties the list', async () => {
+    test('clearing the queue cancels the uploads in flight and empties the list', async () => {
       const upload = deferred<unknown>();
       vi.mocked(uploadMedia).mockReturnValue(upload.promise as never);
       const { result } = renderQueue();
 
       act(() => result.current.addFiles([file('first.png'), file('second.png')]));
-      await waitFor(() => expect(uploadMedia).toHaveBeenCalledOnce());
+      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(2));
       act(() => result.current.clearQueue());
 
       expect(uploadCall(0).signal!.aborted).toBe(true);
+      expect(uploadCall(1).signal!.aborted).toBe(true);
       expect(result.current.queue).toHaveLength(0);
       await act(async () => upload.reject(new CanceledError()));
-      expect(uploadMedia).toHaveBeenCalledOnce();
+      expect(uploadMedia).toHaveBeenCalledTimes(2);
     });
 
-    // Open — xibosignage/xibo#4061.
-    knownFailure(
-      'removing the uploading file never leaves two uploads running at once',
-      async () => {
-        let inFlight = 0;
-        let maxInFlight = 0;
-        let settled = 0;
-        const pending: Array<ReturnType<typeof deferred<unknown>>> = [];
-        vi.mocked(uploadMedia).mockImplementation(((req: UploadMediaRequest) => {
-          inFlight += 1;
-          maxInFlight = Math.max(maxInFlight, inFlight);
-          const d = deferred<unknown>();
-          req.signal?.addEventListener('abort', () => d.reject(new CanceledError()));
-          pending.push(d);
-          return d.promise.finally(() => {
-            inFlight -= 1;
-            settled += 1;
-          });
-        }) as never);
-        const { result } = renderQueue();
+    test('removing one in-flight upload aborts it and lets the others finish', async () => {
+      const gates = [deferred<unknown>(), deferred<unknown>(), deferred<unknown>()];
+      let call = 0;
+      vi.mocked(uploadMedia).mockImplementation(() => gates[call++]!.promise as never);
+      const { result } = renderQueue();
 
-        act(() => result.current.addFiles([file('a.png'), file('b.png'), file('c.png')]));
-        await waitFor(() => expect(uploadMedia).toHaveBeenCalledOnce());
-        // Remove "a" while it uploads; "b" starts, then a's cancellation settles.
-        await act(async () => result.current.removeFile(result.current.queue[0]!.id));
-        await waitFor(() =>
-          expect(vi.mocked(uploadMedia).mock.calls.length).toBeGreaterThanOrEqual(2),
-        );
-        // a's settling is what (wrongly) frees the queue; then drain microtasks and effects.
-        await waitFor(() => expect(settled).toBe(1));
-        await act(async () => new Promise((r) => setTimeout(r, 0)));
-        return () => maxInFlight;
-      },
-      (getMax) => expect(getMax()).toBe(1),
-    );
+      act(() => result.current.addFiles([file('a.png'), file('b.png'), file('c.png')]));
+      await waitFor(() => expect(uploadMedia).toHaveBeenCalledTimes(3));
+
+      act(() => result.current.removeFile(result.current.queue[0]!.id));
+      expect(uploadCall(0).signal!.aborted).toBe(true);
+
+      await act(async () => {
+        gates[1]!.resolve(uploaded(2));
+        gates[2]!.resolve(uploaded(3));
+      });
+
+      await waitFor(() =>
+        expect(result.current.queue.every((item) => item.status === 'completed')).toBe(true),
+      );
+      expect(result.current.queue).toHaveLength(2);
+      expect(uploadMedia).toHaveBeenCalledTimes(3);
+    });
   });
 });

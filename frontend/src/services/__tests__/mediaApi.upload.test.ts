@@ -24,13 +24,16 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { detectMediaDuration, uploadMedia } from '@/services/mediaApi';
-import { allRequests, installHttpStub, respondAlwaysWith, restoreHttpStub } from '@/testUtils/httpAdapter';
+import {
+  allRequests,
+  installHttpStub,
+  respondAlwaysWith,
+  restoreHttpStub,
+} from '@/testUtils/httpAdapter';
 
 const MB = 1024 * 1024;
 const uploadResponse = {
-  files: [
-    { name: 'video.mp4', mediaId: 7, duration: 12, retired: 0, enableStat: 'Inherit' },
-  ],
+  files: [{ name: 'video.mp4', mediaId: 7, duration: 12, retired: 0, enableStat: 'Inherit' }],
 };
 
 describe('uploadMedia', () => {
@@ -54,12 +57,12 @@ describe('uploadMedia', () => {
     });
 
     expect(allRequests()).toHaveLength(1);
-    const request = allRequests()[0];
+    const request = allRequests()[0]!;
     expect(request.path).toBe('/json/library');
     expect(request.headers.get('Content-Range')).toBeUndefined();
     expect(request.formData.get('folderId')).toBe('3');
     expect(request.formData.get('duration')).toBe('12');
-    expect(data.files[0].mediaId).toBe(7);
+    expect(data.files[0]!.mediaId).toBe(7);
   });
 
   test('a big file is sent in Content-Range chunks and returns the final response', async () => {
@@ -86,7 +89,7 @@ describe('uploadMedia', () => {
     const reported = onProgress.mock.calls.map((call) => call[0] as number);
     expect(reported[reported.length - 2]).toBeLessThanOrEqual(99);
     expect(reported[reported.length - 1]).toBe(100);
-    expect(data.files[0].mediaId).toBe(7);
+    expect(data.files[0]?.mediaId).toBe(7);
   });
 });
 

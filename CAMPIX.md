@@ -9,6 +9,13 @@ correspondant.
 
 ## 1. Gestion de l'obsolescence
 
+### 03/12/2026 — Mise à jour i18next 25.4.0 → 27.2.10 (S4)
+
+Migration majeure de `i18next` dans `frontend/` : l'ancienne version portait un avis de
+sécurité (GHSA-6jcc-5g8w-32mx, pollution de prototype). Après passage en v27 :
+`npm audit --omit=dev` revient à 0 vulnérabilité. `react-i18next` 15.7.4 reste compatible.
+Build, `tsc`, eslint et suite de tests frontend validés après migration.
+
 ### 01/12/2026 — Mise à jour des dépendances PHP (Composer) — commit `926348806`
 
 Objectif : éliminer les vulnérabilités connues signalées par `composer audit` (17 avis au départ, 0 restant).
@@ -61,6 +68,19 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 ---
 
 ## 2. Technique
+
+### 03/12/2026 — Tests de la file d'upload (M3)
+
+- Le mock de `@/services/mediaApi` dans les deux fichiers de tests de `useUploadQueue`
+  (`src/hooks/__tests__/useUploadQueue.test.ts` et `.test.tsx`) déclare désormais
+  `detectMediaDuration` (nouvellement appelé par le hook pour les médias audio/vidéo) —
+  son absence faisait échouer 11 tests.
+- Les tests du flux d'upload (`.test.tsx`) sont adaptés au téléversement parallèle
+  (3 fichiers simultanés) : plafonnement à 3 uploads en vol, tags saisis sur un fichier
+  en attente, suppression d'un fichier avant son tour, annulation des uploads en vol au
+  nettoyage de la file, suppression d'un upload en vol sans ré-upload résiduel.
+  Le `knownFailure` historique (xibosignage/xibo#4061, prémisse file séquentielle) est
+  remplacé par ce test. Total : 34 tests verts sur les deux fichiers.
 
 ### 03/12/2026 — Passe sécurité/maintenabilité : sessions durcies, PHPStan en CI, doc dev
 
