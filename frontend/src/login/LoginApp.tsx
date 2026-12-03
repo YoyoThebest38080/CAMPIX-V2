@@ -137,18 +137,17 @@ export function LoginApp() {
       <div className="login-theme-switch">
         <ThemeSwitcher labels={[t('themeLight'), t('themeDark'), t('themeHighContrast')]} />
       </div>
-      <LoginCard logoUrl={config.logoDarkUrl} supportUrl={config.supportUrl}>
+      <LoginCard>
         <div className="login-view-enter">{renderView()}</div>
       </LoginCard>
 
       {showAbout && <LoginAboutModal onClose={() => setShowAbout(false)} />}
 
       <p className="login-footer">
-        <span className="login-footer-badge">{config.version}</span>
         {!config.removeLicenceFromLogin && config.sourceUrl && (
           <>
-            <span className="login-footer-sep">|</span>
             <a href={config.sourceUrl}>{t('sourceLabel')}</a>
+            <span className="login-footer-sep">|</span>
           </>
         )}
         {!config.removeLicenceFromLogin && (

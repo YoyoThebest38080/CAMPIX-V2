@@ -46,23 +46,18 @@ describe('About content - default Xibo branding', () => {
     expect(fetch).toHaveBeenCalledWith('/about/config');
   });
 
-  test('shows the Xibo heading with the tagline', async () => {
+  test('shows the E-SNCF / DSNU heading', async () => {
     await renderAboutContent();
 
-    // Accessible-name computation trims the tagline's leading space.
-    const heading = screen.getByRole('heading', {
-      name: /^Xibo\s*- Simple\. Intuitive\. Impactful\. Secure\.$/,
-    });
-    expect(heading).toHaveTextContent('Xibo - Simple. Intuitive. Impactful. Secure.');
+    expect(screen.getByRole('heading', { name: 'E-SNCF / DSNU' })).toBeInTheDocument();
+    expect(screen.getByText(/plateforme de gestion des écrans/)).toBeInTheDocument();
   });
 
-  test('shows the Xibo Digital Signage line with a link to xibosignage.com', async () => {
+  test('the source project section credits Xibo with no xibosignage.com link', async () => {
     await renderAboutContent();
 
-    const link = screen.getByRole('link', { name: 'xibosignage.com' });
-    expect(link).toHaveAttribute('href', 'https://xibosignage.com');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(screen.getByText(/Xibo Digital Signage -/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Projet source' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'xibosignage.com' })).not.toBeInTheDocument();
   });
 
   test('the copyright line runs from 2006 to the current year', async () => {
@@ -83,24 +78,23 @@ describe('About content - default Xibo branding', () => {
     );
   });
 
-  test('shows the CMS version and SHA', async () => {
+  test('shows the SHA of the running build but no version number', async () => {
     await renderAboutContent({ version: '4.4.0', revision: 'abc1234' });
 
-    expect(screen.getByText(/Version 4\.4\.0/)).toBeInTheDocument();
-    expect(screen.getByText('SHA: abc1234')).toBeInTheDocument();
+    expect(screen.queryByText(/Version/)).not.toBeInTheDocument();
+    expect(screen.getByText('SHA : abc1234')).toBeInTheDocument();
   });
 
-  test('hides the version and SHA when the CMS reports no version', async () => {
+  test('hides the SHA when the CMS reports none', async () => {
     await renderAboutContent({ version: '', revision: '' });
 
-    expect(screen.queryByText(/Version/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/SHA:/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/SHA/)).not.toBeInTheDocument();
   });
 
-  test('shows the Licence, Source Code, Third Party Licenses, Fonts and Weather sections', async () => {
+  test('shows the Licence, Code source, Licences tierces, Polices and Météo sections', async () => {
     await renderAboutContent();
 
-    for (const name of ['Licence', 'Source Code', 'Third Party Licenses', 'Fonts', 'Weather']) {
+    for (const name of ['Licence', 'Code source', 'Licences tierces', 'Polices', 'Météo']) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument();
     }
   });
@@ -113,23 +107,20 @@ describe('About content - default Xibo branding', () => {
     expect(link).toHaveAttribute('target', '_blank');
   });
 
-  test('shows the Feedback and Commercial sections with their links', async () => {
+  test('falls back to the CAMPIX-V2 GitHub repository when the CMS reports no source URL', async () => {
+    await renderAboutContent({ sourceUrl: '' });
+
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/YoyoThebest38080/CAMPIX-V2',
+    );
+  });
+
+  test('the Feedback and Commercial sections are not shown', async () => {
     await renderAboutContent();
 
-    expect(screen.getByRole('heading', { name: 'Feedback' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Commercial' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'privacy policy' })).toHaveAttribute(
-      'href',
-      'https://xibosignage.com/privacy',
-    );
-    expect(screen.getByRole('link', { name: 'data processing agreement' })).toHaveAttribute(
-      'href',
-      'https://xibosignage.com/dpa',
-    );
-    expect(screen.getByRole('link', { name: 'Xibo Signage Ltd' })).toHaveAttribute(
-      'href',
-      'https://xibosignage.com',
-    );
+    expect(screen.queryByRole('heading', { name: 'Feedback' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Commercial' })).not.toBeInTheDocument();
   });
 
   test('the Fonts section lists at least one bundled font, each with a link', async () => {
@@ -157,17 +148,10 @@ describe('About content - default Xibo branding', () => {
     }
   });
 
-  // https://github.com/xibosignage/xibo/issues/4074
-  knownFailure(
-    'no empty SHA badge is shown when the CMS reports a version but no SHA',
-    async () => {
-      await renderAboutContent({ version: '4.4.0', revision: '' });
-      expect(screen.getByText(/Version 4\.4\.0/)).toBeInTheDocument();
-    },
-    () => {
-      expect(screen.queryByText(/SHA:/)).not.toBeInTheDocument();
-    },
-  );
+  test('no SHA badge is shown when the CMS reports a version but no SHA', async () => {
+    await renderAboutContent({ version: '4.4.0', revision: '' });
+    expect(screen.queryByText(/SHA/)).not.toBeInTheDocument();
+  });
 
   // https://github.com/xibosignage/xibo/issues/4075
   knownFailure(

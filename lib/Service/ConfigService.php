@@ -349,7 +349,7 @@ class ConfigService implements ConfigServiceInterface
             'theme_title'    => 'Xibo Digital Signage',
             'app_name'       => 'Xibo',
             'theme_url'      => 'https://xibosignage.com',
-            'cms_source_url'           => 'https://github.com/xibosignage/xibo-cms',
+            'cms_source_url'           => 'https://github.com/YoyoThebest38080/CAMPIX-V2',
             'about_text'               => null,
             'remove_licence_from_login' => false,
             'themeCode'                => 'default',

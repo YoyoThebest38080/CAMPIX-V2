@@ -29,7 +29,6 @@ import { useAuthorizeRequest } from './hooks/useAuthorizeRequest';
 import './authorize.css';
 
 import { withPublicPath } from '@/config/publicPath';
-import { useBranding } from '@/context/BrandingContext';
 import { ErrorBanner } from '@/login/components/ErrorBanner';
 import { LoginCard } from '@/login/components/LoginCard';
 import { isSafeHttpUrl } from '@/utils/url';
@@ -47,7 +46,6 @@ function getCsrfTokenFromCookie(): string {
 
 export default function AuthorizeApplication() {
   const { t } = useTranslation();
-  const { logoDarkUrl, supportUrl } = useBranding();
   const { data, isLoading, isError } = useAuthorizeRequest();
 
   const alreadyAuthorized = data?.alreadyAuthorized === true;
@@ -62,7 +60,7 @@ export default function AuthorizeApplication() {
   if (isLoading || alreadyAuthorized) {
     return (
       <div className="login-root">
-        <LoginCard logoUrl={logoDarkUrl} supportUrl={supportUrl}>
+        <LoginCard>
           <p className="login-prompt">{alreadyAuthorized ? t('Redirecting…') : t('Loading…')}</p>
         </LoginCard>
       </div>
@@ -72,7 +70,7 @@ export default function AuthorizeApplication() {
   if (isError || !data) {
     return (
       <div className="login-root">
-        <LoginCard logoUrl={logoDarkUrl} supportUrl={supportUrl}>
+        <LoginCard>
           <ErrorBanner
             message={t(
               'This authorization request could not be loaded. It may have expired — please try again from the application.',
@@ -92,7 +90,7 @@ export default function AuthorizeApplication() {
 
   return (
     <div className="login-root">
-      <LoginCard logoUrl={logoDarkUrl} supportUrl={supportUrl}>
+      <LoginCard>
         <div className="authorize-view">
           {application.coverImage && (
             <div

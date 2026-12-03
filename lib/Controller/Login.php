@@ -170,7 +170,7 @@ class Login extends Base
             ),
             'sourceUrl'               => $this->getConfig()->getThemeConfig(
                 'cms_source_url',
-                'https://github.com/xibosignage/xibo-cms'
+                'https://github.com/YoyoThebest38080/CAMPIX-V2'
             ),
             'removeLicenceFromLogin'  => (bool)$this->getConfig()->getThemeConfig(
                 'remove_licence_from_login',
@@ -639,7 +639,7 @@ class Login extends Base
             'supportUrl'  => $this->getConfig()->getThemeConfig('theme_url', 'https://xibosignage.com'),
             'sourceUrl'   => $this->getConfig()->getThemeConfig(
                 'cms_source_url',
-                'https://github.com/xibosignage/xibo-cms'
+                'https://github.com/YoyoThebest38080/CAMPIX-V2'
             ),
             'aboutText'   => $this->getConfig()->getThemeConfig('about_text') ?? '',
         ];

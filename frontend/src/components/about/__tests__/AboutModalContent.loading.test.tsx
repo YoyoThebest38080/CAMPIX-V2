@@ -42,7 +42,7 @@ import { knownFailure } from '@/testUtils/knownFailure';
 // Every failure path falls back to the default content with no version.
 
 const expectDefaultContentWithoutVersion = () => {
-  expect(screen.getByRole('heading', { name: /^Xibo\s*- Simple/ })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'E-SNCF / DSNU' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Licence' })).toBeInTheDocument();
   expect(screen.queryByText(/Version/)).not.toBeInTheDocument();
 };
@@ -72,7 +72,7 @@ describe('About content - loading and failure', () => {
     request.release(buildAboutConfig());
 
     await screen.findByRole('heading', { name: 'Licence' });
-    expect(screen.getByText(/Version 4\.4\.0/)).toBeInTheDocument();
+    expect(screen.getByText('SHA : abc1234')).toBeInTheDocument();
   });
 
   test('a failed request shows the default Xibo content without a version', async () => {
@@ -100,7 +100,7 @@ describe('About content - loading and failure', () => {
     expectDefaultContentWithoutVersion();
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
-      'https://github.com/xibosignage/xibo-cms',
+      'https://github.com/YoyoThebest38080/CAMPIX-V2',
     );
   });
 

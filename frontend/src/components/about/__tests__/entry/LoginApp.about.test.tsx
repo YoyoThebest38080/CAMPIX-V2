@@ -90,6 +90,5 @@ describe('Login page - About', () => {
 
     expect(screen.queryByRole('button', { name: 'About' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Source' })).not.toBeInTheDocument();
-    expect(screen.getByText('4.4.0')).toBeInTheDocument();
   });
 });

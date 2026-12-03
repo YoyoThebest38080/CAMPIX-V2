@@ -79,18 +79,25 @@ textarea {
   gap: 20px;
 }
 
-.login-card-logo {
-  margin: 0;
-  height: 85px;
+/* Marque CX du prototype — inline, suit la couleur du thème (currentColor). */
+.login-brand {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+  margin: 0;
 }
 
-.login-card-logo img {
-  width: 159px;
-  max-height: 85px;
-  object-fit: contain;
+.login-brand .mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.5px;
 }
 
 /* ------------------ *

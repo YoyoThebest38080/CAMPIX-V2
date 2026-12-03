@@ -27,8 +27,6 @@ import { t } from '../i18n';
 
 import { LoginCard } from './LoginCard';
 
-const config = window.__LOGIN_CONFIG__;
-
 interface Props {
   icon: ReactNode;
   titleKey: string;
@@ -39,7 +37,7 @@ interface Props {
 export function MessageView({ icon, titleKey, messageKey, spinning = false }: Props) {
   return (
     <div className="login-root">
-      <LoginCard logoUrl={config.logoDarkUrl} supportUrl={config.supportUrl ?? ''}>
+      <LoginCard>
         <div className="login-message">
           <span
             className={

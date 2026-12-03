@@ -46,10 +46,8 @@ export function AboutModalContent() {
       .finally(() => setIsLoading(false));
   }, []);
 
-  const version = config?.version ?? '';
   const revision = config?.revision ?? '';
-  const appName = config?.appName ?? 'Xibo';
-  const sourceUrl = config?.sourceUrl ?? 'https://github.com/xibosignage/xibo-cms';
+  const sourceUrl = config?.sourceUrl || 'https://github.com/YoyoThebest38080/CAMPIX-V2';
   const aboutText = config?.aboutText ?? '';
 
   if (isLoading) {
@@ -67,30 +65,17 @@ export function AboutModalContent() {
   return (
     <>
       <section>
-        <h2 className="text-xl font-semibold text-gray-900 mb-2">
-          {appName}
-          {appName === 'Xibo' && (
-            <span className="text-base font-semibold text-gray-500">
-              {' '}
-              - Simple. Intuitive. Impactful. Secure.
-            </span>
-          )}
-        </h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">E-SNCF / DSNU</h2>
+        <p>CAMPIX — plateforme de gestion des écrans et des diffusions.</p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-semibold text-gray-900 mb-2">Projet source</h2>
         <p>
-          {appName === 'Xibo' && (
-            <>
-              Xibo Digital Signage -{' '}
-              <a
-                target="_blank"
-                rel="noreferrer"
-                href="https://xibosignage.com"
-                className="text-blue-600 hover:underline"
-              >
-                xibosignage.com
-              </a>
-              .<br />
-            </>
-          )}
+          Cette plateforme s&apos;appuie sur Xibo Digital Signage, logiciel libre de signalisation
+          numérique.
+        </p>
+        <p>
           {/* Copyright notice is retained regardless of branding — required by the AGPL. */}
           Copyright &copy; 2006-{currentYear} Xibo Signage Ltd and the{' '}
           <a
@@ -103,11 +88,10 @@ export function AboutModalContent() {
           </a>
           .
         </p>
-        {version && (
+        {revision && (
           <p className="mt-2 font-medium">
-            Version {version} <br />
             <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 text-blue-800 text-xs rounded-md">
-              SHA: {revision}
+              SHA : {revision}
             </span>
           </p>
         )}
@@ -117,18 +101,18 @@ export function AboutModalContent() {
         <h2 className="text-lg font-semibold text-gray-900 mb-2">Licence</h2>
         <div className="space-y-2">
           <p>
-            Xibo is free software: you can redistribute it and/or modify it under the terms of the
-            GNU Affero General Public License as published by the Free Software Foundation, either
-            version 3 of the License, or any later version.
+            Xibo est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les
+            termes de la Licence Publique Générale Affero GNU, telle que publiée par la Free
+            Software Foundation, dans sa version 3 ou toute version ultérieure.
           </p>
           <p>
-            Xibo is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
-            without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
-            PURPOSE. See the GNU Affero General Public License for more details.
+            Xibo est distribué dans l&apos;espoir qu&apos;il sera utile, mais SANS AUCUNE GARANTIE,
+            sans même la garantie implicite de COMMERCIALISATION ou d&apos;ADÉQUATION À UN USAGE
+            PARTICULIER. Consultez la Licence Publique Générale Affero GNU pour plus de détails.
           </p>
           <p>
-            You should have received a copy of the GNU Affero General Public License along with
-            Xibo. If not, see{' '}
+            Vous devez avoir reçu une copie de la Licence Publique Générale Affero GNU avec Xibo.
+            Sinon, consultez{' '}
             <a
               target="_blank"
               rel="noreferrer"
@@ -139,21 +123,14 @@ export function AboutModalContent() {
             </a>
             .
           </p>
-          <p>
-            Further guidance is available{' '}
-            <a href="https://xibosignage.com/eula" className="text-blue-600 hover:underline">
-              here
-            </a>
-            . If in doubt, please seek professional legal advice.
-          </p>
         </div>
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-gray-900 mb-2">Source Code</h2>
+        <h2 className="text-lg font-semibold text-gray-900 mb-2">Code source</h2>
         <p>
-          As an end user of the Xibo software you are entitled to download and view the source code.
-          You may do so from{' '}
+          En tant qu&apos;utilisateur du logiciel Xibo, vous êtes en droit de télécharger et de
+          consulter son code source. Vous pouvez le faire depuis{' '}
           <a
             target="_blank"
             rel="noreferrer"
@@ -162,25 +139,25 @@ export function AboutModalContent() {
           >
             GitHub
           </a>
-          . As a service provider you <strong>MUST</strong> provide your end users notification of
-          and access to the source code.
+          . En tant que fournisseur de service, vous <strong>DEVEZ</strong> informer vos
+          utilisateurs finaux et leur donner accès au code source.
         </p>
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-gray-900 mb-2">Third Party Licenses</h2>
+        <h2 className="text-lg font-semibold text-gray-900 mb-2">Licences tierces</h2>
         <p className="mb-2">
-          Xibo uses some third party libraries and tools - these are provided with the software
-          under licences compatible with the AGPLv3. All licences for third party libraries are
-          included with that library and attributed in the code.
+          Xibo utilise des bibliothèques et des outils tiers, fournis avec le logiciel sous des
+          licences compatibles avec l&apos;AGPLv3. Toutes les licences des bibliothèques tierces
+          sont incluses avec celles-ci et attribuées dans le code.
         </p>
-        <h3 className="text-md font-semibold text-gray-800 mt-4 mb-2">Fonts</h3>
+        <h3 className="text-md font-semibold text-gray-800 mt-4 mb-2">Polices</h3>
         <p className="mb-2">
-          Xibo includes fonts licensed under the{' '}
+          Xibo inclut des polices sous licences{' '}
           <a href="http://scripts.sil.org/OFL_web" className="text-blue-600 hover:underline">
             OFL
           </a>{' '}
-          and{' '}
+          et{' '}
           <a
             href="http://creativecommons.org/publicdomain/zero/1.0/"
             className="text-blue-600 hover:underline"
@@ -257,20 +234,20 @@ export function AboutModalContent() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-gray-900 mb-2">Weather</h2>
+        <h2 className="text-lg font-semibold text-gray-900 mb-2">Météo</h2>
         <p>
-          Weather data provided by{' '}
+          Les données météo sont fournies par{' '}
           <a href="https://openweathermap.org/" className="text-blue-600 hover:underline">
             OpenWeather
           </a>{' '}
-          is provided under{' '}
+          sous licences{' '}
           <a
             href="http://creativecommons.org/licenses/by-sa/4.0/"
             className="text-blue-600 hover:underline"
           >
             CC-BY-SA 4.0
           </a>{' '}
-          and{' '}
+          et{' '}
           <a
             href="http://opendatacommons.org/licenses/odbl/"
             className="text-blue-600 hover:underline"
@@ -280,44 +257,6 @@ export function AboutModalContent() {
           .
         </p>
       </section>
-
-      {appName === 'Xibo' && (
-        <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-2">Feedback</h2>
-          <p>
-            Feedback can be submitted via the help button and feedback forms contained within the
-            CMS. Feedback helps us improve our products and services. When you submit feedback, we
-            collect your name and email address, along with your comments and any attachments. This
-            information is used and stored in accordance with our{' '}
-            <a href="https://xibosignage.com/privacy" className="text-blue-600 hover:underline">
-              privacy policy
-            </a>{' '}
-            and{' '}
-            <a href="https://xibosignage.com/dpa" className="text-blue-600 hover:underline">
-              data processing agreement
-            </a>
-            .
-          </p>
-        </section>
-      )}
-
-      {appName === 'Xibo' && (
-        <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-2">Commercial</h2>
-          <p>
-            Xibo is supported and maintained by{' '}
-            <a
-              target="_blank"
-              rel="noreferrer"
-              href="https://xibosignage.com"
-              className="text-blue-600 hover:underline"
-            >
-              Xibo Signage Ltd
-            </a>
-            .
-          </p>
-        </section>
-      )}
     </>
   );
 }

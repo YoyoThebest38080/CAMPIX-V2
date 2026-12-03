@@ -50,6 +50,7 @@
        is needed here. RootLayout.tsx reads this to show a warning banner. #}
     <script nonce="{{ cspNonce }}">window.__XIBO_APP_CONFIG__ = { partiallySuspended: {{ settings.INSTANCE_SUSPENDED == "partial" ? 'true' : 'false' }} };</script>
 
+    <link rel="icon" type="image/svg+xml" href="{{ brand.assetUrl('logo-icon') }}"/>
     <link rel="shortcut icon" href="{{ brand.assetUrl('favicon') }}"/>
     {% if brand.stylesheetUrl %}<link rel="stylesheet" href="{{ brand.stylesheetUrl }}">{% endif %}
 

@@ -37,17 +37,16 @@ describe('About content - white-label branding', () => {
     vi.clearAllMocks();
   });
 
-  test('the heading shows the custom app name with no Xibo tagline', async () => {
+  test('the heading is E-SNCF / DSNU regardless of the app name', async () => {
     await renderAboutContent(WHITE_LABEL_ABOUT_CONFIG);
 
-    expect(screen.getByRole('heading', { name: 'Acme Signage' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'E-SNCF / DSNU' })).toBeInTheDocument();
     expect(screen.queryByText(/Simple\. Intuitive\. Impactful\. Secure\./)).not.toBeInTheDocument();
   });
 
-  test('the Xibo Digital Signage line is hidden', async () => {
+  test('no xibosignage.com link is shown', async () => {
     await renderAboutContent(WHITE_LABEL_ABOUT_CONFIG);
 
-    expect(screen.queryByText(/Xibo Digital Signage/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'xibosignage.com' })).not.toBeInTheDocument();
   });
 
@@ -65,10 +64,10 @@ describe('About content - white-label branding', () => {
     expect(screen.queryByRole('heading', { name: 'Commercial' })).not.toBeInTheDocument();
   });
 
-  test('the Licence, Source Code, Third Party Licenses and Weather sections are still shown', async () => {
+  test('the Licence, Code source, Licences tierces and Météo sections are still shown', async () => {
     await renderAboutContent(WHITE_LABEL_ABOUT_CONFIG);
 
-    for (const name of ['Licence', 'Source Code', 'Third Party Licenses', 'Weather']) {
+    for (const name of ['Licence', 'Code source', 'Licences tierces', 'Météo']) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument();
     }
   });
@@ -85,7 +84,7 @@ describe('About content - white-label branding', () => {
   test('an app name of "xibo" in lower case counts as white-label', async () => {
     await renderAboutContent({ appName: 'xibo' });
 
-    expect(screen.getByRole('heading', { name: 'xibo' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'E-SNCF / DSNU' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Feedback' })).not.toBeInTheDocument();
   });
 });

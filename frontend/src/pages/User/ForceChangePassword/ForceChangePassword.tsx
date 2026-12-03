@@ -25,7 +25,6 @@ import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useLoaderData, useSearchParams } from 'react-router-dom';
 
-import { useBranding } from '@/context/BrandingContext';
 import http from '@/lib/api';
 import { ErrorBanner } from '@/login/components/ErrorBanner';
 import { LoginCard } from '@/login/components/LoginCard';
@@ -38,7 +37,6 @@ import '@/login/styles.css';
 export default function ForceChangePassword() {
   const { t } = useTranslation();
   const { user } = useLoaderData() as { user: User };
-  const { logoDarkUrl, supportUrl } = useBranding();
   const [searchParams] = useSearchParams();
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -74,7 +72,7 @@ export default function ForceChangePassword() {
 
   return (
     <div className="login-root">
-      <LoginCard logoUrl={logoDarkUrl} supportUrl={supportUrl}>
+      <LoginCard>
         <div className="login-view-enter">
           <form onSubmit={handleSubmit} noValidate>
             <p className="login-prompt">
