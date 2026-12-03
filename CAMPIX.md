@@ -111,6 +111,29 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 02/12/2026 — Marque CX, « À propos » traduit, source GitHub — commit `fe2fa0613`
+
+Personnalisation de la mire de connexion et de la fenêtre « À propos » (commune à la mire
+et à l'application).
+
+- **Logo remplacé** : l'image `/brand/logo-dark.svg` (et son lien vers xibosignage.com)
+  cède la place à la marque **CX** du prototype, rendue inline dans `LoginCard` pour
+  suivre la couleur du thème actif ; appliqué aussi aux shells Autorisation OAuth,
+  changement de mot de passe forcé et vues message.
+- **Icône projet** : nouveaux `docker/brand/logo-dark.svg` (transparent) et
+  `logo-icon.svg` (favicon, fond blanc) ; lien favicon SVG ajouté dans les gabarits Twig
+  (login, application, base, pages non authentifiées) avec repli sur le `.ico`.
+- **Fenêtre « À propos »** : premier bloc remplacé par **E-SNCF / DSNU** ; nouveau bloc
+  « Projet source » reprenant l'attribution Xibo (copyright AGPL conservé, obligatoire) ;
+  sections Licence, Code source et Licences tierces traduites en français ; version
+  4.5.6 retirée (badge du pied de page inclus) ; liens xibosignage.com retirés ;
+  URL « Source » pointant vers `github.com/YoyoThebest38080/CAMPIX-V2` (frontend +
+  valeurs par défaut PHP dans `ConfigService` et `Login`).
+
+Vérifications : typecheck OK, eslint 0 erreur, 57 tests verts (About + login), build OK,
+synchronisé vers `web/app`, instance en ligne (login 200, `/about/config` conforme,
+`/brand/logo-icon.svg` servi).
+
 ### 02/12/2026 — Thèmes sur la mire de connexion (bascule 4/4) — commit `28e22c297`
 
 Quatrième et dernière étape de la bascule : la SPA de connexion (login, TFA, mot de
