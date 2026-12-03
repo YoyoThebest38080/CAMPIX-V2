@@ -111,6 +111,35 @@ produit avec `--devtool false` (pas de sourcemap) pour éviter l'OOM. Assets ser
 
 ## 4. Fonctionnel
 
+### 03/12/2026 — Aide : manuel français local, feedback par courriel, popin thématisée, /welcome traduit
+
+Suite aux retours sur « Aide et assistance » et la page d'accueil.
+
+- **Manuel utilisateur** : copie française statique sous `web/manual/` (index + 7
+  chapitres : écrans, layouts, campagnes, médias, planification, utilisateurs,
+  paramètres), style industriel du référentiel, servi directement par Apache sur
+  `/manual/`. Le paramètre `HELP_BASE` de l'instance passe de
+  `https://xibosignage.com/manual/en/` à `/manual/` — le lien « Consulter le manuel
+  de l'utilisateur » du panneau d'aide pointe désormais vers la documentation locale.
+- **« Accéder aux guides pour nous améliorer »** : le lien pointe vers le SharePoint
+  E-SNCF (page « Comment ça marche Campix »).
+- **Formulaire d'amélioration** : nouvelle route `POST /help/feedback`
+  (`lib/Controller/Help.php`, enregistrée dans `lib/routes.php`) qui envoie un
+  courriel à `Ecran.information@sncf.fr` via PHPMailer (expéditeur issu des
+  paramètres `mail_from`/`mail_from_name`, pièces jointes jpg/png/pdf/mov acceptées,
+  journal d'audit). En mode dev le mail est journalisé au lieu d'être envoyé ; en
+  production, la configuration SMTP des paramètres CMS s'applique.
+- **Popin « Aide et assistance »** : classe `help-popover` posée sur le panneau
+  flottant + surcharges dark/RGAA dans `themes.css` (le panneau suivait le thème
+  clair uniquement, car portail rendu hors de `<main>`).
+- **Page `/welcome` traduite** : 19 clés manquantes ajoutées au catalogue français
+  (titres et descriptions des cartes, boutons « Commencer » / « En savoir plus » /
+  « Téléverser un contenu » / « Planifier un contenu », titres des vidéos).
+
+Vérifications : typecheck OK, eslint 0 erreur, build OK, synchronisé vers `web/app`,
+`/manual/` servi en 200 (8 pages + CSS), `HELP_BASE` mis à jour en base, `POST
+/help/feedback` présent (302 sans session, comme attendu), `/welcome` 200.
+
 ### 03/12/2026 — Passe globale thèmes, marque CX sidebar, retours vérification — commit `7440df1a0`
 
 Correctifs après la première vérification globale de l'utilisateur.
