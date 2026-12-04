@@ -599,17 +599,18 @@ class XiboUploadHandler extends BlueImpUploadHandler
     private function getParam($index, $param, $default)
     {
         if ($index === null) {
-            if (isset($_REQUEST[$param])) {
-                return $_REQUEST[$param];
-            } else {
-                return $default;
-            }
-        } else {
-            if (isset($_REQUEST[$param][$index])) {
-                return $_REQUEST[$param][$index];
-            } else {
-                return $default;
-            }
+            return $_REQUEST[$param] ?? $default;
         }
+
+        $value = $_REQUEST[$param] ?? null;
+
+        if (is_array($value)) {
+            return $value[$index] ?? $default;
+        }
+
+        // Scalar value sent alongside array file fields (eg the SPA posts `files[]`
+        // but a plain `duration=125`): PHP string offsets would otherwise make
+        // $_REQUEST[$param][$index] read a single character ('125' -> '1').
+        return $value ?? $default;
     }
 }

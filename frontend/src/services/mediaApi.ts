@@ -106,9 +106,15 @@ export interface UploadMediaResponse {
 }
 
 /** Above this size the file is sent in Content-Range chunks, so a cut can be retried and the
- * server appends parts instead of buffering one huge multipart body. */
+ * server appends parts instead of buffering one huge multipart body. The server realigns the
+ * partial file to the chunk's start offset before appending, so replaying a chunk is safe. */
 const CHUNK_THRESHOLD_BYTES = 16 * 1024 * 1024;
 const CHUNK_SIZE_BYTES = 8 * 1024 * 1024;
+
+/** Attempts per chunk before giving up (1 initial + retries). */
+const MAX_CHUNK_ATTEMPTS = 3;
+
+const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
 /** Reads a video/audio file's duration from its metadata, in whole seconds (0 when undetectable). */
 export async function detectMediaDuration(file: File): Promise<number> {
@@ -130,7 +136,8 @@ export async function detectMediaDuration(file: File): Promise<number> {
       window.clearTimeout(timeout);
       URL.revokeObjectURL(objectUrl);
       element.removeAttribute('src');
-      resolve(Math.round(duration) || 0);
+      // Streams can report Infinity — clamp to "unknown" so the server analyses instead.
+      resolve(Number.isFinite(duration) ? Math.max(0, Math.round(duration)) : 0);
     };
 
     const timeout = window.setTimeout(() => settle(0), 8000);
@@ -175,20 +182,37 @@ async function uploadMediaChunked({
       formData.append('duration', duration.toString());
     }
 
-    const response = await http.post<UploadMediaResponse>('/library', formData, {
+    const requestConfig = {
       headers: {
         'Content-Type': 'multipart/form-data',
         'X-Requested-With': 'XMLHttpRequest',
         'Content-Range': `bytes ${start}-${end}/${total}`,
       },
       signal,
-      onUploadProgress: (event) => {
+      onUploadProgress: (event: { loaded: number; total?: number }) => {
         if (onProgress && event.total) {
           const percent = Math.round(((uploadedBytes + event.loaded) / total) * 100);
           onProgress(Math.min(percent, 99));
         }
       },
-    });
+    };
+
+    // A cut mid-upload retries the same chunk a couple of times instead of
+    // restarting the whole file; the server realigns the partial file to the
+    // chunk start, so a replayed chunk cannot duplicate bytes. Aborts never retry.
+    let response: { data: UploadMediaResponse };
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        response = await http.post<UploadMediaResponse>('/library', formData, requestConfig);
+        break;
+      } catch (error) {
+        const canceled = signal?.aborted || (error as { code?: string })?.code === 'ERR_CANCELED';
+        if (canceled || attempt >= MAX_CHUNK_ATTEMPTS) {
+          throw error;
+        }
+        await wait(500 * attempt);
+      }
+    }
 
     uploadedBytes = end + 1;
     onProgress?.(Math.round((uploadedBytes / total) * 100));

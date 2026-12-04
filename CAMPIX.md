@@ -200,6 +200,50 @@ Dans le conteneur composer, exécuter au préalable
 
 ## 3. Performance
 
+### 04/12/2026 — Passe performance : durée upload, memcached, KeepAlive, opcache, retry tranches
+
+Traitement des 5 points de l'analyse du 04/12 :
+
+1. **Élevé — régression sur la durée des vidéos** : la SPA envoie `duration` en
+   champ simple, mais `XiboUploadHandler::getParam()` lisait
+   `$_REQUEST['duration'][0]` — sur une chaîne PHP, c'est l'offset 0, donc le
+   premier caractère (125 s → 1, 3600 → 3). `getParam()` teste désormais
+   `is_array()` avant l'accès indexé et retourne le scalaire entier ; le plafond
+   24 h (MAX_CLIENT_DURATION_SECONDS) reste en place. Nouveau test
+   `tests/Helper/XiboUploadHandlerParamTest.php` (4 tests, réflexion sur getParam).
+2. **Élevé — memcached** : `docker-compose.yml` passe `mem_limit` de 100M à 256M
+   (le daemon tourne avec `-m 128` + overhead, l'ancienne limite tuait le
+   conteneur).
+3. **Moyen/élevé — KeepAlive et prefork** : MPM prefork confirmé
+   (`apachectl -V`). `000-default.conf` : `KeepAliveTimeout 5 → 2`,
+   `MaxKeepAliveRequests 200 → 100` — chaque connexion inactive n'occupe un
+   worker que 2 s au lieu de 5, ce qui protège les 60 workers face au polling
+   XMDS des lecteurs.
+4. **Moyen — opcache.validate_timestamps=0** : passé à 1 avec
+   `revalidate_freq=2` dans le Dockerfile — les modifications de `custom/` et
+   `userscripts/` sont prises en compte sans redémarrage (coût : une stat par
+   fichier toutes les 2 s).
+5. **Moyen — retry des tranches** :
+   - `mediaApi.ts` : retry par tranche (3 tentatives, backoff 500 ms × tentative,
+     pas de retry sur annulation utilisateur), `detectMediaDuration` borne la
+     durée à `Number.isFinite` (Infinity → 0), commentaire corrigé.
+   - `BlueImpUploadHandler.php` : idempotence serveur — (a) `getUniqueFilename`
+     garde le nom du partiel quand la tranche rejouée a une taille cohérente
+     (fin du « chunk (1).mp4 » à chaque rejeu) ; (b) réalignement du partiel par
+     `ftruncate` à l'offset du `Content-Range` avant append (une tranche rejouée
+     ne duplique plus ses octets) ; (c) garde `alreadyComplete` : le rejeu de la
+     dernière tranche (réponse perdue) ne réécrit plus le fichier complet avec
+     la seule tranche.
+   - Nouveau test vitest « a failed chunk is retried with the same
+     Content-Range ».
+
+Validation réelle du rejeu : upload en 3 tranches de 20 octets via curl avec
+rejeu de la tranche 1 (contenu différent) — même nom de partiel conservé, taille
+16 octets après réalignement (pas 24), fichier final de 20 octets dont le md5
+correspond exactement à ck0+ck1b+ck2. BlueImpUploadHandlerTest (2 tests),
+XiboUploadHandlerParamTest (4), 212 tests vitest services/hooks, tsc, eslint,
+phpstan (0 erreur) tous verts ; build + rsync `web/app`.
+
 ### 03/12/2026 — Optimisations de l'upload (KeepAlive, parallélisme, chunked, durée client, ffmpeg)
 
 Analyse lead tech centrée sur le pipeline d'upload, puis application des cinq pistes

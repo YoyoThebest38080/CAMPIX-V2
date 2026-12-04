@@ -181,10 +181,12 @@ RUN sed -i "s/error_reporting = .*$/error_reporting = E_ERROR | E_WARNING | E_PA
     sed -i "s/expose_php = .*$/expose_php = Off/" /etc/php/8.4/cli/php.ini && \
     sed -i "s/^;\?max_input_nesting_level = .*$/max_input_nesting_level = 4/" /etc/php/8.4/cli/php.ini && \
     sed -i "s/^;\?session.upload_progress.enabled = .*$/session.upload_progress.enabled = Off/" /etc/php/8.4/cli/php.ini && \
-    # Production-only opcache tuning: never revalidate script timestamps (deploy = new
-    # container), so PHP skips a stat() per file per request. The dev image keeps defaults.
-    echo "opcache.validate_timestamps=0" > /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
-    echo "opcache.revalidate_freq=0" >> /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
+    # Production opcache tuning: revalidate every 2s instead of never — a stat()
+    # per file per 2s window is negligible, and it lets edits under custom/ and
+    # userscripts land without a container restart (validate_timestamps=0 needed
+    # one). The dev image keeps PHP defaults.
+    echo "opcache.validate_timestamps=1" > /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
+    echo "opcache.revalidate_freq=2" >> /etc/php/8.4/apache2/conf.d/zz-campix-opcache.ini && \
     # realpath cache: evite un stat() par inclusion (twig, classes) en production.
     printf "realpath_cache_size=4096K\nrealpath_cache_ttl=600\n" > /etc/php/8.4/apache2/conf.d/zz-campix-realpath.ini && \
     printf "realpath_cache_size=4096K\nrealpath_cache_ttl=600\n" > /etc/php/8.4/cli/conf.d/zz-campix-realpath.ini

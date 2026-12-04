@@ -28,6 +28,7 @@ import {
   allRequests,
   installHttpStub,
   respondAlwaysWith,
+  respondWith,
   restoreHttpStub,
 } from '@/testUtils/httpAdapter';
 
@@ -89,6 +90,27 @@ describe('uploadMedia', () => {
     const reported = onProgress.mock.calls.map((call) => call[0] as number);
     expect(reported[reported.length - 2]).toBeLessThanOrEqual(99);
     expect(reported[reported.length - 1]).toBe(100);
+    expect(data.files[0]?.mediaId).toBe(7);
+  });
+
+  test('a failed chunk is retried with the same Content-Range, without restarting the upload', async () => {
+    const file = new File([new Uint8Array(17 * MB)], 'video.mp4', { type: 'video/mp4' });
+
+    // 3 chunks: the second request fails once, every later one succeeds.
+    respondWith({ status: 500 }, { data: {} }, { data: {} }, { data: uploadResponse });
+
+    const { data } = await uploadMedia({ file, name: 'video.mp4' });
+
+    const requests = allRequests();
+    expect(requests).toHaveLength(4);
+
+    // The first chunk is the one that failed: it is replayed with the exact
+    // same Content-Range, then the remaining chunks follow.
+    const failed = requests[0]!;
+    const retried = requests[1]!;
+    expect(failed.headers.get('Content-Range')).toBe(retried.headers.get('Content-Range'));
+    expect(requests[2]!.headers.get('Content-Range')).not.toBe(failed.headers.get('Content-Range'));
+
     expect(data.files[0]?.mediaId).toBe(7);
   });
 });

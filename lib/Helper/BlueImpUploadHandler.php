@@ -256,9 +256,12 @@ class BlueImpUploadHandler
         $contentRange = $contentRange === null ? 0 : $contentRange[1];
 
         // Keep an existing filename if this is part of a chunked upload:
+        // the partial file already reached (continuation) or passed (replayed
+        // chunk after a network cut) this chunk's start offset.
         $uploaded_bytes = $this->fixIntegerOverflow($contentRange);
         while (is_file($this->getUploadPath($name))) {
-            if ($uploaded_bytes === $this->getFileSize($this->getUploadPath($name))) {
+            $existingSize = $this->getFileSize($this->getUploadPath($name));
+            if ($uploaded_bytes > 0 ? $uploaded_bytes <= $existingSize : $existingSize === 0) {
                 break;
             }
             $name = $this->upcountName($name);
@@ -343,26 +346,50 @@ class BlueImpUploadHandler
             // Are we appending?
             $appendFile = $contentRange && is_file($filePath) && $file->size > $this->getFileSize($filePath);
 
-            if ($uploadedFile && is_uploaded_file($uploadedFile)) {
-                // multipart/formdata uploads (POST method uploads)
-                if ($appendFile) {
+            if ($appendFile) {
+                // Realign the partial file to the offset this chunk starts at, so a
+                // retried (or replayed) chunk cannot duplicate its bytes: the client
+                // resends the same Content-Range after a network cut.
+                $chunkStart = (int)($contentRange[1] ?? 0);
+                if ($this->getFileSize($filePath) !== $chunkStart) {
+                    $partial = fopen($filePath, 'c');
+                    flock($partial, LOCK_EX);
+                    ftruncate($partial, $chunkStart);
+                    flock($partial, LOCK_UN);
+                    fclose($partial);
+                    clearstatcache(true, $filePath);
+                }
+            }
+
+            // A replayed final chunk (the client retried after losing the success
+            // response): the file is already complete. Do not overwrite it with the
+            // lone chunk — skip the write and re-run the save below, which the
+            // client treats as the answer to its retry.
+            $alreadyComplete = $contentRange && is_file($filePath)
+                && $this->getFileSize($filePath) === $file->size;
+
+            if (!$alreadyComplete) {
+                if ($uploadedFile && is_uploaded_file($uploadedFile)) {
+                    // multipart/formdata uploads (POST method uploads)
+                    if ($appendFile) {
+                        file_put_contents(
+                            $filePath,
+                            fopen($uploadedFile, 'r'),
+                            FILE_APPEND
+                        );
+                    } else {
+                        move_uploaded_file($uploadedFile, $filePath);
+                    }
+                } else {
+                    // Non-multipart uploads (PUT method support)
                     file_put_contents(
                         $filePath,
-                        fopen($uploadedFile, 'r'),
-                        FILE_APPEND
+                        fopen('php://input', 'r'),
+                        $appendFile ? FILE_APPEND : 0
                     );
-                } else {
-                    move_uploaded_file($uploadedFile, $filePath);
                 }
-            } else {
-                // Non-multipart uploads (PUT method support)
-                file_put_contents(
-                    $filePath,
-                    fopen('php://input', 'r'),
-                    $appendFile ? FILE_APPEND : 0
-                );
             }
-            $fileSize = $this->getFileSize($filePath, $appendFile);
+            $fileSize = $this->getFileSize($filePath, true);
 
             if ($fileSize === $file->size) {
                 $this->handleFormData($file, $index);

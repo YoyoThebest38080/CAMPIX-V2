@@ -73,7 +73,9 @@ services:
     image: memcached:1.6-alpine
     command: memcached -m 128
     restart: always
-    mem_limit: 100M
+    # Room for the 128MB cache plus process overhead — a tighter cgroup limit
+    # gets the container OOM-killed while it is doing its job.
+    mem_limit: 256M
 
   cms-quickchart:
     image: ianw/quickchart:v1.8.1
