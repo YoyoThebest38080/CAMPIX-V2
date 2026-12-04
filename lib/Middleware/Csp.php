@@ -55,9 +55,26 @@ class Csp implements Middleware
         // Generate a nonce
         $nonce = Random::generateString(8);
 
-        // Create CSP header
-        $csp = 'object-src \'none\'; script-src \'nonce-' . $nonce . '\'';
+        // Create CSP header.
+        //
+        // script-src keeps unsafe-eval for the moment: part of the legacy UI (jQuery
+        // bundles, CKEditor) still runs alongside the React SPA and needs it. Removing
+        // it requires a functional pass over the legacy editor first.
+        //
+        // default-src 'self' with explicit fallbacks: media/images/frames stay permissive
+        // because layouts embed arbitrary user media and external page widgets.
+        $csp = 'default-src \'self\';';
+        $csp .= ' object-src \'none\';';
+        $csp .= ' script-src \'nonce-' . $nonce . '\'';
         $csp .= ' \'unsafe-inline\' \'unsafe-eval\' \'strict-dynamic\' https: http:;';
+        $csp .= ' style-src \'self\' \'unsafe-inline\';';
+        $csp .= ' img-src \'self\' data: blob: https: http:;';
+        $csp .= ' media-src \'self\' data: blob: https: http:;';
+        $csp .= ' font-src \'self\' data:;';
+        $csp .= ' frame-src \'self\' blob: https: http:;';
+        $csp .= ' worker-src \'self\' blob:;';
+        $csp .= ' connect-src \'self\' https: http:;';
+        $csp .= ' form-action \'self\';';
         $csp .= ' base-uri \'self\';';
 
         if ($this->preventFraming) {
@@ -78,7 +95,31 @@ class Csp implements Middleware
                 ->withAddedHeader('X-Content-Type-Options', 'nosniff');
         }
 
+        // HSTS only makes sense over HTTPS (and is harmless to omit over plain HTTP,
+        // which is how the dev environment is served).
+        if ($this->isHttps($request)) {
+            $response = $response->withAddedHeader(
+                'Strict-Transport-Security',
+                'max-age=31536000; includeSubDomains'
+            );
+        }
+
         // Add our header
         return $response->withAddedHeader('Content-Security-Policy', $csp);
+    }
+
+    /**
+     * Is the original request HTTPS? Checks both the direct scheme and the
+     * X-Forwarded-Proto header set by trusted reverse proxies / load balancers.
+     */
+    private function isHttps(Request $request): bool
+    {
+        if (strtolower($request->getUri()->getScheme()) === 'https') {
+            return true;
+        }
+
+        $forwardedProto = $request->getHeaderLine('X-Forwarded-Proto');
+
+        return strtolower($forwardedProto) === 'https';
     }
 }

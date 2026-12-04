@@ -39,12 +39,35 @@ class Help extends Base
     /** @var HelpServiceInterface */
     private $helpService;
 
+    /** Maximum number of attachments accepted per feedback message. */
+    private const MAX_ATTACHMENTS = 5;
+
+    /** Maximum size of one attachment, in bytes (10 MB). */
+    private const MAX_ATTACHMENT_BYTES = 10485760;
+
+    /** Maximum total size of all attachments of one message, in bytes (20 MB). */
+    private const MAX_TOTAL_ATTACHMENT_BYTES = 20971520;
+
+    /** Maximum length of the feedback message body, in characters. */
+    private const MAX_MESSAGE_LENGTH = 5000;
+
+    /** Allowed attachment extensions (lowercase, no dot). */
+    private const ALLOWED_ATTACHMENT_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf', 'txt', 'csv'];
+
+    /** Feedback messages allowed per user per hour (rate limit). */
+    private const FEEDBACK_MAX_PER_HOUR = 10;
+
+    /** @var \Stash\Interfaces\PoolInterface */
+    private \Stash\Interfaces\PoolInterface $pool;
+
     /**
      * @param HelpServiceInterface $helpService
+     * @param \Stash\Interfaces\PoolInterface $pool
      */
-    public function __construct(HelpServiceInterface $helpService)
+    public function __construct(HelpServiceInterface $helpService, \Stash\Interfaces\PoolInterface $pool)
     {
         $this->helpService = $helpService;
+        $this->pool = $pool;
     }
 
     #[OA\Get(
@@ -108,6 +131,16 @@ class Help extends Base
             throw new \InvalidArgumentException(__('Missing name or message'), 'feedback');
         }
 
+        if (mb_strlen($message) > self::MAX_MESSAGE_LENGTH) {
+            throw new \InvalidArgumentException(
+                __('Message is too long'),
+                'feedback'
+            );
+        }
+
+        // Rate limit: max messages per user (and IP) per rolling hour, same mechanism as login.
+        $this->enforceFeedbackRateLimit($request);
+
         // Adresse de destination du feedback (boîte fonctionnelle DSNU).
         $mailTo = 'Ecran.information@sncf.fr';
 
@@ -146,14 +179,50 @@ class Help extends Base
         ]);
 
         // Pièces jointes (captures d'écran, PDF…) envoyées par le formulaire.
+        // Limites : nombre, taille par fichier et totale, extension autorisée.
+        $attachmentCount = 0;
+        $attachmentTotalBytes = 0;
         foreach ($request->getUploadedFiles() as $files) {
             foreach ((is_array($files) ? $files : [$files]) as $file) {
                 if ($file === null || !($file instanceof \Psr\Http\Message\UploadedFileInterface)) {
                     continue;
                 }
+
+                if (++$attachmentCount > self::MAX_ATTACHMENTS) {
+                    throw new \InvalidArgumentException(
+                        __('Too many attachments (maximum %d)', self::MAX_ATTACHMENTS),
+                        'feedback'
+                    );
+                }
+
+                $filename = $file->getClientFilename() ?? 'attachment';
+                $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+                if (!in_array($extension, self::ALLOWED_ATTACHMENT_EXTENSIONS, true)) {
+                    throw new \InvalidArgumentException(
+                        __('Attachment type not allowed: %s', $filename),
+                        'feedback'
+                    );
+                }
+
+                $size = $file->getSize() ?? 0;
+                if ($size > self::MAX_ATTACHMENT_BYTES) {
+                    throw new \InvalidArgumentException(
+                        __('Attachment too large: %s', $filename),
+                        'feedback'
+                    );
+                }
+
+                $attachmentTotalBytes += $size;
+                if ($attachmentTotalBytes > self::MAX_TOTAL_ATTACHMENT_BYTES) {
+                    throw new \InvalidArgumentException(
+                        __('Attachments are too large in total'),
+                        'feedback'
+                    );
+                }
+
                 $mail->addStringAttachment(
                     (string)$file->getStream(),
-                    $file->getClientFilename() ?? 'attachment'
+                    $filename
                 );
             }
         }
@@ -175,6 +244,52 @@ class Help extends Base
             'to' => $mailTo,
         ]);
 
+        // Only successful sends count against the rate limit.
+        $this->recordFeedbackHit($request);
+
         return $response->withJson(['success' => true]);
+    }
+
+    /**
+     * Rate limit for feedback messages: counts successful sends per user (and IP)
+     * over a rolling hour, using the same Stash pool as the login throttling.
+     *
+     * @param Request $request
+     * @throws \Xibo\Support\Exception\AccessDeniedException si la limite est atteinte
+     */
+    private function enforceFeedbackRateLimit(Request $request): void
+    {
+        $item = $this->pool->getItem($this->feedbackRateLimitKey($request));
+        if ((int)($item->get() ?? 0) >= self::FEEDBACK_MAX_PER_HOUR) {
+            $this->getLog()->warning('Feedback rate limit hit for user ' . $this->getUser()->userId);
+            throw new \Xibo\Support\Exception\AccessDeniedException(
+                __('Too many feedback messages. Please wait before trying again.')
+            );
+        }
+    }
+
+    /**
+     * Record one sent feedback message against the rolling-hour rate limit.
+     *
+     * @param Request $request
+     */
+    private function recordFeedbackHit(Request $request): void
+    {
+        $item = $this->pool->getItem($this->feedbackRateLimitKey($request));
+        $count = (int)($item->get() ?? 0);
+        $item->set($count + 1);
+        $item->expiresAfter(3600);
+        $this->pool->save($item);
+    }
+
+    /**
+     * Cache key for the feedback rate limit, keyed on user id and client IP.
+     *
+     * @param Request $request
+     */
+    private function feedbackRateLimitKey(Request $request): string
+    {
+        return 'throttle/feedback/' . $this->getUser()->userId
+            . '/' . ($request->getAttribute('ip_address') ?? 'unknown');
     }
 }

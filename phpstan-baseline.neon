@@ -189,7 +189,7 @@ parameters:
 		-
 			message: '#^Function __ not found\.$#'
 			identifier: function.notFound
-			count: 6
+			count: 12
 			path: lib/Controller/Help.php
 
 		-

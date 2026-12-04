@@ -70,11 +70,11 @@ services:
     mem_limit: 1g
 
   cms-memcached:
-    image: memcached:alpine
+    image: memcached:1.6-alpine
     command: memcached -m 128
     restart: always
     mem_limit: 100M
 
   cms-quickchart:
-    image: ianw/quickchart
+    image: ianw/quickchart:v1.8.1
     restart: always

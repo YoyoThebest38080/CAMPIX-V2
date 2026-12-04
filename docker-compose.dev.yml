@@ -7,17 +7,18 @@ services:
   db:
     image: mysql:8.4
     ports:
-    - "3315:3306"
+    - "127.0.0.1:3315:3306"
     volumes:
     - ./containers/db:/var/lib/mysql
     environment:
-      MYSQL_ROOT_PASSWORD: "root"
+      # Set in the (git-ignored) .env file -- see .env.template.
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD in .env}
       MYSQL_DATABASE: "cms"
 
   xmr:
     image: ghcr.io/xibosignage/xibo-xmr:1.5
     ports:
-    - "9505:9505"
+    - "127.0.0.1:9505:9505"
     environment:
       XMR_DEBUG: "true"
       IPV6PUBSUPPORT: "false"
@@ -38,15 +39,15 @@ services:
       MYSQL_DATABASE: "cms"
 
   memcached:
-    image: memcached:alpine
+    image: memcached:1.6-alpine
     command: memcached -m 128
 
   swagger:
-    image: swaggerapi/swagger-ui:latest
+    image: swaggerapi/swagger-ui:v5.36.0
     ports:
-    - "8080:8080"
+    - "127.0.0.1:8080:8080"
     environment:
     - API_URL=http://localhost/swagger.json
 
   quickchart:
-    image: ianw/quickchart
+    image: ianw/quickchart:v1.8.1

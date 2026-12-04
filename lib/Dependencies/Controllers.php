@@ -240,7 +240,8 @@ class Controllers
             },
             '\Xibo\Controller\Help' => function (ContainerInterface $c) {
                 $controller = new \Xibo\Controller\Help(
-                    $c->get('helpService')
+                    $c->get('helpService'),
+                    $c->get('pool')
                 );
                 $controller->useBaseDependenciesService($c->get('ControllerBaseDependenciesService'));
                 return $controller;

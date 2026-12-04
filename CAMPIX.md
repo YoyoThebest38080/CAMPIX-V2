@@ -69,6 +69,53 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — Passe sécurité : 7 points (identifiants, exposition réseau, DOMPurify, feedback, upload, CSP/HSTS, épinglage)
+
+Traitement d'une passe sécurité externe, par point :
+
+1. **Identifiants en clair dans CAMPIX.md (critique)** — l'entrée « Instance de test
+   locale » ne documente plus aucun identifiant (comptes CMS ni MySQL). Les mots de
+   passe des comptes concernés (2 comptes CMS et MySQL root) ont été changés ; la
+   valeur n'est pas tracée dans ce fichier ni dans le dépôt : elle vit dans le `.env`
+   local (git-ignoré), que `docker-compose.dev.yml` lit désormais via
+   `MYSQL_PASSWORD`/`MYSQL_ROOT_PASSWORD` (le compose impose que la variable soit
+   définie). `.env.template` documente les deux clés.
+2. **Exposition réseau du compose dev (élevé)** — MySQL (3315), Swagger (8080) et XMR
+   (9505) sont publiés sur `127.0.0.1` uniquement (`docker-compose.dev.yml`).
+3. **DOMPurify (élevé)** — `dompurify` 3.4.17 → 3.4.19 à la racine
+   (GHSA-qm7q-q8h9-jg8q et GHSA-hrxw-jjj6-2g2j, contournement SAFE_FOR_TEMPLATES).
+   `npm audit` racine : 0 vulnérabilité. Le bundle `web/dist/dompurify.bundle.min.js`
+   n'est référencé par aucune page : pas de rebuild nécessaire.
+4. **Formulaire de feedback (moyen)** — `Help::feedback` impose désormais : maximum
+   5 pièces jointes, 10 Mo par fichier, 20 Mo au total, extensions autorisées
+   (png/jpg/jpeg/gif/webp/pdf/txt/csv), message limité à 5 000 caractères, et une
+   limite de débit de 10 envois par heure et par utilisateur/IP (cache Stash, même
+   mécanisme que la limitation de connexion). Route vérifiée : POST authentifié
+   (hors routes publiques SPA) et protégé CSRF.
+5. **Upload (moyen)** — la durée envoyée par le client est bornée à 24 h
+   (`XiboUploadHandler::resolveDuration` retombe sur l'analyse serveur au-delà).
+   Confirmé : le quota est recontrôlé à la finalisation (dernière tranche) dans
+   `handleFormData`, et les tranches abandonnées sont purgées de `library/temp` par
+   `removeTempFiles` (tâche MaintenanceRegularTask, rétention 24 h).
+6. **CSP / HSTS (moyen)** — `lib/Middleware/Csp.php` ajoute `default-src 'self'`,
+   `form-action 'self'` et des directives explicites (style/img/media/font/frame/
+   worker/connect) calibrées pour ne pas casser les médias et iframes des layouts.
+   `unsafe-eval` est conservé (l'UI historique jQuery/CKEditor tourne encore à côté
+   de la SPA ; son retrait demande une passe fonctionnelle dédiée). HSTS
+   (`max-age=31536000; includeSubDomains`) est envoyé quand la requête est HTTPS
+   (direct ou `X-Forwarded-Proto`). `cookie_secure` reste Off par défaut (HTTP en
+   dev) : à mettre sur `On` via `CMS_PHP_COOKIE_SECURE` dès que l'instance est
+   servie en HTTPS, comme documenté dans `.env.template`.
+7. **Épinglage (faible)** — `Dockerfile` : les téléchargements OpenOOH et help-links
+   sont épinglés sur des commits précis (URL vérifiées 200). Compose dev :
+   `memcached:1.6-alpine`, `swaggerapi/swagger-ui:v5.36.0`, `ianw/quickchart:v1.8.1`.
+   Compose production : `memcached` et `quickchart` épinglés ; `xibo-cms:stable`
+   laissé tel quel (à épingler lors du choix de l'image de déploiement).
+
+Vérifications : `php -l` sur les fichiers touchés, phpstan niveau 2 avec baseline
+régénérée (0 erreur), PHPUnit `tests/Helper` (218 tests), pile dev recréée et
+`/login` en 200.
+
 ### 03/12/2026 — Tests de la file d'upload (M3)
 
 - Le mock de `@/services/mediaApi` dans les deux fichiers de tests de `useUploadQueue`
@@ -726,10 +773,11 @@ des « afficheur(s) » historiques.
 ### 01/12/2026 — Instance de test locale
 
 Environnement Docker de développement (`docker-compose.dev.yml`) : conteneurs `xibo-dev-web-1`,
-`xibo-dev-db-1`, base MySQL `cms` (root/root, port 3315), CMS sur http://localhost.
+`xibo-dev-db-1`, base MySQL `cms` (port 3315), CMS sur http://localhost.
 
-- Comptes : `xibo_admin` / `password` (compte de développement par défaut),
-  `7210856M` / `SNCF2026` (super administrateur créé sur cette instance de test uniquement).
+- Les identifiants des comptes de cette instance (comptes CMS, MySQL) ne sont pas
+  documentés ici ; ils sont communiqués par un canal séparé. Les mots de passe de
+  l'instance de test ont été changés le 04/12/2026 (passe sécurité).
 - Application OAuth déclarée dans le CMS pour les scripts : `API-Script-Test`
   (identifiant/secret fournis via variables d'environnement, jamais en dur dans le code).
 

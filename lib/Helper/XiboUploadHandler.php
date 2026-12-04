@@ -42,6 +42,9 @@ use Xibo\Support\Exception\NotFoundException;
  */
 class XiboUploadHandler extends BlueImpUploadHandler
 {
+    /** Maximum client-provided duration (in seconds) we accept for video/audio: 24h. */
+    private const MAX_CLIENT_DURATION_SECONDS = 86400;
+
     /**
      * Handle form data from BlueImp
      * @param $file
@@ -575,7 +578,11 @@ class XiboUploadHandler extends BlueImpUploadHandler
             $clientDuration = (int)($_REQUEST['duration'] ?? 0);
         }
 
-        if ($clientDuration > 0 && in_array($module->type, ['video', 'audio'])) {
+        // Trust the client only within a sane bound (24h); anything above falls back
+        // to the server-side analysis, so a bogus client value cannot poison the duration.
+        if ($clientDuration > 0 && $clientDuration <= self::MAX_CLIENT_DURATION_SECONDS
+            && in_array($module->type, ['video', 'audio'])
+        ) {
             return $clientDuration;
         }
 

@@ -265,12 +265,13 @@ COPY --from=vite /app/frontend/dist /var/www/cms/web/app
 # All other files (.dockerignore excludes many things, but we tidy up the rest below)
 COPY --chown=www-data:www-data . /var/www/cms
 
-# OpenOOH specification
+# OpenOOH specification -- pinned to a specific commit so builds are reproducible.
 RUN mkdir /var/www/cms/openooh \
-    && curl -o /var/www/cms/openooh/specification.json https://raw.githubusercontent.com/openooh/venue-taxonomy/main/specification.json
+    && curl -o /var/www/cms/openooh/specification.json https://raw.githubusercontent.com/openooh/venue-taxonomy/5d20e6948917db4a0c36e5399f25c87d4a6e365f/specification.json
 
-# Help Links
-RUN curl -o /var/www/cms/help-links.yaml https://raw.githubusercontent.com/xibosignage/xibo-manual/master/help-links.yaml || true
+# Help Links -- pinned to a specific commit so builds are reproducible.
+# (Failure tolerated: the CMS falls back to its built-in help links.)
+RUN curl -o /var/www/cms/help-links.yaml https://raw.githubusercontent.com/xibosignage/xibo-manual/a648e388555478502c421a5faa74f9442f7c5a47/help-links.yaml || true
 
 # Capability matrix, verified in the capability-matrix stage (empty when none was fetched)
 COPY --from=capability-matrix /out/ /var/www/cms/capability-matrix/
