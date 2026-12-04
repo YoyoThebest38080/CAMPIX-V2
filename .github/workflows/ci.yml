@@ -1,11 +1,15 @@
 name: CI
 
 # Garde-fou pour la branche de travail CAMPIX :
+# - construction (et publication GHCR sur push) de l'image CMS du fork
 # - audits de dépendances (composer + npm, racine et frontend)
 # - suite PHPUnit
 # - lint et tests du frontend (eslint + vitest)
 # Les audits échouent sur les vulnérabilités de niveau high/critical uniquement,
 # pour rester tolérants aux alertes de tooling de développement.
+#
+# Les actions sont épinglées par empreinte SHA (commit) plutôt que par tag,
+# pour empêcher le remplacement silencieux d'une action par son mainteneur.
 
 on:
   push:
@@ -14,11 +18,39 @@ on:
     branches: [Amelioration_sncf, main]
 
 jobs:
+  docker-image:
+    name: Construction de l'image CMS
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      # Publication sur push uniquement (GHCR du dépôt) ; sur PR on se
+      # contente de construire pour valider le Dockerfile.
+      - name: Connexion à GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Construire (et publier sur push)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ghcr.io/yoyothebest38080/campix-cms:latest
+            ghcr.io/yoyothebest38080/campix-cms:${{ github.sha }}
+
   composer-audit:
     name: Audit des dépendances PHP
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      # setup-php : SHA indisponible au moment de l'épinglage (réponse API
+      # illisible) — tag major figé en attendant.
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -35,7 +67,7 @@ jobs:
     name: Analyse statique PHP (PHPStan)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -59,7 +91,7 @@ jobs:
       MYSQL_ATTR_SSL_CA: ''
       MYSQL_ATTR_SSL_VERIFY_SERVER_CERT: ''
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -98,8 +130,8 @@ jobs:
     name: Audit des dépendances JavaScript
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - name: Audit racine
@@ -115,8 +147,8 @@ jobs:
     name: Lint et tests frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
         # le cache npm dépend d'un lockfile frontend absent à la racine :

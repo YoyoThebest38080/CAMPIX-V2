@@ -30,14 +30,11 @@ import { RESOURCE_CARDS, SERVICE_CARDS, type ServiceCard, type VideoLink } from 
 import VideoModal from './components/VideoModal';
 
 import Button from '@/components/ui/Button';
+import { TRAINING_URL } from '@/config/branding';
 import { useUserContext } from '@/context/UserContext';
 import { markWelcomeSeen } from '@/services/welcomeApi';
 import { UserType } from '@/types/user';
 import { hasFeature } from '@/utils/permissions';
-
-// Guides CAMPIX — SharePoint DSNU.
-const TRAINING_URL =
-  'https://sncf.sharepoint.com/sites/Offrecrand%27information/SitePages/Comment-%C3%A7a-marche-Campix--.aspx';
 
 export default function Welcome() {
   const { t } = useTranslation();

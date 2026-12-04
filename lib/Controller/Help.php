@@ -141,8 +141,17 @@ class Help extends Base
         // Rate limit: max messages per user (and IP) per rolling hour, same mechanism as login.
         $this->enforceFeedbackRateLimit($request);
 
-        // Adresse de destination du feedback (boîte fonctionnelle DSNU).
-        $mailTo = 'Ecran.information@sncf.fr';
+        // Adresse de destination du feedback : réglage CMS `mail_to` (table
+        // setting), sinon variable d'environnement CMS_FEEDBACK_TO, sinon la
+        // boîte fonctionnelle DSNU par défaut.
+        $mailTo = $this->getConfig()->getSetting('mail_to', '');
+        if ($mailTo == '') {
+            $envMailTo = getenv('CMS_FEEDBACK_TO');
+            $mailTo = ($envMailTo === false) ? '' : $envMailTo;
+        }
+        if ($mailTo == '') {
+            $mailTo = 'Ecran.information@sncf.fr';
+        }
 
         $mailFrom = $this->getConfig()->getSetting('mail_from');
         if ($mailFrom == '') {

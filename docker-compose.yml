@@ -41,7 +41,13 @@ services:
     mem_limit: 256m
 
   cms-web:
-    image: ghcr.io/xibosignage/xibo-cms:stable
+    # Build local de l'image du fork (le Dockerfile du dépôt), taguée pour
+    # GHCR : `docker compose build cms-web` la construit, un workflow CI la
+    # publie. Voir CAMPIX.md, section déploiement.
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/yoyothebest38080/campix-cms:latest
     depends_on:
       cms-db:
         condition: service_started
@@ -64,6 +70,7 @@ services:
       - XMR_HOST=cms-xmr
       - CMS_USE_MEMCACHED=${CMS_USE_MEMCACHED:-true}
       - MEMCACHED_HOST=${MEMCACHED_HOST:-cms-memcached}
+      - CMS_FEEDBACK_TO=${CMS_FEEDBACK_TO:-}
     ports:
       - "${CMS_WEB_PORT:-80}:80"
     restart: always

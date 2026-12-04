@@ -29,6 +29,7 @@ import HelpCard from './HelpCard';
 import HelpGuides from './HelpGuides';
 import HelpHeader from './HelpHeader';
 
+import { TRAINING_URL } from '@/config/branding';
 import type { HelpLink } from '@/types/help';
 
 interface HelpMainPanelProps {
@@ -39,10 +40,6 @@ interface HelpMainPanelProps {
   onOpenFeedback: () => void;
   extraResources?: ReactNode;
 }
-
-// Guides CAMPIX — SharePoint DSNU (remplace la formation Xibo).
-const TRAINING_URL =
-  'https://sncf.sharepoint.com/sites/Offrecrand%27information/SitePages/Comment-%C3%A7a-marche-Campix--.aspx';
 
 export default function HelpMainPanel({
   appName,

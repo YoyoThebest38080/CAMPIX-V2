@@ -28,6 +28,7 @@ import displaysImg from '@/assets/onboarding/displays.png';
 import existingContentImg from '@/assets/onboarding/existing-content.png';
 import playlistsImg from '@/assets/onboarding/playlists.png';
 import scheduleImg from '@/assets/onboarding/schedule.png';
+import { FEEDBACK_MAILTO, TRAINING_URL } from '@/config/branding';
 
 export interface VideoLink {
   id: string;
@@ -185,7 +186,7 @@ export const RESOURCE_CARDS: ResourceCard[] = [
     links: [
       {
         labelKey: 'Access guides and tutorials',
-        url: 'https://sncf.sharepoint.com/sites/Offrecrand%27information/SitePages/Comment-%C3%A7a-marche-Campix--.aspx',
+        url: TRAINING_URL,
       },
     ],
   },
@@ -194,6 +195,6 @@ export const RESOURCE_CARDS: ResourceCard[] = [
     descriptionKey: 'We are here to help! All the support you are looking for, at your fingertips.',
     iconName: 'help',
     icon: CircleHelp,
-    links: [{ labelKey: 'Email us', url: 'mailto:Ecran.information@sncf.fr' }],
+    links: [{ labelKey: 'Email us', url: FEEDBACK_MAILTO }],
   },
 ];
