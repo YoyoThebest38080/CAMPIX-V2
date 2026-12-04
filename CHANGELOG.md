@@ -73,6 +73,17 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — Actions CI passées sur Node 24
+
+`actions/checkout` v4.3.0 → v7.0.1 et `actions/setup-node` v4.4.0 → v7.2.0,
+toujours épinglées par SHA : les versions majeures récentes ciblent nativement
+Node 24 et suppriment le warning de dépréciation Node 20 sur les runners.
+`docker/login-action` v4 et `docker/build-push-action` v7 ciblaient déjà
+Node 24 ; `shivammathur/setup-php@v2` reste le seul runtime Node 20 (non
+signalé par les runners à ce stade).
+
+## 2. Technique
+
 ### 04/12/2026 — Passe maintenabilité : image du fork, base amont, configuration de marque, CI, scission du journal
 
 Traitement des points 1, 2, 3, 4 (épinglage) et 5 (scission) de la passe

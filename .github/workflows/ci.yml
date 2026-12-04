@@ -25,7 +25,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
       # Publication sur push uniquement (GHCR du dépôt) ; sur PR on se
       # contente de construire pour valider le Dockerfile.
       - name: Connexion à GHCR
@@ -48,7 +48,7 @@ jobs:
     name: Audit des dépendances PHP
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
       # setup-php : SHA indisponible au moment de l'épinglage (réponse API
       # illisible) — tag major figé en attendant.
       - uses: shivammathur/setup-php@v2
@@ -67,7 +67,7 @@ jobs:
     name: Analyse statique PHP (PHPStan)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -91,7 +91,7 @@ jobs:
       MYSQL_ATTR_SSL_CA: ''
       MYSQL_ATTR_SSL_VERIFY_SERVER_CERT: ''
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -130,8 +130,8 @@ jobs:
     name: Audit des dépendances JavaScript
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0 (Node 24)
         with:
           node-version: '22'
       - name: Audit racine
@@ -147,8 +147,8 @@ jobs:
     name: Lint et tests frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0 (Node 24)
         with:
           node-version: '22'
         # le cache npm dépend d'un lockfile frontend absent à la racine :
