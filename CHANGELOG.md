@@ -73,6 +73,24 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — Double authentification FID : configuration dev fonctionnelle
+
+- `custom/settings-custom.php` (ignoré par git) : SAML activé avec
+  `showLoginPage => true`, `workflow.name = 'FID'`, JIT désactivé et valeurs
+  IdP de recette factices — la mire affiche le bouton « Se connecter avec FID »
+  au-dessus du formulaire local ; le formulaire compte local reste fonctionnel
+  et la connexion SSO n'aboutit pas tant que les vraies valeurs FID ne sont pas
+  renseignées.
+- Diagnostic au passage : un `custom/` illisible par `www-data` fait échouer
+  l'`include` de `settings-custom.php` **silencieusement** (warning Apache
+  seulement) — la mire retombe sur le compte local sans message. Droits 644/755
+  requis ; noté dans CAMPIX.md, section 4 (nouvelle section « Authentification
+  double »).
+- Vérifié : `/login` sert le provider FID (`signInProviders` non vide) ;
+  la sonde de debug posée pour le diagnostic a été retirée (arbre propre).
+
+## 2. Technique
+
 ### 04/12/2026 — Mire de connexion : bouton SSO dédié à la manière du prototype
 
 - `SignInProviders` : les boutons fournisseurs SSO passent au-dessus du
