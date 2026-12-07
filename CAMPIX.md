@@ -62,6 +62,9 @@ CHANGELOG 04/12 pour l'implémentation de la mire).
   le formulaire local reste fonctionnel, la connexion SSO n'aboutit pas tant
   que les vraies valeurs de recette ne sont pas en place. Droits requis :
   lisible par `www-data` (644/755), sinon l'`include` échoue silencieusement.
+- **Déconnexion** : le menu SPA appelle `/saml/logout`, qui sans SLO se replie
+  sur le logout local ; `User.php` ne masque le bouton que hors mode double
+  (voir CHANGELOG 04/12).
 - **Production** : rendre le template `docker/tmp/settings-custom.php.j2`,
   y ajouter `'showLoginPage' => true` et `workflow.name = 'FID'`, puis
   renseigner entityId/URLs/certificat de la FID recette. Avec

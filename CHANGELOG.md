@@ -73,6 +73,23 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — Déconnexion rétablie en mode double (compte local / FID)
+
+- Effet de bord amont : `User.php` masquait le bouton de déconnexion dès que
+  le SAML était actif sans Single Logout (`hideLogoutButton`), pour éviter une
+  reconnexion silencieuse via SSO. Ce raisonnement ne vaut qu'en mode « SSO
+  pur » : en mode double, un logout local retombe sur la mire qui propose les
+  deux connexions, la reconnexion silencieuse ne peut pas se produire.
+- Correctif : `hideLogoutButton` reste vrai seulement si la page de connexion
+  n'est pas montrée (`!isSamlLoginPageShown()`). Le menu SPA appelle déjà
+  `/saml/logout`, qui sans SLO se replie sur le logout local
+  (`SAMLAuthentication::samlLogout`).
+- Vérifié en session réelle : `GET /user/me` renvoie désormais
+  `samlEnabled: true, hideLogoutButton: false` ; tests PHPUnit Controller
+  (54 tests) et phpstan verts.
+
+## 2. Technique
+
 ### 04/12/2026 — Double authentification FID : configuration dev fonctionnelle
 
 - `custom/settings-custom.php` (ignoré par git) : SAML activé avec

@@ -204,8 +204,13 @@ class User extends Base
         // SAML: is the logout button usable? Hide it when SAML is configured but the
         // IdP doesn't support Single Logout - a local-only logout would just get the
         // user silently signed back in via SSO on their next protected-page visit.
+        // Exception (Campix dual mode): when the login page is shown, a local
+        // logout lands on the mire offering both FID and local sign-in, so the
+        // silent re-sign-in cannot happen and the button stays useful.
         $samlEnabled = !empty($this->getConfig()->samlSettings);
-        $hideLogoutButton = $samlEnabled && !$this->getConfig()->isSamlSloSupported();
+        $hideLogoutButton = $samlEnabled
+            && !$this->getConfig()->isSamlSloSupported()
+            && !$this->getConfig()->isSamlLoginPageShown();
 
         // A request made on behalf of this user (someone else making it as them) isn't sent to their forced
         // password change. Only this response says so: never the user, which other requests in that state save.
