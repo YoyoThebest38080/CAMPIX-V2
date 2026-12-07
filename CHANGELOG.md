@@ -73,6 +73,18 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — PHPMailer 7.5.0 (audit dépendances)
+
+- `composer update phpmailer/phpmailer --with-all-dependencies` : v7.1.1 →
+  v7.5.0, corrige les 8 advisories remontées par `composer audit` dans la CI
+  (injections d'en-têtes via `Priority`/`type`/DKIM, fuite de données avant
+  STARTTLS, ReDoS de `html2text`, backslashes non échappés en pièce jointe,
+  adresses punycodées, SMTPUTF8). La contrainte `^7.1` de `composer.json` est
+  conservée, seul `composer.lock` change.
+- Vérifié : `composer audit --no-interaction --abandoned=ignore` sans
+  vulnérabilité, 276 tests `tests/Controller` + `tests/Helper` OK, PHPStan
+  sans erreur, `/login` répond 200.
+
 ### 04/12/2026 — Déconnexion rétablie en mode double (compte local / FID)
 
 - Effet de bord amont : `User.php` masquait le bouton de déconnexion dès que
