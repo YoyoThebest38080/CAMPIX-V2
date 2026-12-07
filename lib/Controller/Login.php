@@ -202,7 +202,7 @@ class Login extends Base
                 'invalidCredentials'   => __('Username or password incorrect.'),
                 'casPrompt'            => __('Connect with the Central Authentication Server'),
                 'casLoginButton'       => __('CAS Login'),
-                'signInProvidersDivider' => __('or'),
+                'signInProvidersDivider' => __('or with a local account'),
                 'signInProviderLogout'   => __('Sign out'),
                 // Two-factor
                 'tfaPrompt'            => __('Please provide your Two Factor Authorisation Code'),

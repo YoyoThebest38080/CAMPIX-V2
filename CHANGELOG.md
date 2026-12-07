@@ -73,6 +73,22 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — Mire de connexion : bouton SSO dédié à la manière du prototype
+
+- `SignInProviders` : les boutons fournisseurs SSO passent au-dessus du
+  formulaire local, style plein reprenant les tokens du bouton « Se connecter »
+  (`--x-btn-primary-*`, donc thématisé), avec une icône carte d'identité, suivis
+  du diviseur « ou avec un compte local » (nouvelle chaîne
+  `or with a local account`, traduite en français dans `locale/fr.po` →
+  `fr.mo` recompilé).
+- Le bouton « Se connecter avec FID » apparaît dès que le SAML est configuré
+  avec `workflow.showLoginPage => true` et `workflow.name = 'FID'` dans
+  `settings-custom.php` ; sans SSO configuré, la mire reste inchangée.
+- Tests : nouveau cas sur la position boutons/diviseur, suite login verte
+  (8 tests), tsc, eslint, build + rsync `web/app`.
+
+## 2. Technique
+
 ### 04/12/2026 — Actions CI passées sur Node 24
 
 `actions/checkout` v4.3.0 → v7.0.1 et `actions/setup-node` v4.4.0 → v7.2.0,

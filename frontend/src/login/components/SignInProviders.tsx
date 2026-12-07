@@ -32,27 +32,51 @@ interface Props {
   logoutUrl?: string | null;
 }
 
-/** "Sign in with ..." buttons below the login form, for the providers the CMS put in the login config. */
+/** Identity-card glyph shown on SSO sign-in buttons (badge with a person). */
+function IdCardIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <circle cx="9" cy="11" r="2" />
+      <path d="M6.17 15a3 3 0 0 1 5.66 0" />
+      <path d="M16 10h2" />
+      <path d="M16 14h2" />
+    </svg>
+  );
+}
+
+/** "Sign in with ..." buttons above the login form, for the providers the CMS put in the login config. */
 export function SignInProviders({ providers = [], logoutUrl }: Props) {
   if (providers.length === 0 && !logoutUrl) return null;
 
   return (
     <div className="login-providers">
-      {providers.length > 0 && (
-        <div className="login-providers-divider">
-          <span>{t('signInProvidersDivider')}</span>
-        </div>
-      )}
-
       {providers.map((provider) => (
         <a
           key={`${provider.type}-${provider.id}`}
           href={provider.url}
           className="login-provider-button"
         >
+          <IdCardIcon />
           {provider.label}
         </a>
       ))}
+
+      {providers.length > 0 && (
+        <div className="login-providers-divider">
+          <span>{t('signInProvidersDivider')}</span>
+        </div>
+      )}
 
       {logoutUrl && (
         <p className="login-forgot">

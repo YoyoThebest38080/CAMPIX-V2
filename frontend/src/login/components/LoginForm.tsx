@@ -184,6 +184,8 @@ export function LoginForm({
   if (step === 'identifier') {
     return (
       <form onSubmit={handleNext} noValidate>
+        <SignInProviders providers={signInProviders} logoutUrl={signInProviderLogoutUrl} />
+
         <div className="login-field">
           <label className="login-label" htmlFor="username">
             {t('identifier')}
@@ -209,7 +211,6 @@ export function LoginForm({
         {error && <ErrorBanner message={error} />}
 
         <SubmitButton label={t('nextButton')} loading={loading} disabled={rateLimited} />
-        <SignInProviders providers={signInProviders} logoutUrl={signInProviderLogoutUrl} />
       </form>
     );
   }

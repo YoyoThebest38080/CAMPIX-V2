@@ -47,23 +47,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   width: 100%;
   padding: 13px;
   font-size: 16px;
   font-weight: 600;
-  color: var(--x-btn-primary-bg, #0f172a);
-  background-color: #fff;
-  border: 1px solid var(--x-btn-primary-bg, #0f172a);
+  color: var(--x-btn-primary-text, #ffffff);
+  background-color: var(--x-btn-primary-bg, #0f172a);
+  border: none;
   border-radius: 8px;
   text-decoration: none;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .login-provider-button:hover,
 .login-provider-button:focus-visible {
-  background-color: var(--x-btn-hover-bg, #f1f5f9);
+  background-color: var(--x-btn-primary-bg-hover, #1e293b);
   outline: none;
 }

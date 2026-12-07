@@ -64,6 +64,14 @@ describe('SignInProviders', () => {
     ]);
     expect(links[0]).toHaveAttribute('href', '/saml/login?priorRoute=%2Fdisplays');
   });
+
+  test('shows the divider between the provider buttons and the local form', () => {
+    render(<SignInProviders providers={[saml]} />);
+
+    const container = screen.getByText('signInProvidersDivider').closest('.login-providers');
+    const children = Array.from(container?.children ?? []).map((c) => c.className);
+    expect(children).toEqual(['login-provider-button', 'login-providers-divider']);
+  });
 });
 
 describe('LoginForm with SSO providers', () => {
