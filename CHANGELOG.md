@@ -73,6 +73,17 @@ Exécution : `npm run test:ui` à la racine (nécessite jsdom présent dans `fro
 
 ## 2. Technique
 
+### 04/12/2026 — Update des dépendances PHP (23 advisories purgées)
+
+- `composer update` ciblé : guzzle 7.19.1, getid3 1.9.29 (injection de
+  commande OS), slim 4.16.1 (bypass de contrainte de route), carbon 3.15.2,
+  lcobucci/jwt 5.6.2, fpdi 2.6.12, psr7 2.13.8, html-sanitizer 6.4.53 et
+  dépendances liées. Le nombre d'advisories passe de 30 à 7.
+- Restant : `robrichards/xmlseclibs` (< 4.0, dont 1 critique de forgery de
+  signature SAML) — bloqué par la contrainte de `onelogin/php-saml`, sujet
+  amont à instruire. Mitigation locale : mode strict SAML activé.
+- Vérifié : 276 tests OK, PHPStan sans erreur, `/login` répond 200.
+
 ### 04/12/2026 — PHPMailer 7.5.0 (audit dépendances)
 
 - `composer update phpmailer/phpmailer --with-all-dependencies` : v7.1.1 →
